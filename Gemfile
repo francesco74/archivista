@@ -1,13 +1,13 @@
 source 'https://rubygems.org'
 
-gem 'rails', '4.2.1'
+gem 'rails', '4.2.11.3'
 
 gem 'mysql2', '~> 0.3.18'
 
 # Use sqlite3 as the database for Active Record
 gem 'sqlite3'
 
-gem 'json', '~>1.8.3'
+gem 'json', '~> 2.3'  # CVE-2020-10663
 
 # Upgrade 2.0.0 inizio
 gem 'cancancan',  '~>1.12.0'
@@ -52,3 +52,7 @@ end
 gem 'tzinfo-data', platforms: [:mingw, :mswin]
 gem 'thin'
 # Upgrade 2.0.0 fine
+
+# Ultime versioni compatibili con nokogiri 1.10 (massimo per Ruby 2.3)
+gem 'loofah', '~> 2.19.1'
+gem 'rails-html-sanitizer', '~> 1.4.4'

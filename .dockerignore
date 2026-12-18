@@ -1,0 +1,15 @@
+.git
+.gitignore
+.idea
+.rakeTasks
+.byebug_history
+.sass-cache
+Dockerfile
+.dockerignore
+log/*
+tmp/*
+config/database.yml
+config/secrets.yml
+config/*.sphinx.conf
+db/sphinx
+public/assets

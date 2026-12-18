@@ -1,0 +1,10 @@
+#!/bin/sh
+set -e
+
+# Un server.pid / pid di Sphinx rimasti da un arresto non pulito impediscono l'avvio
+rm -f /usr/src/app/tmp/pids/server.pid /usr/src/app/log/*.sphinx.pid
+mkdir -p tmp/pids tmp/binlog/production log db/sphinx
+
+# Sphinx viene configurato, indicizzato e avviato da
+# config/initializers/start_thinking_sphinx.rb (ts:rebuild) all'avvio di Rails.
+exec "$@"
