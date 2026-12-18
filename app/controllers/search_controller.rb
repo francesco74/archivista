@@ -28,7 +28,9 @@ class SearchController < ApplicationController
       with = {}
       with[:start_year] = starting..DateTime.now.year unless starting.zero?
       with[:end_year] = 0..ending unless ending.zero?
-      with[:root_fond_id] = params[:root_fond_id] unless params[:root_fond_id].blank?
+      # Solo interi: il valore finisce nella query SphinxQL (prima: iniezione SphinxQL)
+      root_fond_id = Integer(params[:root_fond_id].to_s, 10) rescue nil
+      with[:root_fond_id] = root_fond_id if root_fond_id && root_fond_id > 0
 # Upgrade 2.0.0 inizio
 # vedi http://stackoverflow.com/questions/6610426/cancan-thinking-sphinx-current-ability-questions
 # negli indici e' stato aggiunto anche group_id in modo da poterlo usare per impostare una condizione di filtro in piu'
@@ -47,7 +49,8 @@ class SearchController < ApplicationController
 
       prv_counts_by_scopes(scopes, with, without)
 
-      scopes.delete_if {|x| x != params[:scope].camelize.constantize } if params[:scope].present?
+      # Confronto per nome: nessun constantize su testo arbitrario
+      scopes.delete_if {|x| x.name != params[:scope].to_s.camelize } if params[:scope].present?
 
       # TODO: completare aggiornamento del codice
       # ==> http://pat.github.io/thinking-sphinx/upgrading.html
