@@ -79,43 +79,43 @@
 <%# Upgrade 2.0.0 inizio %>
 <%# cambiato il riferimento a fond_unit_path con current_context_fond_unit_path %>
 <%# Upgrade 2.0.0 fine %>
-              <%= link_to result.excerpts.title.html_safe, current_context_fond_unit_path(result.fond_id, result) %>
+              <%= link_to sanitize(result.excerpts.title), current_context_fond_unit_path(result.fond_id, result) %>
               <span class="events">
                 (<%= result.preferred_event.try(:full_display_date) || 's.d.' %>)
               </span>
             </p>
-            <p class="path"><%= @paths[result.fond_id].html_safe %></p>
-            <p class="snippet"><%= result.excerpts.content.html_safe %></p>
+            <p class="path"><%= @paths[result.fond_id] %></p>
+            <p class="snippet"><%= sanitize(result.excerpts.content) %></p>
           <% when 'fond' %>
             <p class="title">
 <%# Upgrade 2.0.0 inizio %>
 <%# cambiato il riferimento a fond_path con current_context_object_path %>
 <%# Upgrade 2.0.0 fine %>
-              <%= link_to result.excerpts.name.html_safe, current_context_object_path(result) %>
+              <%= link_to sanitize(result.excerpts.name), current_context_object_path(result) %>
               <span class="events">
                 (<%= result.preferred_event.try(:full_display_date) || 's.d.' %>)
               </span>
               <span class="muted"><%= "(#{result.fond_type})" if result.fond_type.present? %></span>
             </p>
-            <p class="path"><%= @paths[result.id].html_safe if result.is_root? == false %></p>
-            <p class="snippet"><%= result.excerpts.description.html_safe %></p>
+            <p class="path"><%= @paths[result.id] if result.is_root? == false %></p>
+            <p class="snippet"><%= sanitize(result.excerpts.description) %></p>
           <% when 'creator' %>
             <p class="title">
 <%# Upgrade 2.0.0 inizio %>
 <%# cambiato il riferimento a creator_path con current_context_object_path %>
 <%# Upgrade 2.0.0 fine %>
-              <%= link_to result.excerpts.display_name.html_safe, current_context_object_path(result) %>
+              <%= link_to sanitize(result.excerpts.display_name), current_context_object_path(result) %>
               <span class="events">
                 (<%= result.preferred_event.try(:full_display_date) || 's.d.' %>)
               </span>
             </p>
-            <p class="snippet"><%= result.excerpts.history.html_safe %></p>
+            <p class="snippet"><%= sanitize(result.excerpts.history) %></p>
           <% when 'custodian' %>
             <p class="title">
 <%# Upgrade 2.0.0 inizio %>
 <%# cambiato il riferimento a custodian_path con current_context_object_path %>
 <%# Upgrade 2.0.0 fine %>
-              <%= link_to result.excerpts.display_name.html_safe, current_context_object_path(result) %>
+              <%= link_to sanitize(result.excerpts.display_name), current_context_object_path(result) %>
             </p>
           <% end %>
         </div>

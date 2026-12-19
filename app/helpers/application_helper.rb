@@ -80,6 +80,13 @@ module ApplicationHelper
   # Enforce the textilize method:
   # - do not convert square brackets, minus and plus signs
   # - unescape the entities for special characters that have been escaped by RedCloth
+  # Testo Textile -> HTML. RedCloth 4.2 lascia passare l'HTML scritto nei campi: il risultato
+  # passa da sanitize (restano p, a, br, em, strong...; spariscono script, attributi on*, javascript:).
+  def textilize(text)
+    return "" if text.nil?
+    sanitize(RedCloth.new(text.to_s).to_html)
+  end
+
   def textilize_with_entities(text)
     text = text.gsub(/\[/, "&#91;").gsub(/\]/, "&#93;").
       gsub(/\-/, "&#8722;").
@@ -90,7 +97,8 @@ module ApplicationHelper
   def show_item(item, options=['', ''], translate=nil)
     if item.present?
       string = translate.present? ? t(item) : item
-      options[0] + string + options[1]
+      # options contiene markup dell'applicazione, item dati degli utenti
+      sanitize(options[0] + string.to_s + options[1])
     else
       ""
     end
@@ -99,9 +107,9 @@ module ApplicationHelper
   # ShowEditor
   def show_editor(object)
     string = ""
-    string += "#{object.editing_type.capitalize}: " unless object.editing_type.blank?
-    string += object.name
-    string += " (#{object.qualifier})" unless object.qualifier.blank?
+    string += "#{h(object.editing_type.capitalize)}: " unless object.editing_type.blank?
+    string += h(object.name)
+    string += " (#{h(object.qualifier)})" unless object.qualifier.blank?
     string += " - <span>#{t('edited_at')}: #{l object.edited_at, :format => :long}</span>" unless object.edited_at.blank?
     string
   end

@@ -5,7 +5,8 @@
 		object = {}
 		object['src'] = dob.asset(:large)
 		title = dob.title.blank? ? "" : dob.title
-		object['title'] = title
+		# Magnific Popup inserisce il titolo come HTML: si passa già con l'escape
+		object['title'] = ERB::Util.html_escape(title).to_str
 		items << object
 	end
   end
