@@ -12,7 +12,7 @@ Archiweb::Application.configure do
 # Upgrade 2.0.0 fine
 
   # Log error messages when you accidentally call methods on nil.
-  config.whiny_nils = true
+#  config.whiny_nils = true
 
   # Show full error reports and disable caching
   config.consider_all_requests_local       = true

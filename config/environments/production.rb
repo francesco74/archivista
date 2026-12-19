@@ -16,7 +16,7 @@ Archiweb::Application.configure do
   # Disable Rails's static asset server (Apache or nginx will already do this)
 # Upgrade 2.0.0 inizio
 #  config.serve_static_assets = false
-  config.serve_static_files = true
+  config.public_file_server.enabled = true
 # Upgrade 2.0.0 fine
 
   # Compress JavaScripts and CSS

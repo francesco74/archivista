@@ -1,58 +1,30 @@
 source 'https://rubygems.org'
 
-gem 'rails', '4.2.11.3'
+ruby '~> 2.7.0'
 
-gem 'mysql2', '~> 0.3.18'
+gem 'rails', '~> 5.2.8'
+gem 'mysql2', '~> 0.5.3'
 
-# Use sqlite3 as the database for Active Record
-gem 'sqlite3'
+# json 3 non è compatibile con ActiveSupport 5.2 (opzione quirks_mode)
+gem 'json', '~> 2.7'
 
-gem 'json', '~> 2.3'  # CVE-2020-10663
-
-# Upgrade 2.0.0 inizio
-gem 'cancancan',  '~>1.12.0'
-# Upgrade 2.0.0 fine
-
-gem 'acts_as_list',  '~>0.7.2'
-gem 'ancestry',      '~>2.1.0'
-gem 'paperclip',     '~>4.2.1'
-# Upgrade 2.0.0 inizio
-# gem 'rails_config',  '~>0.99.0'
-gem 'config',  '~>1.0.0'
-# Upgrade 2.0.0 fine
-gem 'RedCloth',      '~>4.2.9'
-gem 'thinking-sphinx', '~>3.1.4'
-gem 'will_paginate', '~>3.0.7'
+gem 'cancancan',     '~> 3.2'
+gem 'acts_as_list'
+gem 'ancestry',      '~> 3.2'
+gem 'paperclip',     '~> 6.1'
+gem 'config',        '~> 2.2'
+gem 'RedCloth',      '~> 4.3'
+# Thinking Sphinx 5 lavora con Manticore Search (fork mantenuto di Sphinx 2.x)
+gem 'thinking-sphinx', '~> 5.6'
+gem 'will_paginate', '~> 3.3'
 
 gem 'jquery-rails'
-gem 'pjax_rails', '~>0.4.0'
+gem 'pjax_rails', '~> 0.5'
 
-# Upgrade 2.0.0 inizio
-# http://stackoverflow.com/questions/16406204/why-did-rails4-drop-support-for-assets-group-in-the-gemfile
-#group :assets do
-# Upgrade 2.0.0 fine
-  gem 'therubyracer', :platform => :ruby
-# Upgrade 2.0.0 inizio
-#  gem 'less-rails', '~>2.7.1'
-#  gem 'twitter-bootstrap-rails', '~>3.2.2'
-  gem 'bootstrap-sass', '~>3.3.6'
-  gem 'sass-rails', '>= 3.2'
-# Upgrade 2.0.0 fine
-  gem 'uglifier', '~>2.7.1'
-# Upgrade 2.0.0 inizio
-#end
-# Upgrade 2.0.0 fine
+gem 'bootstrap-sass', '~> 3.4.1'
+gem 'sass-rails',     '~> 5.0'
+gem 'sprockets',      '~> 3.7'
+gem 'uglifier',       '>= 1.3.0'
 
-group :development do
-  gem 'rails-footnotes', '~>4.1.7'
-end
-
-# Upgrade 2.0.0 inizio
-# Windows does not include zoneinfo files, so bundle the tzinfo-data gem
-gem 'tzinfo-data', platforms: [:mingw, :mswin]
+gem 'tzinfo-data'
 gem 'thin'
-# Upgrade 2.0.0 fine
-
-# Ultime versioni compatibili con nokogiri 1.10 (massimo per Ruby 2.3)
-gem 'loofah', '~> 2.19.1'
-gem 'rails-html-sanitizer', '~> 1.4.4'

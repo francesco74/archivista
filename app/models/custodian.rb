@@ -45,7 +45,7 @@ class Custodian < ActiveRecord::Base
   has_one :first_digital_object,
     -> { where({:position => 1}) },
     :as => :attachable,
-    :class_name => DigitalObject
+    :class_name => "DigitalObject"
 # Upgrade 2.0.0 fine
 
   # Many-to-many associations (rel)

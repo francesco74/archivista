@@ -1,27 +1,42 @@
-# Archivista - immagine riproducibile
+# Archivista - immagine riproducibile (4.1)
 #
-# Stesso stack delle immagini in produzione (archivista-plu:3.1.1-9):
-# Debian 9 "stretch", Ruby 2.3.8, Bundler 1.17.3, Rails 4.2.1, Sphinx 2.2.
+# Debian 11 "bullseye", Ruby 2.7.8, Bundler 2.4, Rails 5.2, Manticore Search.
 # Le versioni delle gemme sono bloccate dal Gemfile.lock.
 #
 # Build:  docker build -t <registry>/archivista-plu:<versione> .
 
-FROM ruby:2.3.8-stretch
+FROM ruby:2.7.8-bullseye
 
-# Debian stretch è fuori supporto: i repository sono stati spostati su archive.debian.org,
-# che oggi è firmato con chiavi più recenti di quelle presenti in stretch.
-# Le chiavi ufficiali (buster, bullseye, bookworm) vengono prese dall'immagine Debian bullseye.
-COPY --from=debian:bullseye-slim /usr/share/keyrings/debian-archive-keyring.gpg \
-     /etc/apt/trusted.gpg.d/debian-archive-keyring-bullseye.gpg
+# Debian 11 è fuori supporto (LTS terminato ad agosto 2026) e i pacchetti stanno passando
+# su archive.debian.org: si usa l'archivio, che resta stabile (build riproducibile).
+# Tappa intermedia: la versione da mettere in produzione sarà su Debian 12 con Ruby 3.
 RUN printf '%s\n' \
-      'deb http://archive.debian.org/debian stretch main' \
-      'deb http://archive.debian.org/debian-security stretch/updates main' \
+      'deb http://archive.debian.org/debian bullseye main' \
+      'deb http://archive.debian.org/debian-security bullseye-security main' \
       > /etc/apt/sources.list \
+ && rm -f /etc/apt/sources.list.d/* \
  && printf 'Acquire::Check-Valid-Until "false";\n' > /etc/apt/apt.conf.d/99archive
 
-# sphinxsearch: motore di ricerca full-text usato da thinking-sphinx
-RUN apt-get update \
- && apt-get install -y --no-install-recommends sphinxsearch \
+# Motore di ricerca: Sphinx 2.2 non è più distribuito né mantenuto. Manticore Search è il
+# suo fork mantenuto, legge la stessa configurazione ed è supportato da Thinking Sphinx 5.
+# Repository ufficiale Manticore; la chiave si accetta solo se l'impronta è quella attesa.
+# - manticore-server-core: searchd; manticore-tools: indexer
+# - libmariadb3: client MySQL caricato dall'indexer per leggere il database
+ARG MANTICORE_VERSION=32.1.3-26112010-9d4cd4df2
+ARG MANTICORE_KEY_FPR=1E5171BE1E522F8C900D0FF4B48FF4F279F5BFA6
+RUN curl -fsSL -o /tmp/manticore.asc https://repo.manticoresearch.com/GPG-KEY-SHA256-manticore \
+ && gpg --show-keys --with-colons /tmp/manticore.asc | grep -q "^fpr:::::::::${MANTICORE_KEY_FPR}:" \
+ && gpg --dearmor < /tmp/manticore.asc > /usr/share/keyrings/manticore.gpg \
+ && rm /tmp/manticore.asc \
+ && echo 'deb [signed-by=/usr/share/keyrings/manticore.gpg] https://repo.manticoresearch.com/repository/manticoresearch_bullseye bullseye main' \
+      > /etc/apt/sources.list.d/manticore.list \
+ && apt-get update \
+ && apt-get install -y --no-install-recommends \
+      nodejs \
+      libmariadb3 \
+      manticore-common=${MANTICORE_VERSION} \
+      manticore-server-core=${MANTICORE_VERSION} \
+      manticore-tools=${MANTICORE_VERSION} \
  && rm -rf /var/lib/apt/lists/*
 
 # Utente senza privilegi che esegue l'applicazione e Sphinx (uid/gid 1000). Il codice resta
@@ -32,10 +47,13 @@ RUN groupadd --gid 1000 app \
 WORKDIR /usr/src/app
 
 # Prima solo Gemfile/Gemfile.lock: lo strato delle gemme resta in cache
-# finché non cambiano le dipendenze. --frozen fa fallire la build se
+# finché non cambiano le dipendenze. BUNDLE_FROZEN fa fallire la build se
 # Gemfile e Gemfile.lock non sono allineati invece di risolvere versioni nuove.
+ENV BUNDLE_FROZEN=true \
+    BUNDLE_WITHOUT=development:test
 COPY Gemfile Gemfile.lock ./
-RUN bundle install --frozen --jobs 4 --retry 3 --without development:test \
+RUN gem install bundler -v "$(tail -1 Gemfile.lock | tr -d ' ')" -N \
+ && bundle install --jobs 4 --retry 3 \
  && rm -rf /usr/local/bundle/cache/*.gem
 
 COPY . .
@@ -50,7 +68,7 @@ ENV RAILS_ENV=production
 # Non serve il database; il secret è fittizio e vale solo per questo passo.
 RUN SECRET_KEY_BASE=precompile-only bundle exec rake assets:precompile
 
-# Scritti a ogni avvio: log, pid, indici e binlog di Sphinx, configurazione generata da
+# Scritti a ogni avvio: log, pid, indici e binlog di Manticore, configurazione generata da
 # thinking-sphinx (config/production.sphinx.conf: si rende scrivibile solo quel file).
 RUN mkdir -p tmp/pids tmp/cache tmp/binlog/production log db/sphinx \
  && touch config/production.sphinx.conf \

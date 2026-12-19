@@ -34,7 +34,7 @@
       <% @counts.each do |klass, count| %>
         <% unless count.zero? %>
           <li><%= filter_by_scope(klass) %> <em>(<%= number_with_delimiter(count) %>)</em>
-            <%= link_to "[ X ]", search_path(params.reject {|k, v| rejectable_keys.include?(k)}) if params[:scope] == klass.singularize %>
+            <%= link_to "[ X ]", search_path(search_query.reject {|k, v| rejectable_keys.include?(k.to_s)}) if params[:scope] == klass.singularize %>
           </li>
         <% end %>
       <% end %>

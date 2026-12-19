@@ -36,7 +36,8 @@ class SearchController < ApplicationController
 # negli indici e' stato aggiunto anche group_id in modo da poterlo usare per impostare una condizione di filtro in piu'
 			group_id = SearchController.get_group_id_from_params(params, :group_id)
 			if group_id != -1
-        with[:group_id] = group_id
+        # Manticore non accetta stringhe nei filtri sugli attributi interi
+        with[:group_id] = group_id.to_i
 			end
       current_group_identifier_set(params[:group_id])
       @group = SiteController.get_group_from_params(params, :group_id)
