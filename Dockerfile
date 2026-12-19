@@ -24,6 +24,11 @@ RUN apt-get update \
  && apt-get install -y --no-install-recommends sphinxsearch \
  && rm -rf /var/lib/apt/lists/*
 
+# Utente senza privilegi che esegue l'applicazione e Sphinx (uid/gid 1000). Il codice resta
+# di root e non è modificabile dall'applicazione; sono scrivibili solo le cartelle di lavoro.
+RUN groupadd --gid 1000 app \
+ && useradd --uid 1000 --gid app --create-home --shell /usr/sbin/nologin app
+
 WORKDIR /usr/src/app
 
 # Prima solo Gemfile/Gemfile.lock: lo strato delle gemme resta in cache
@@ -44,6 +49,14 @@ ENV RAILS_ENV=production
 # Gli asset si precompilano in build (in produzione config.assets.compile = false).
 # Non serve il database; il secret è fittizio e vale solo per questo passo.
 RUN SECRET_KEY_BASE=precompile-only bundle exec rake assets:precompile
+
+# Scritti a ogni avvio: log, pid, indici e binlog di Sphinx, configurazione generata da
+# thinking-sphinx (config/production.sphinx.conf: si rende scrivibile solo quel file).
+RUN mkdir -p tmp/pids tmp/cache tmp/binlog/production log db/sphinx \
+ && touch config/production.sphinx.conf \
+ && chown -R app:app tmp log db/sphinx config/production.sphinx.conf
+
+USER 1000:1000
 
 EXPOSE 3000
 ENTRYPOINT ["docker-entrypoint.sh"]
