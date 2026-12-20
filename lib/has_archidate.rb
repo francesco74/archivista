@@ -21,7 +21,9 @@ module HasArchidate
       :class_name => archidate_class_name
 
     has_one :preferred_event,
-      -> { where :preferred == true },
+      # Prima "where :preferred == true": Ruby lo valutava come where(false), cioè nessun
+      # filtro (veniva preso un evento qualsiasi); Rails 6.1 rifiuta where(false).
+      -> { where(:preferred => true) },
       :class_name => archidate_class_name
 # Upgrade 2.0.0 fine
   end

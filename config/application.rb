@@ -11,6 +11,8 @@ end
 
 module Archiweb
   class Application < Rails::Application
+    # Autoloader classico (senza load_defaults resta quello predefinito in Rails 6.1)
+    config.autoloader = :classic
     # Settings in config/environments/* take precedence over those specified here.
     # Application configuration should go into files in config/initializers
     # -- all .rb files in that directory are automatically loaded.

@@ -45,7 +45,7 @@ class ApplicationController < ActionController::Base
 
 # helper methods inizio
   def isSearchAvailable?
-    adapter = ActiveRecord::Base.configurations[Rails.env]['adapter']
+    adapter = ActiveRecord::Base.connection_db_config.adapter
     return (adapter == "mysql") || (adapter == "mysql2")
   end
 

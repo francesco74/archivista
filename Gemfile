@@ -2,16 +2,16 @@ source 'https://rubygems.org'
 
 ruby '~> 2.7.0'
 
-gem 'rails', '~> 5.2.8'
+gem 'rails', '~> 6.1.7'
 gem 'mysql2', '~> 0.5.3'
 
-# json 3 non è compatibile con ActiveSupport 5.2 (opzione quirks_mode)
 gem 'json', '~> 2.7'
 
 gem 'cancancan',     '~> 3.2'
 gem 'acts_as_list'
 gem 'ancestry',      '~> 3.2'
-gem 'paperclip',     '~> 6.1'
+# kt-paperclip: fork mantenuto di paperclip (abbandonato nel 2018), stessa API
+gem 'kt-paperclip',  '~> 7.2'
 gem 'config',        '~> 2.2'
 gem 'RedCloth',      '~> 4.3'
 # Thinking Sphinx 5 lavora con Manticore Search (fork mantenuto di Sphinx 2.x)

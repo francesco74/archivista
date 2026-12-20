@@ -1,3 +1,6 @@
+# Rails 6.1 carica gli helper prima che will_paginate abbia caricato la sua parte ActionView
+require "will_paginate/view_helpers/action_view"
+
 # Based on https://gist.github.com/purcell/1205828
 
 module PaginationHelper
