@@ -1,21 +1,12 @@
 # Archivista - immagine riproducibile (4.1)
 #
-# Debian 11 "bullseye", Ruby 2.7.8, Bundler 2.4, Rails 5.2, Manticore Search.
+# Debian 12 "bookworm", Ruby 3.4, Bundler 2.6, Rails 6.1, Manticore Search.
 # Le versioni delle gemme sono bloccate dal Gemfile.lock.
 #
 # Build:  docker build -t <registry>/archivista-plu:<versione> .
 
-FROM ruby:2.7.8-bullseye
-
-# Debian 11 è fuori supporto (LTS terminato ad agosto 2026) e i pacchetti stanno passando
-# su archive.debian.org: si usa l'archivio, che resta stabile (build riproducibile).
-# Tappa intermedia: la versione da mettere in produzione sarà su Debian 12 con Ruby 3.
-RUN printf '%s\n' \
-      'deb http://archive.debian.org/debian bullseye main' \
-      'deb http://archive.debian.org/debian-security bullseye-security main' \
-      > /etc/apt/sources.list \
- && rm -f /etc/apt/sources.list.d/* \
- && printf 'Acquire::Check-Valid-Until "false";\n' > /etc/apt/apt.conf.d/99archive
+# Debian 12 è supportata (LTS fino a giugno 2028): si usano i repository standard dell'immagine.
+FROM ruby:3.4.13-bookworm
 
 # Motore di ricerca: Sphinx 2.2 non è più distribuito né mantenuto. Manticore Search è il
 # suo fork mantenuto, legge la stessa configurazione ed è supportato da Thinking Sphinx 5.
@@ -28,7 +19,7 @@ RUN curl -fsSL -o /tmp/manticore.asc https://repo.manticoresearch.com/GPG-KEY-SH
  && gpg --show-keys --with-colons /tmp/manticore.asc | grep -q "^fpr:::::::::${MANTICORE_KEY_FPR}:" \
  && gpg --dearmor < /tmp/manticore.asc > /usr/share/keyrings/manticore.gpg \
  && rm /tmp/manticore.asc \
- && echo 'deb [signed-by=/usr/share/keyrings/manticore.gpg] https://repo.manticoresearch.com/repository/manticoresearch_bullseye bullseye main' \
+ && echo 'deb [signed-by=/usr/share/keyrings/manticore.gpg] https://repo.manticoresearch.com/repository/manticoresearch_bookworm bookworm main' \
       > /etc/apt/sources.list.d/manticore.list \
  && apt-get update \
  && apt-get install -y --no-install-recommends \

@@ -1,11 +1,21 @@
 source 'https://rubygems.org'
 
-ruby '~> 2.7.0'
+ruby '~> 3.4.0'
 
 gem 'rails', '~> 6.1.7'
 gem 'mysql2', '~> 0.5.3'
 
 gem 'json', '~> 2.7'
+
+# Librerie non più incluse di default in Ruby 3.4, usate da Rails 6.1
+gem 'base64'
+gem 'benchmark'
+gem 'bigdecimal'
+gem 'csv'
+gem 'drb'
+gem 'mutex_m'
+gem 'ostruct'
+gem 'rexml'
 
 gem 'cancancan',     '~> 3.2'
 gem 'acts_as_list'
