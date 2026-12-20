@@ -101,7 +101,11 @@ class Creator < ActiveRecord::Base
     Creator.human_attribute_name(creator_type.to_sym)
   end
 
-  alias_attribute :value, :name_with_preferred_date
+  # alias_attribute vale solo per le colonne da Rails 7.2. Prima puntava a name_with_preferred_date,
+  # che in archivista non esiste: il metodo equivalente è display_name_with_date
+  def value
+    display_name_with_date
+  end
 
 end
 

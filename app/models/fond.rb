@@ -131,7 +131,10 @@ def active_descendant_units_count
   end
 
   alias_attribute :display_name, :name
-  alias_attribute :value, :display_name_with_date
+  # alias_attribute vale solo per le colonne da Rails 7.2: display_name_with_date è un metodo
+  def value
+    display_name_with_date
+  end
 
   # Methods
 

@@ -1,6 +1,6 @@
 # Archivista - immagine riproducibile (4.1)
 #
-# Debian 12 "bookworm", Ruby 3.4, Bundler 2.6, Rails 6.1, Manticore Search.
+# Debian 12 "bookworm", Ruby 3.4, Bundler 2.6, Rails 7.2, Manticore Search.
 # Le versioni delle gemme sono bloccate dal Gemfile.lock.
 #
 # Build:  docker build -t <registry>/archivista-plu:<versione> .
@@ -49,7 +49,6 @@ RUN gem install bundler -v "$(tail -1 Gemfile.lock | tr -d ' ')" -N \
 
 COPY . .
 COPY docker/database.yml config/database.yml
-COPY docker/secrets.yml  config/secrets.yml
 COPY docker/entrypoint.sh /usr/local/bin/docker-entrypoint.sh
 RUN chmod +x /usr/local/bin/docker-entrypoint.sh
 

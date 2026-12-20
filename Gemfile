@@ -2,7 +2,7 @@ source 'https://rubygems.org'
 
 ruby '~> 3.4.0'
 
-gem 'rails', '~> 6.1.7'
+gem 'rails', '~> 7.2.4'
 gem 'mysql2', '~> 0.5.3'
 
 gem 'json', '~> 2.7'
