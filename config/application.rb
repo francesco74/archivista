@@ -1,6 +1,13 @@
 require File.expand_path('../boot', __FILE__)
 
-require 'rails/all'
+# Solo le parti di Rails usate dall'applicazione (prima 'rails/all'): Active Storage, Action Mailer,
+# Action Cable, Action Mailbox, Action Text e Active Job non servono e non vengono caricati.
+require "rails"
+require "active_model/railtie"
+require "active_record/railtie"
+require "action_controller/railtie"
+require "action_view/railtie"
+require "sprockets/railtie"
 
 if defined?(Bundler)
   # If you precompile assets before deploying to production, use this line
@@ -11,8 +18,8 @@ end
 
 module Archiweb
   class Application < Rails::Application
-    # Autoloader classico (senza load_defaults resta quello predefinito in Rails 6.1)
-    config.autoloader = :classic
+    # Autoloader Zeitwerk (obbligatorio da Rails 7)
+    config.autoloader = :zeitwerk
     # Settings in config/environments/* take precedence over those specified here.
     # Application configuration should go into files in config/initializers
     # -- all .rb files in that directory are automatically loaded.
