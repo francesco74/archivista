@@ -134,7 +134,7 @@ class SearchController < ApplicationController
   def prv_counts_by_scopes(scopes, with, without)
     @counts = ActiveSupport::OrderedHash.new
     scopes.each do |klass|
-      facet = klass.facets(@query, :class_facet => true, :with => with, :without => without)
+      facet = klass.facets(@query, :with => with, :without => without)
       @counts[klass.name.downcase.pluralize] = Integer(facet[:class][klass.to_s]) rescue 0
     end
   end
