@@ -1,246 +1,26 @@
-/* Su schermi stretti, o con la pagina ingrandita (zoom 200%), la casella di ricerca va sotto
-   il menu invece di sparire (WCAG 1.4.4 / 1.4.10); la barra non resta fissa per non coprire il contenuto */
-@media (max-width: 800px) {
-  #navbar-form-wrapper {
-    clear: both;
-    float: none;
-  }
-  #navbar-form-wrapper .navbar-form {
-    float: none !important;
-    margin: 0 0 8px 0;
-  }
-  .navbar-fixed-top {
-    position: static;
-  }
-  body {
-    padding-top: 0 !important;
-  }
-}
-  
-  
-@font-face {
-  font-family: "Lato";
-  src: url("/fonts/lato/Lato-Regular.ttf") format("truetype");
-}
+/* Personalizzazioni della Provincia per l'accessibilità (persone ipovedenti, WCAG 2.1 AA).
+   Si applicano dopo Bootstrap Italia e master.css. */
 
+/* Link sempre sottolineati (non solo il colore li distingue); sottolineatura piena al passaggio */
+#content a, .it-footer a { text-decoration-line: underline; text-underline-offset: .15em; }
+#content a:hover, #content a:focus { text-decoration-thickness: 2px; }
+/* ...tranne dove il collegamento è un riquadro con un'etichetta sottolineata, e nell'albero */
+#content a.home-card, #content a.unit-gallery-link, #content #fonds-tree a { text-decoration: none; }
+#content #fonds-tree a:hover, #content #fonds-tree a:focus { text-decoration: underline; }
 
-.navbar-advanced-search {
-  float: left;
-  margin-top: 8px;
-}
-
-ul.thumbnails {
-  display: flex;
-  padding-left: 4px;
-  padding-top: 10px;
-}
-
-ul.thumbnails li {
-  list-style: none;
-}
-
-#navbar-nav-wrapper {
-  float:left;
-  margin-left:6px;
-  margin-right: 6px;
-}
-
-
-.navbar-header {
-  float:left !important;
-}
-
-
-
-.logo {
-  background-image: url('/images/logo.jpg'); 
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: contain;
-  width: 50px;
-  height: 50px;
-  float: left;
-  margin-right: 3px;
-}
-
-
-#content.container {
-  /* background-image: linear-gradient(rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.8)), url('images/bibliolucca.jpg'); */
-  background-image: linear-gradient(rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.92)), url('https://sc.provincia.lucca.it/misc/BiblioLucca_emblema.jpg'); 
-  background-position: center;
-  background-repeat: no-repeat;
-  background-size: contain;
-}
-
-#units-tree-wrapper { /* da pensare se conviene */
-  height: 85vh !important;
-}
-
- /* ACCESSIBILITY */
-
-a {
-  color: #000 !important;
-  text-decoration-style: dotted !important;
-  text-decoration-line: underline !important;
-}
-
-a:hover, a:focus {
-  text-decoration-style: solid !important; /* Changes to solid line on hover or focus */
-  background: #beebff;
-  border: 1px solid #99defd !important;
-}
-
-
-
-a:focus, button:focus, input:focus {
-  outline: 2px solid #007acc !important; /* High-contrast color */
-  outline-offset: 2px !important; /* Space the outline a bit from the element */
-}
-
-
-
-.jstree-no-dots {
-  background: white !important;
-}
-
-.jstree a {
-  height: 21px !important;
-}
-
-/*
-.jstree a::after {
-  content: "";
-  position: absolute;
-  left: 19px;
-  right: 0px;
-  bottom: 0px;
-  height: 1px;
-  border-bottom: 2px dotted #007acc;
-  pointer-events: none;
-}
-*/
-
-body {
-  font-size: 14px !important;
-}
-
-#collapse-tree, #expand-tree  {
-  cursor: pointer;
-  display: block;
-  width: 24px;
-  height: 36px;
-  font-size: 13px;
-  line-height: 36px;
-  letter-spacing: 1px;
-  text-align: center;
-  color: #666;
-  background: transparent;
-	float:right;
-}
-
-/*
-.nav-list a {
-  position: relative;
-}
-
-
-
-#nav-descriptions a {
-  position: relative;
-}
-*/
-/*
-#nav-descriptions .dropdown-menu a::after {
-  content: "";
-  position: absolute;
-  left: 10px;
-  right: 10px;
-  bottom: 2px;
-  height: 1px;
-  border-bottom: 2px dotted #007acc;
-  pointer-events: none;
-}
-
-#tabs a::after {
-  content: "";
-  position: absolute;
-  left: 10px;
-  right: 10px;
-  bottom: 7px;
-  height: 1px;
-  border-bottom: 2px dotted #007acc;
-  pointer-events: none;
-}
-
-
-.navbar-brand {
-  position: relative;
-}
-*/
-
-/* ACCESSIBILITÀ (WCAG 2.1 AA) */
-
-/* Link "Vai al contenuto": visibile solo quando riceve il focus da tastiera */
-.skip-link.sr-only-focusable:focus {
-  position: fixed !important;
-  top: 4px;
-  left: 4px;
-  z-index: 2000;
-  padding: 8px 12px;
-  background: #fff;
-  border: 2px solid #007acc !important;
-  font-weight: bold;
-}
-
-/* Il contenuto principale riceve il focus dal link "Vai al contenuto" senza bordo */
-#content:focus {
-  outline: none;
-}
-
-/* Interlinea proporzionale al testo: l'utente può ingrandire testo e spaziatura (1.4.4, 1.4.12) */
-body {
-  line-height: 1.5 !important;
-}
-
-/* Pulsanti dell'albero: ora sono <button>, raggiungibili da tastiera */
-#collapse-tree, #expand-tree {
-  border: 0;
-  padding: 0;
-}
-#collapse-tree:focus, #expand-tree:focus, .carousel-pause:focus {
-  outline: 2px solid #007acc !important;
+/* Focus da tastiera molto visibile, anche sul piè di pagina scuro */
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
+  outline: 3px solid #ff9900 !important;
   outline-offset: 2px !important;
+  box-shadow: none !important;
 }
 
-.carousel-pause {
-  position: absolute;
-  right: 10px;
-  bottom: 10px;
-  z-index: 20;
-}
+/* Interlinea ampia e testo che si può ingrandire (1.4.4, 1.4.12) */
+body { line-height: 1.6; }
 
 /* Testo segnaposto con contrasto sufficiente (1.4.3) */
-::placeholder {
-  color: #595959;
-  opacity: 1;
-}
+::placeholder { color: #5c6f82; opacity: 1; }
 
-/* Testo attenuato di Bootstrap (#777) troppo chiaro sullo sfondo grigio dei riquadri (1.4.3) */
-.text-muted {
-  color: #595959 !important;
-}
-
-/* Ricerca avanzata */
-#search-advanced { margin-top: 10px; }
-#search-advanced summary { cursor: pointer; font-weight: bold; color: #23527c; }
-#search-advanced .search-advanced-body { margin-top: 8px; }
-#search-advanced .form-group { display: inline-block; margin-right: 15px; vertical-align: top; }
-#search-advanced label { margin-right: 5px; }
-#search-fonds { margin-top: 8px; }
-#search-fonds legend { font-size: 1em; font-weight: bold; border: 0; margin-bottom: 4px; }
-#search-fonds legend small { font-weight: normal; color: #595959; }
-#search-fonds .search-fonds-list { max-height: 14em; overflow-y: auto; background: #fff; border: 1px solid #ccc; padding: 4px 10px; }
-#search-fonds .checkbox { margin: 2px 0; }
-#search-scope-fond { margin: 8px 0 0; }
-.fond-search { margin: 0 0 12px; }
-.fond-search label { margin-right: 6px; }
+/* Albero dei complessi: righe più alte, più facili da colpire */
+.jstree a { height: auto !important; line-height: 1.6 !important; white-space: normal; }
+.jstree-no-dots { background: transparent !important; }

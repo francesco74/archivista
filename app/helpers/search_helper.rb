@@ -47,7 +47,7 @@ module SearchHelper
   def remove_filters
     if params.include?(:scope)
       get = search_query.reject {|k, v| rejectable_keys.include?(k.to_s)}
-      link_to raw('<i class="icon-remove"></i> Rimuovi filtri'), search_path(get)
+      link_to "Rimuovi tutti i filtri", search_path(get)
     end
   end
 
@@ -72,7 +72,7 @@ module SearchHelper
       content += "<li>"
       content += link_to_unless(params[:root_fond_id] == root_fond[0].to_s, "#{name}", search_path(get))
       content += "&nbsp;<em>(#{number_with_delimiter(root_fond[1])})</em>&nbsp;"
-      content += link_to "[ X ]", search_path(get.merge({:root_fond_id => nil})) if params[:root_fond_id] == root_fond[0].to_s
+      content += link_to(raw("&times;"), search_path(get.merge({:root_fond_id => nil})), :class => "filter-remove", :'aria-label' => "Togli il filtro #{name}") if params[:root_fond_id] == root_fond[0].to_s
       content += "</li>"
     end
     content.html_safe

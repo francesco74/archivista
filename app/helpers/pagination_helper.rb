@@ -9,19 +9,28 @@ module PaginationHelper
     protected
 
     def html_container(html)
-      tag :div, tag(:ul, html, :class => "pagination"), container_attributes
+      tag :nav, tag(:ul, html, :class => "pagination"), container_attributes.merge(:class => "pagination-wrapper", :'aria-label' => "Paginazione")
     end
 
     def page_number(page)
-      tag :li, link(page, page, :rel => rel_value(page)), :class => ('active' if page == current_page)
+      if page == current_page
+        tag :li, tag(:span, page, :class => "page-link", :'aria-current' => "page"), :class => "page-item active"
+      else
+        tag :li, link(page, page, :rel => rel_value(page), :class => "page-link", :'aria-label' => "Pagina #{page}"), :class => "page-item"
+      end
     end
 
     def gap
-      tag :li, link('&hellip;'.html_safe, '#'), :class => 'disabled'
+      tag :li, tag(:span, '&hellip;'.html_safe, :class => "page-link"), :class => "page-item disabled", :'aria-hidden' => "true"
     end
 
     def previous_or_next_page(page, text, classname)
-      tag :li, link(text, page || '#'), :class => [classname[0..3], classname, ('disabled' unless page)].join(' ')
+      label = classname.to_s.start_with?("prev") ? "Pagina precedente" : "Pagina successiva"
+      if page
+        tag :li, link(text, page, :class => "page-link", :'aria-label' => label), :class => "page-item"
+      else
+        tag :li, tag(:span, text, :class => "page-link", :'aria-hidden' => "true"), :class => "page-item disabled"
+      end
     end
   end
 

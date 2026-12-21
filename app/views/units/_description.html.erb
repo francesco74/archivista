@@ -431,17 +431,12 @@
 %>
 
 <% if (@unit.first_digital_object.present?) && (!thumb_digital.nil?) %>
-<ul class='thumbnails'>
-<%# Upgrade 2.0.0 inizio %>
-  <%# li class='span4' %>
-  <li class='col-xs-4'>
-<%# Upgrade 2.0.0 fine %>
-    <div class='thumbnail'>	
-		<%= link_to image_tag(thumb_digital['src'], :title => thumb_digital['title'], :alt => "Apri la galleria (#{items.size} immagini): #{thumb_digital['title']}"), '#', :class => 'thumbnail', :id => 'popup-gallery', :role => 'button' %>
-    <p><%= items.size %> immagini</p>
-    </div>
-  </li>
-</ul>
+<div class="unit-gallery">
+  <%= link_to '#', :id => 'popup-gallery', :role => 'button', :class => 'unit-gallery-link' do %>
+    <%= image_tag(thumb_digital['src'], :alt => "", :loading => "lazy") %>
+    <span class="unit-gallery-text"><%= it_icon('camera', 'icon-sm icon-primary me-1') %>Apri la galleria (<%= items.size %> <%= items.size == 1 ? "oggetto digitale" : "oggetti digitali" %>)</span>
+  <% end %>
+</div>
 <% end %>
 
 <%= permalink @unit %>

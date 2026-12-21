@@ -1,28 +1,30 @@
 <% title "Ricerca nel sito" %>
-<%# OPTIMIZE: migliorare leggibilità %>
-<h1 class="sr-only">Ricerca nel sito</h1>
-<div class="well">
-<%# Upgrade 2.0.0 inizio %>
-  <%#= form_tag search_path, :method => "get", :class => "form-inline", :style => "margin: 0;" do %>
-    <%# = text_field_tag :q, params[:q], :class => "span3", :placeholder => "Termini di ricerca" %>
-    <%# = text_field_tag :q, params[:q], :class => "col-xs-3", :placeholder => "Termini di ricerca" %>
-  <%= form_tag current_context_search_path, :method => "get", :class => "form-inline", :style => "margin: 0;", :role => "search" do %>
-    <%= label_tag :q, "Termini di ricerca", :class => "sr-only" %>
-    <%= search_field_tag :q, params[:q], :class => "span3 form-control", :placeholder => "Termini di ricerca" %>
-<%# Upgrade 2.0.0 fine %>
-    <%= label_tag :start, "Anno iniziale", :class => "sr-only" %>
-    <%= text_field_tag :start, params[:start], :class => "input-sm form-control", :placeholder => "Anno iniziale", :inputmode => "numeric" %>
-    <%= label_tag :end, "Anno finale", :class => "sr-only" %>
-    <%= text_field_tag :end, params[:end], :class => "input-sm form-control", :placeholder => "Anno finale", :inputmode => "numeric" %>
+<h1 class="page-title">Ricerca negli archivi</h1>
 
-    <div class="checkbox">
-      <label class="text-muted">
-        <%= check_box_tag "dob", value = "1", checked = params[:dob].present? %>
-        con oggetti digitali
-      </label>
+<div class="search-panel">
+  <%= form_tag current_context_search_path, :method => "get", :role => "search", :'aria-label' => "Ricerca negli archivi" do %>
+    <div class="row g-3 align-items-end">
+      <div class="col-12 col-lg-5">
+        <%= label_tag :q, "Termini di ricerca", :class => "form-label" %>
+        <%= search_field_tag :q, params[:q], :class => "form-control" %>
+      </div>
+      <div class="col-6 col-lg-2">
+        <%= label_tag :start, "Dall'anno", :class => "form-label" %>
+        <%= text_field_tag :start, params[:start], :class => "form-control", :inputmode => "numeric", :autocomplete => "off" %>
+      </div>
+      <div class="col-6 col-lg-2">
+        <%= label_tag :end, "All'anno", :class => "form-label" %>
+        <%= text_field_tag :end, params[:end], :class => "form-control", :inputmode => "numeric", :autocomplete => "off" %>
+      </div>
+      <div class="col-12 col-lg-3">
+        <button type="submit" id="search-button" class="btn btn-primary w-100"><%= it_icon('search', 'icon-white icon-sm me-1') %>Cerca</button>
+      </div>
     </div>
 
-    <%= button_tag "Cerca", :name => nil, :id => 'search-button', :class => "btn btn-default", :style => "width: 80px; margin-left: 10px;" %>
+    <div class="form-check mt-3 mb-0">
+      <%= check_box_tag "dob", "1", params[:dob].present? %>
+      <%= label_tag "dob", "Solo schede con oggetti digitali (immagini, PDF)" %>
+    </div>
 
     <% if @scope_fond %>
       <p id="search-scope-fond">
@@ -34,154 +36,139 @@
 
     <% advanced = params[:advanced].present? || params[:mode].present? && params[:mode] != "all" || params[:field].present? || Array(params[:fonds]).any? %>
     <details id="search-advanced"<%= " open" if advanced %>>
-      <summary>Ricerca avanzata</summary>
-      <div class="search-advanced-body">
-        <div class="form-group">
-          <%= label_tag :mode, "Cerca" %>
-          <%= select_tag :mode, options_for_select([["tutte le parole", "all"], ["almeno una parola", "any"], ["la frase esatta", "phrase"]], params[:mode]), :class => "form-control input-sm" %>
+      <summary><%= t('advanced_search') %></summary>
+      <div class="row g-3 mt-1">
+        <div class="col-12 col-md-6">
+          <%= label_tag :mode, "Cerca", :class => "form-label" %>
+          <%= select_tag :mode, options_for_select([["tutte le parole", "all"], ["almeno una parola", "any"], ["la frase esatta", "phrase"]], params[:mode]), :class => "form-select" %>
         </div>
-        <div class="form-group">
-          <%= label_tag :field, "nel campo" %>
-          <%= select_tag :field, options_for_select([["tutti i campi", ""], ["titolo / denominazione", "display_name"], ["descrizione / contenuto / storia", "content"], ["segnature e identificativi", "reference"], ["altri campi della scheda", "notes"], ["schede SC2 (grafica e fotografia)", "sc2"]], params[:field]), :class => "form-control input-sm" %>
+        <div class="col-12 col-md-6">
+          <%= label_tag :field, "Nel campo", :class => "form-label" %>
+          <%= select_tag :field, options_for_select([["tutti i campi", ""], ["titolo / denominazione", "display_name"], ["descrizione / contenuto / storia", "content"], ["segnature e identificativi", "reference"], ["altri campi della scheda", "notes"], ["schede SC2 (grafica e fotografia)", "sc2"]], params[:field]), :class => "form-select" %>
         </div>
-        <% if @fond_choices.present? %>
-          <fieldset id="search-fonds">
-            <legend>Solo nei complessi archivistici <small>(nessuna scelta: tutti)</small></legend>
-            <div class="search-fonds-list">
-              <% selected = Array(params[:fonds]).map(&:to_s) %>
-              <% @fond_choices.each do |id, name| %>
-                <div class="checkbox">
-                  <label><%= check_box_tag "fonds[]", id, selected.include?(id.to_s), :id => "fonds_#{id}" %> <%= name %></label>
-                </div>
-              <% end %>
-            </div>
-          </fieldset>
-        <% end %>
       </div>
+      <% if @fond_choices.present? %>
+        <fieldset id="search-fonds">
+          <legend>Solo nei complessi archivistici <small>(nessuna scelta: tutti)</small></legend>
+          <div class="search-fonds-list">
+            <% selected = Array(params[:fonds]).map(&:to_s) %>
+            <% @fond_choices.each do |id, name| %>
+              <div class="form-check">
+                <%= check_box_tag "fonds[]", id, selected.include?(id.to_s), :id => "fonds_#{id}" %>
+                <label for="fonds_<%= id %>"><%= name %></label>
+              </div>
+            <% end %>
+          </div>
+        </fieldset>
+      <% end %>
     </details>
   <% end %>
 </div>
 
 <% if @results.present? %>
-<div class="row">
-
-<%# Upgrade 2.0.0 inizio %>
-  <%# div id="ts-filters" class="span3" %>
-  <div id="ts-filters" class="col-xs-3">
-<%# Upgrade 2.0.0 fine %>
-    <h2>Filtra risultati</h2>
-    <ul class="ts-filters-box unstyled">
-      <% @counts.each do |klass, count| %>
-        <% unless count.zero? %>
-          <li><%= filter_by_scope(klass) %> <em>(<%= number_with_delimiter(count) %>)</em>
-            <%= link_to "[ X ]", search_path(search_query.reject {|k, v| rejectable_keys.include?(k.to_s)}) if params[:scope] == klass.singularize %>
-          </li>
-        <% end %>
-      <% end %>
-    </ul>
-    <% if params[:scope] && params[:scope] == "unit" %>
-      <h2>Complessi archivistici</h2>
-      <ul class="ts-filters-box unstyled">
-        <%= units_facets @facets %>
-        <% if @other_facets.present? %>
-          <li><a href="#" data-toggle="modal" data-target="#other-facets">altro</a></li>
+<div class="row g-4">
+  <div id="ts-filters" class="col-12 col-lg-3">
+    <button type="button" class="btn btn-outline-primary btn-sm w-100 d-lg-none" data-bs-toggle="collapse" data-bs-target="#ts-filters-body" aria-expanded="false" aria-controls="ts-filters-body">
+      <%= it_icon('funnel', 'icon-sm icon-primary me-1') %>Filtra i risultati
+    </button>
+    <div id="ts-filters-body" class="collapse d-lg-block">
+      <h2>Filtra risultati</h2>
+      <ul class="ts-filters-box">
+        <% @counts.each do |klass, count| %>
+          <% unless count.zero? %>
+            <li><%= filter_by_scope(klass) %> <em>(<%= number_with_delimiter(count) %>)</em>
+              <%= link_to raw('&times;'), search_path(search_query.reject {|k, v| rejectable_keys.include?(k.to_s)}), :class => "filter-remove", :'aria-label' => "Togli il filtro #{t(klass)}" if params[:scope] == klass.singularize %>
+            </li>
+          <% end %>
         <% end %>
       </ul>
-    <% end %>
-    <p id="ts-filters-close"><%= remove_filters %></p>
+      <% if params[:scope] && params[:scope] == "unit" %>
+        <h2>Complessi archivistici</h2>
+        <ul class="ts-filters-box">
+          <%= units_facets @facets %>
+          <% if @other_facets.present? %>
+            <li><button type="button" class="btn btn-link p-0" data-bs-toggle="modal" data-bs-target="#other-facets">altri complessi&hellip;</button></li>
+          <% end %>
+        </ul>
+      <% end %>
+      <p id="ts-filters-close"><%= remove_filters %></p>
+    </div>
   </div>
 
-<%# Upgrade 2.0.0 inizio %>
-  <%# div class="span9" %>
-  <div class="col-xs-9">
-<%# Upgrade 2.0.0 fine %>
-    <div id="ts-info" class="clearfix">
-      <div class="pull-left"><%= page_entries_info @results %></div>
-      <div class="pull-right">Ordina per: <%= switch_order(params[:sort]) %></div>
+  <div class="col-12 col-lg-9">
+    <h2 class="visually-hidden">Risultati</h2>
+    <div id="ts-info">
+      <div><%= page_entries_info @results %></div>
+      <div>Ordina per: <%= switch_order(params[:sort]) %></div>
     </div>
 
-      <% @results.each do |result| %>
-        <% klass = result.class.name.downcase %>
-        <% absolute_url = url_builder(result) %>
-        <% digital_object = result.first_digital_object %>
-        <div class="ts-result media">
-          <% if digital_object.present? %>
-            <div class="thumb">
-              <% digital_object.is_image? %>
-              <%= link_to image_tag(digital_object.asset(:thumb), :class => 'media-object', :alt => "Immagine: #{strip_tags(result.try(:display_name) || result.try(:name) || result.try(:title)).to_s.squish.truncate(120)}"), absolute_url, :tabindex => "-1", :'aria-hidden' => "true" %>
-            </div>
-          <% end %>
-          <div class="label"><%= t(klass) %></div>
+    <% @results.each do |result| %>
+      <% klass = result.class.name.downcase %>
+      <% absolute_url = url_builder(result) %>
+      <% digital_object = result.first_digital_object %>
+      <article class="ts-result">
+        <% if digital_object.present? %>
+          <div class="thumb">
+            <%= link_to image_tag(digital_object.asset(:thumb), :alt => "", :loading => "lazy"), absolute_url, :tabindex => "-1", :'aria-hidden' => "true" %>
+          </div>
+        <% end %>
+        <div class="ts-result-body">
+          <span class="badge rounded-pill ts-type ts-type-<%= klass %>"><%= t(klass) %></span>
           <% case klass %>
           <% when 'unit' %>
-            <p class="title">
-              <%= raw "&mdash;" * result.ancestry_depth %>
-<%# Upgrade 2.0.0 inizio %>
-<%# cambiato il riferimento a fond_unit_path con current_context_fond_unit_path %>
-<%# Upgrade 2.0.0 fine %>
+            <h3 class="title">
               <%= link_to sanitize(result.excerpts.title), current_context_fond_unit_path(result.fond_id, result) %>
-              <span class="events">
-                (<%= result.preferred_event.try(:full_display_date) || 's.d.' %>)
-              </span>
-            </p>
+              <span class="events">(<%= result.preferred_event.try(:full_display_date) || 's.d.' %>)</span>
+            </h3>
             <p class="path"><%= @paths[result.fond_id] %></p>
             <p class="snippet"><%= search_snippet(result, :content) %></p>
           <% when 'fond' %>
-            <p class="title">
-<%# Upgrade 2.0.0 inizio %>
-<%# cambiato il riferimento a fond_path con current_context_object_path %>
-<%# Upgrade 2.0.0 fine %>
+            <h3 class="title">
               <%= link_to sanitize(result.excerpts.name), current_context_object_path(result) %>
-              <span class="events">
-                (<%= result.preferred_event.try(:full_display_date) || 's.d.' %>)
-              </span>
-              <span class="muted"><%= "(#{result.fond_type})" if result.fond_type.present? %></span>
-            </p>
+              <span class="events">(<%= result.preferred_event.try(:full_display_date) || 's.d.' %>)</span>
+              <span class="text-muted"><%= "(#{result.fond_type})" if result.fond_type.present? %></span>
+            </h3>
             <p class="path"><%= @paths[result.id] if result.is_root? == false %></p>
             <p class="snippet"><%= search_snippet(result, :description) %></p>
           <% when 'creator' %>
-            <p class="title">
-<%# Upgrade 2.0.0 inizio %>
-<%# cambiato il riferimento a creator_path con current_context_object_path %>
-<%# Upgrade 2.0.0 fine %>
+            <h3 class="title">
               <%= link_to sanitize(result.excerpts.display_name), current_context_object_path(result) %>
-              <span class="events">
-                (<%= result.preferred_event.try(:full_display_date) || 's.d.' %>)
-              </span>
-            </p>
+              <span class="events">(<%= result.preferred_event.try(:full_display_date) || 's.d.' %>)</span>
+            </h3>
             <p class="snippet"><%= search_snippet(result, :history) %></p>
           <% when 'custodian' %>
-            <p class="title">
-<%# Upgrade 2.0.0 inizio %>
-<%# cambiato il riferimento a custodian_path con current_context_object_path %>
-<%# Upgrade 2.0.0 fine %>
+            <h3 class="title">
               <%= link_to sanitize(result.excerpts.display_name), current_context_object_path(result) %>
-            </p>
+            </h3>
             <p class="snippet"><%= search_snippet(result, :history) %></p>
           <% end %>
         </div>
-      <% end %>
-      <%= bs_paginate @results %>
+      </article>
+    <% end %>
+    <%= bs_paginate @results %>
   </div>
 </div>
 <% elsif !@no_query %>
-  <p class="text-warning">Nessun risultato trovato per i termini di ricerca.</p>
-  <p>Prova una ricerca meno specifica.</p>
-<% end %>
-
-<% if @other_facets.present? %>
-  <div id="other-facets" class="modal hide fade">
-    <div class="modal-header">
-      <button type="button" class="close" data-dismiss="modal" aria-label="Chiudi"><span aria-hidden="true">&times;</span></button>
-      <h3>Altri <%= t('fonds').downcase %> </h3>
-    </div>
-    <div class="modal-body">
-      <ul class="ts-filters-box unstyled">
-        <%= units_facets @other_facets %>
-      </ul>
-    </div>
+  <div class="alert alert-info" role="status">
+    <p class="mb-1">Nessun risultato trovato per i termini di ricerca.</p>
+    <p class="mb-0">Prova una ricerca meno specifica.</p>
   </div>
 <% end %>
 
-
-
+<% if @other_facets.present? %>
+  <div id="other-facets" class="modal fade" tabindex="-1" aria-labelledby="other-facets-title" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title h5" id="other-facets-title">Altri <%= t('fonds').downcase %></h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Chiudi"><%= it_icon('close') %></button>
+        </div>
+        <div class="modal-body">
+          <ul class="ts-filters-box">
+            <%= units_facets @other_facets %>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+<% end %>

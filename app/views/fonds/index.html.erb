@@ -16,7 +16,7 @@
 <%# Upgrade 2.0.0 fine %>
       <td><%= link_to fond.name, current_context_object_path(fond) %>
         <% if fond.fond_type.present? %>
-          <span class="muted">(<%= fond.fond_type %>)</span>
+          <span class="text-muted">(<%= fond.fond_type %>)</span>
         <% end %><br />
         <%= fond.preferred_event.try(:full_display_date) %>
       </td>

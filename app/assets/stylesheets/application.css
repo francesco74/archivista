@@ -1,0 +1,7 @@
+/*
+ * Fogli di stile dell'applicazione. Bootstrap Italia è un file a parte (public/bootstrap-italia),
+ * incluso dal layout prima di questo; provincia.css (public/stylesheets) dopo.
+ *
+ *= require magnific-popup
+ *= require master
+ */

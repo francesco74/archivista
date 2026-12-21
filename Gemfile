@@ -36,9 +36,9 @@ gem 'will_paginate', '~> 3.3'
 gem 'jquery-rails'
 gem 'pjax_rails', '~> 0.5'
 
-gem 'bootstrap-sass', '~> 3.4.1'
-gem 'sass-rails',     '~> 5.0'
+# Grafica: Bootstrap Italia 2.18.3 in public/bootstrap-italia (niente Sass da compilare)
 gem 'sprockets',      '~> 3.7'
+gem 'sprockets-rails', '~> 3.5'
 gem 'uglifier',       '>= 1.3.0'
 
 gem 'tzinfo-data'

@@ -53,6 +53,35 @@ module ApplicationHelper
 	end
 # Upgrade 2.0.0 fine
 
+  # Icona di Bootstrap Italia (sprite SVG in public/bootstrap-italia). Decorativa: il testo
+  # accessibile va sul link o pulsante che la contiene.
+  def it_icon(name, css = nil)
+    href = "#{public_asset('/bootstrap-italia/svg/sprites.svg')}#it-#{name}"
+    content_tag(:svg, tag.use(href: href), class: ["icon", css].compact.join(" "), 'aria-hidden': "true", focusable: "false")
+  end
+
+  # File in public/ con "?v=" e l'impronta del contenuto (vedi PublicFolderAssets)
+  def public_asset(path)
+    PublicFolderAssets.versioned(path)
+  end
+
+  # Nome mostrato nell'intestazione: quello del gruppo, se si consulta un gruppo
+  def header_site_name
+    (@group.nil? || @group.site_caption.blank?) ? site_name : @group.site_caption
+  end
+
+  # Voci del menu principale: [chiave di traduzione, percorso]
+  def main_menu_items
+    [
+      ['fonds', current_context_fonds_path],
+      ['creators', current_context_creators_path],
+      ['custodians', current_context_custodians_path],
+      ['institutions', current_context_institutions_path],
+      ['document_forms', current_context_document_forms_path],
+      ['projects', current_context_projects_path]
+    ]
+  end
+
   def fluid_layout?
     ["fonds", "units"].include?(controller_name) && action_name == "show"
   end
@@ -69,19 +98,6 @@ module ApplicationHelper
     " active " if controller == match
   end
 
-  def nav_link(target_controller, path)
-    active = controller_name == target_controller ? 'active' : nil
-
-    content_tag(:li, :class => active) do
-      link_to t(target_controller), path
-    end
-  end
-
-  # Enforce the textilize method:
-  # - do not convert square brackets, minus and plus signs
-  # - unescape the entities for special characters that have been escaped by RedCloth
-  # Testo Textile -> HTML. RedCloth 4.2 lascia passare l'HTML scritto nei campi: il risultato
-  # passa da sanitize (restano p, a, br, em, strong...; spariscono script, attributi on*, javascript:).
   def textilize(text)
     return "" if text.nil?
     sanitize(RedCloth.new(text.to_s).to_html)

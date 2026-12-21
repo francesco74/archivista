@@ -1,37 +1,33 @@
 <% title @unit ? @unit.name : @fond.name %>
 <% content_for :content do %>
-<div class="row-fluid">
-<%# Upgrade 2.0.0 inizio %>
-<%# div id="treeview-content" class="span12" %>
-  <%# div id="fonds-tree-wrapper" class="span3" %>
-<div id="treeview-content" class="col-xs-12">
-  <nav id="fonds-tree-wrapper" class="col-xs-3" aria-label="Albero dei complessi">
-<%# Upgrade 2.0.0 fine %>
+<div id="treeview-content">
+  <%# Su schermi stretti l'albero è un pannello che si apre con il pulsante %>
+  <button type="button" class="btn btn-outline-primary btn-sm tree-toggle d-lg-none" data-bs-toggle="collapse" data-bs-target="#fonds-tree-wrapper" aria-expanded="false" aria-controls="fonds-tree-wrapper">
+    <%= it_icon('list', 'icon-sm icon-primary') %> Struttura dell'archivio
+  </button>
+
+  <nav id="fonds-tree-wrapper" class="collapse" aria-label="Albero dei complessi">
+    <div id="tree-controls">
+      <span class="tree-controls-label">Struttura</span>
+      <button type="button" title="Chiudi tutti i rami dell'albero" aria-label="Chiudi tutti i rami dell'albero" id="collapse-tree">&minus;</button>
+      <button type="button" title="Espandi tutti i rami dell'albero" aria-label="Espandi tutti i rami dell'albero" id="expand-tree">+</button>
+    </div>
     <div id="fonds-tree">
       <%# filled by jsTree %>
     </div>
-    <div id="tree-controls">
-      <span title="Ridimensiona" id="handle" class="ui-resizable-handle" aria-hidden="true">|||</span>
-      <button type="button" title="Chiudi tutti i rami dell'albero" aria-label="Chiudi tutti i rami dell'albero" id="collapse-tree">-</button>
-      <button type="button" title="Espandi tutti i rami dell'albero" aria-label="Espandi tutti i rami dell'albero" id="expand-tree">+</button>
-    </div>
+    <%# Bordo destro trascinabile per allargare l'albero (solo schermi larghi) %>
+    <span title="Trascina per cambiare la larghezza dell'albero" id="handle" class="ui-resizable-handle d-none d-lg-block" aria-hidden="true"></span>
   </nav>
 
   <div id="main">
     <div id="main-wrapper">
       <ul id="tabs" class="nav nav-tabs">
-        <li class="<%= active_if controller_name, "fonds" %>">
-<%# Upgrade 2.0.0 inizio %>
-<%# cambiato il riferimento a fond_path(@fond) con current_context_object_path(@fond) %>
-<%# Upgrade 2.0.0 fine %>
-          <a id="tab-fonds" href="<%= current_context_object_path(@fond) %>"><%= t('description') %></a>
+        <li class="nav-item">
+          <a id="tab-fonds" class="nav-link<%= active_if controller_name, "fonds" %>" href="<%= current_context_object_path(@fond) %>"<%= raw(' aria-current="page"') if controller_name == "fonds" %>><%= t('description') %></a>
         </li>
-<%# Upgrade 2.0.0 inizio %>
-        <%# href = @units.size.zero? ? "#" : fond_unit_path(@fond, @units.first) %>
         <% href = @units.size.zero? ? current_context_object_path(@fond) + "/units" : current_context_fond_unit_path(@fond, @units.first) %>
-<%# Upgrade 2.0.0 fine %>
-        <li class="<%= active_if controller_name, "units" %>">
-          <a id="tab-units" href="<%= href %>"><%= t('units') %></a>
+        <li class="nav-item">
+          <a id="tab-units" class="nav-link<%= active_if controller_name, "units" %>" href="<%= href %>"<%= raw(' aria-current="page"') if controller_name == "units" %>><%= t('units') %></a>
         </li>
       </ul>
       <div class="tab-content">
@@ -48,20 +44,13 @@
 
         <div class="tab-pane<%= active_if controller_name, "units" %>" id="units">
           <% if controller_name == 'units' %>
-<%# Upgrade 2.0.0 inizio %>
-            <%# div id="units-tree-wrapper" class="span4" %>
-            <div id="units-tree-wrapper" class="col-xs-4">
-<%# Upgrade 2.0.0 fine %>
-              <div id="units-tree">
-                <%= render "units/list", :object => @units if @units %>
+            <div class="units-layout">
+              <div id="units-tree-wrapper">
+                <div id="units-tree">
+                  <%= render "units/list", :object => @units if @units %>
+                </div>
               </div>
-            </div>
-
-            <div>
-<%# Upgrade 2.0.0 inizio %>
-              <%# div id="main-unit" class="span8" %>
-              <div id="main-unit" class="col-xs-8">
-<%# Upgrade 2.0.0 fine %>
+              <div id="main-unit">
                 <div id="units-wrapper">
                   <%= render "units/description", :object => @unit if @unit %>
                 </div>
@@ -72,7 +61,6 @@
       </div>
     </div>
   </div>
-</div>
 </div>
 <% end %>
 

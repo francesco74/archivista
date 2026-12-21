@@ -48,8 +48,11 @@ cambiarle si rigenera il lock con la Ruby dell'immagine, come per Archimista.
 | `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USERNAME`, `DB_PASSWORD`, `DB_POOL` | database di Archimista (default `db`, 3306, `archimista`, `root`) |
 | `DIGIT_OBJ_HOST_URL` | indirizzo pubblico da cui si servono gli oggetti digitali, di solito quello di Archimista (es. `https://archimista.example.it`). Vuota = stesso server di ArchiVista, che però non ha i file |
 | `GROUP_IMAGES_HOST_URL` | come sopra, per loghi e immagini del carosello dei gruppi |
+| `HEADER_OWNER_NAME` | ente di appartenenza, nella barra sottile in cima alla pagina e nel piè di pagina (es. il nome della Provincia). Vuota = barra non mostrata |
+| `HEADER_OWNER_URL` | sito dell'ente: il nome nella barra diventa un collegamento |
+| `SITE_TAGLINE` | sottotitolo sotto il nome del sito (es. "Banca dati archivistica"). Vuota = nessun sottotitolo |
 
-Le due variabili degli indirizzi sono lette da `config/settings.yml`.
+Queste variabili sono lette da `config/settings.yml`.
 `ENABLE_ADVANCED_SEARCH` e `ADVANCED_SEARCH_URL` della 3.1.1 non servono più.
 
 ## Ricerca
@@ -79,15 +82,31 @@ se presente, è configurato in Archimista.
 
 ## JavaScript e CSS
 
+- **Grafica**: [Bootstrap Italia](https://italia.github.io/bootstrap-italia/) 2.18.3, la libreria
+  di Designers Italia (Bootstrap 5, licenza BSD-3). I file distribuiti dal pacchetto npm
+  (`bootstrap-italia-2.18.3.tgz`, integrità sha512 verificata) sono in `public/bootstrap-italia/`:
+  CSS e JavaScript (`bootstrap-italia.bundle.min.js`, caricato in fondo alla pagina), icone
+  (`svg/sprites.svg`, usate con l'helper `it_icon`) e il carattere Titillium Web (solo `woff2`,
+  dichiarato in `master.css`). Stanno fuori dalla pipeline perché il bundle è JavaScript moderno
+  che Uglifier non sa comprimere; gli indirizzi ricevono `?v=<impronta>` come `provincia.css`.
+  Per aggiornarla si sostituiscono i file con quelli di una versione nuova.
+  Niente Sass da compilare: le gemme `bootstrap-sass` e `sass-rails` (Sass 3.7, non più mantenuto)
+  sono state tolte.
+- `app/assets/stylesheets/master.css`: solo ciò che Bootstrap Italia non prevede (home, ricerca,
+  albero dei complessi). `public/stylesheets/provincia.css`: regole di accessibilità della Provincia
+  (collegamenti sempre sottolineati, focus da tastiera molto visibile), applicate per ultime.
+- **Telefono**: sotto i 992 pixel di larghezza (breakpoint `lg`) il menu si apre dal pulsante,
+  l'albero dei complessi e i filtri della ricerca sono pannelli richiudibili, l'elenco delle unità
+  sta sopra la scheda. Dopo la scelta di un nodo o di un'unità il pannello si chiude e la pagina
+  scorre al contenuto (`fonds.js`).
 - `app/assets/javascripts/application.js`: jQuery 3.7.1 (gemma `jquery-rails`), jQuery UI 1.13.3
-  (solo core, mouse e resizable, dai file del pacchetto npm ufficiale), Bootstrap 3.4.1
-  (`bootstrap-sass`, solo carousel, dropdown, modal, tab, transition), pjax (`pjax_rails` 0.5),
+  (solo core, mouse e resizable, dai file del pacchetto npm ufficiale), pjax (`pjax_rails` 0.5),
   jsTree 1.0-rc3, Magnific Popup 1.2.0, jQuery.scrollTo.
 - `vendor/assets/javascripts/jquery.browser-compat.js`: `$.browser`, `.andSelf()`, `.size()` per
   jsTree 1.0 (non c'è jQuery Migrate).
 - **Albero dei complessi**: jsTree annulla il clic sui nodi e pjax dalla 0.5 ignora i clic annullati;
   il caricamento della scheda è quindi fatto in `fonds.js` con `$.pjax(...)`.
-- `public/stylesheets/provincia.css` (stile della Rete) è fuori dalla pipeline: il suo indirizzo
+- `public/stylesheets/provincia.css` è fuori dalla pipeline: il suo indirizzo
   riceve `?v=<impronta del contenuto>` (`config/initializers/public_folder_assets.rb`), così dopo un
   aggiornamento i browser non usano la copia vecchia.
 

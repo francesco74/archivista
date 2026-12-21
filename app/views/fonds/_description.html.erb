@@ -6,11 +6,13 @@
 </h1>
 
 <% if isSearchAvailable? %>
-  <%= form_tag current_context_search_path, :method => "get", :class => "form-inline fond-search", :role => "search", :'aria-label' => "Ricerca nel complesso" do %>
+  <%= form_tag current_context_search_path, :method => "get", :class => "fond-search", :role => "search", :'aria-label' => "Ricerca nel complesso" do %>
     <%= hidden_field_tag :fond_id, @fond.id, :id => "fond_search_fond_id" %>
-    <%= label_tag :fond_search_q, "Cerca in questo complesso" %>
-    <%= search_field_tag :q, nil, :id => "fond_search_q", :class => "form-control input-sm", :placeholder => "Termini di ricerca" %>
-    <%= button_tag "Cerca", :name => nil, :class => "btn btn-default btn-sm" %>
+    <%= label_tag :fond_search_q, "Cerca in questo complesso", :class => "form-label" %>
+    <div class="input-group">
+      <%= search_field_tag :q, nil, :id => "fond_search_q", :class => "form-control" %>
+      <button type="submit" class="btn btn-outline-primary btn-sm">Cerca</button>
+    </div>
   <% end %>
 <% end %>
 
@@ -18,7 +20,7 @@
 <% if total_count > 0 %>
 <p>
   <%= number_with_delimiter(total_count) + " " + t('view_unit').downcase %>
-  <%= raw '<span class="muted"></span>' if @fond.is_root? %></p>
+  <%= raw '<span class="text-muted"></span>' if @fond.is_root? %></p>
 <% end %>
 
 <% if @fond.fond_type.present? %>

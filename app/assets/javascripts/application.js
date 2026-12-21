@@ -15,13 +15,6 @@
 //= require jquery_ujs
 //= require jquery.pjax
 //= require jquery-ui-1.13.3.resizable
-/* Upgrade 2.0.0 inizio */
-//= require bootstrap/carousel
-//= require bootstrap/dropdown
-//= require bootstrap/modal
-//= require bootstrap/tab
-//= require bootstrap/transition
-/* Upgrade 2.0.0 fine */
 //= require jsTree/jquery.jstree.min
 //= require jquery.magnific-popup-1.2.0.min
 //= require jquery.scrollTo.min

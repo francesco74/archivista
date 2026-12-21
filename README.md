@@ -10,6 +10,9 @@ Lucca), derivata da ArchiVista 3.1.1 e mantenuta dalla Provincia.
 
 ## Versione 4.0
 
+- **Nuova grafica secondo le linee guida di Designers Italia** (Bootstrap Italia), pensata anche
+  per il telefono: menu che si apre dal pulsante, ricerca in evidenza nella home, albero dei
+  complessi in un pannello richiudibile, filtri della ricerca a scomparsa.
 - **Ricerca su tutti i campi pubblici**, con ricerca avanzata (prima affidata ai progetti separati
   archivista-ng e archimista-api, che non servono più):
   - tutte le parole, almeno una, o la frase esatta;
@@ -22,9 +25,9 @@ Lucca), derivata da ArchiVista 3.1.1 e mantenuta dalla Provincia.
   diretto.
 - **Accessibilità** secondo le WCAG 2.1 livello AA (nessuna violazione rilevata da axe-core sulle
   pagine principali): navigazione da tastiera, collegamento "Vai al contenuto", pulsante per
-  fermare il carosello, testo leggibile con zoom al 200%.
+  carosello che scorre solo a comando, testo leggibile con zoom al 200%.
 - **Sicurezza**: corrette vulnerabilità di tipo SQL injection e cross-site scripting; librerie
-  aggiornate (jQuery 3, Bootstrap 3.4.1); container senza privilegi di root.
+  aggiornate (jQuery 3, Bootstrap Italia 2); container senza privilegi di root.
 - **Piattaforma aggiornata**: Ruby 3.4, Rails 8.1, Debian 13; il motore di ricerca Sphinx 2.2,
   non più mantenuto, è sostituito da Manticore Search, che ne è la continuazione.
 

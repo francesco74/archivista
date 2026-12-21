@@ -3,11 +3,30 @@ $(document).ready(function() {
 
   $.jstree._themes = '/assets/jsTree/themes/';
 
+  // Albero a fianco del contenuto solo su schermi larghi (breakpoint lg di Bootstrap Italia);
+  // sotto, l'albero è un pannello richiudibile sopra il contenuto.
+  var wideScreen = window.matchMedia('(min-width: 992px)');
+
+  // La larghezza dell'albero la decide il CSS (flex); jQuery UI resizable imposta anche
+  // l'altezza, che va tolta
   function reprocessWidths() {
-    var width = $('#fonds-tree-wrapper').width();
-    $('#fonds-tree-wrapper').css('height', 'auto');
-    $('#main').css('left', width + 'px');
-    $('#main-form-controls').css('left', width + 1 + 'px');
+    $('#fonds-tree-wrapper').css('height', '');
+  }
+
+  // Su schermi stretti, dopo la scelta di un nodo o di un'unità: si chiude il pannello
+  // dell'albero e si porta in vista il contenuto caricato
+  function revealOnSmallScreens(selector) {
+    if (wideScreen.matches) {
+      return;
+    }
+    var tree = document.getElementById('fonds-tree-wrapper');
+    if (tree && window.bootstrap && tree.classList.contains('show')) {
+      bootstrap.Collapse.getOrCreateInstance(tree, { toggle: false }).hide();
+    }
+    var target = document.querySelector(selector);
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
   }
 
   function cleanClassInfo() {
@@ -165,6 +184,11 @@ $(document).ready(function() {
       url: this.href,
       container: $(this).hasClass('load-units') ? '#units-tree' : '#fonds-wrapper'
     });
+    revealOnSmallScreens('#main');
+  });
+
+  $("#units-tree").on("click", ".load-unit", function() {
+    revealOnSmallScreens('#main-unit');
   });
 
   /* Update tabs links */
@@ -213,7 +237,7 @@ $(document).ready(function() {
 /* Upgrade 2.0.0 fine */
 
   /* Remember tree size */
-  $("#fonds-tree-wrapper").resizable({
+  if (wideScreen.matches) $("#fonds-tree-wrapper").resizable({
     // jQuery UI 1.13 cerca le maniglie date come selettore solo tra i figli
     // diretti; #handle è più in basso, quindi si passa l'elemento
     handles: {

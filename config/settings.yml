@@ -26,3 +26,10 @@ standalone_site_version: "3.1.0"
 digital_objects_host: <%= ENV['DIGIT_OBJ_HOST_URL'] %>
 
 group_images_host: <%= ENV['GROUP_IMAGES_HOST_URL'] %>
+
+# Intestazione secondo le linee guida Designers Italia (Bootstrap Italia).
+# Ente di appartenenza, nella barra sottile in alto (con il suo sito), e sottotitolo del sito
+# sotto il nome. Vuoti = non mostrati.
+header_owner_name: <%= ENV['HEADER_OWNER_NAME'] %>
+header_owner_url: <%= ENV['HEADER_OWNER_URL'] %>
+site_tagline: <%= ENV['SITE_TAGLINE'] %>

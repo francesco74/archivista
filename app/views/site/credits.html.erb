@@ -1,10 +1,10 @@
 <% title "Credits" %>
-<h1 class="sr-only">Credits</h1>
+<h1 class="page-title">Credits</h1>
 
-<div class="col-xs-8" style="text-align: justify; font-size: 13px;">
-  <div style="margin-top: 1em;">
+<div class="credits col-lg-9">
+  <div>
     <strong>2015 - in corso</strong>
-    <div style="margin-bottom: 0px;">
+    <div>
       Promozione e finanziamento
       <ul>
         <li>
@@ -15,7 +15,7 @@
         </li>
       </ul>
     </div>
-    <div style="margin-bottom: 0px;">
+    <div>
       Comitato di pilotaggio
       <ul>
         <li>
@@ -31,7 +31,7 @@
     </div>
   </div>
 
-  <div style="margin-top: 2em;">
+  <div class="mt-4">
     <strong>Informazioni</strong>
     <ul>
       <li>
@@ -43,7 +43,7 @@
     </ul>
   </div>
 
-  <div style="margin-top: 2em;">
+  <div class="mt-4">
     <strong><%= application_name %></strong>
     <p>
       Sino alla versione 3.1.1: <%= link_to("INGLOBA360 s.r.l.", "http://www.ingloba360.it/", { target: "_blank" }) %>, Matera
@@ -53,12 +53,12 @@
     </p>
   </div>
 
-  <div style="margin-top: 2em;">
+  <div class="mt-4">
     <strong>Licenza</strong>.&nbsp;
     Questo programma &egrave; software libero; &egrave; lecito redistribuirlo o modificarlo secondo i termini della GNU General Public License come &egrave; pubblicata dalla Free Software Foundation; o la versione 2 della licenza o una versione successiva.
   </div>
 
   <div id="read-license">
-    <pre class="pre-scrollable" tabindex="0" role="region" aria-label="Testo della licenza"><%= File.read(Rails.root.join("LICENSE")) %></pre>
+    <pre class="license-text" tabindex="0" role="region" aria-label="Testo della licenza"><%= File.read(Rails.root.join("LICENSE")) %></pre>
   </div>
 </div>

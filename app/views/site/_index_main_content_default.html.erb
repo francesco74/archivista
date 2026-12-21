@@ -1,6 +1,6 @@
-<div>
-  <div>
-    <h2>
+<div class="row g-4">
+  <div class="col-12">
+    <h2 class="h4">
 			<% if Settings.app_edition == "standalone" %>
 				Benvenuto in <strong><%= application_name %>&nbsp;<%= application_version %></strong>.
 			<% else %>
@@ -19,8 +19,8 @@
     </p>
   </div>
 
-  <div>
-    <h2>
+  <div class="col-lg-6">
+    <h2 class="h4">
 			<%
 				case Settings.app_edition
 					when "standalone"
@@ -44,8 +44,8 @@
     </p>
   </div>
 
-  <div>
-    <h2>
+  <div class="col-lg-6">
+    <h2 class="h4">
       <strong>Modifiche introdotte per BiblioLucca sezione Archivi</strong>
     </h2>
     <ul>
