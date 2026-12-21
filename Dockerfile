@@ -1,18 +1,21 @@
 # Archivista - immagine riproducibile (4.0)
 #
-# Debian 12 "bookworm", Ruby 3.4, Bundler 2.6, Rails 8.1, Manticore Search.
+# Debian 13 "trixie", Ruby 3.4, Bundler 2.6, Rails 8.1, Manticore Search.
 # Le versioni delle gemme sono bloccate dal Gemfile.lock.
 #
 # Build:  docker build -t <registry>/archivista-plu:<versione> .
 
-# Debian 12 è supportata (LTS fino a giugno 2028): si usano i repository standard dell'immagine.
-FROM ruby:3.4.13-bookworm
+# Debian 13 (supportata fino al 2028, LTS fino al 2030): la 12 ha solo il supporto LTS
+# da giugno 2026, che non copre tutti i pacchetti.
+FROM ruby:3.4.13-trixie
 
 # Motore di ricerca: Sphinx 2.2 non è più distribuito né mantenuto. Manticore Search è il
 # suo fork mantenuto, legge la stessa configurazione ed è supportato da Thinking Sphinx 5.
 # Repository ufficiale Manticore; la chiave si accetta solo se l'impronta è quella attesa.
 # - manticore-server-core: searchd; manticore-tools: indexer
 # - libmariadb3: client MySQL caricato dall'indexer per leggere il database
+# Manticore non ha ancora un repository per Debian 13: si usano i pacchetti per Debian 12,
+# compatibili (dipendono solo dalla libc); da cambiare quando esce manticoresearch_trixie.
 ARG MANTICORE_VERSION=32.1.3-26112010-9d4cd4df2
 ARG MANTICORE_KEY_FPR=1E5171BE1E522F8C900D0FF4B48FF4F279F5BFA6
 RUN curl -fsSL -o /tmp/manticore.asc https://repo.manticoresearch.com/GPG-KEY-SHA256-manticore \
