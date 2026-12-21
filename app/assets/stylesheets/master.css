@@ -28,7 +28,7 @@ body { flex-direction: column; min-height: 100vh; }
 
 /* Intestazione */
 .it-header-center-wrapper .it-brand-wrapper a { gap: .75rem; }
-.site-logo { flex: none; width: 64px; height: 64px; border-radius: 4px; background: #fff; }
+.site-logo { flex: none; width: auto; height: 64px; max-width: 200px; object-fit: contain; border-radius: 4px; }
 .header-search { align-items: center; background: #fff; border-radius: 4px; padding: 0 .25rem 0 .75rem; }
 .header-search .form-control { border: 0; box-shadow: none; height: 2.5rem; min-width: 16rem; padding: 0; background: transparent; }
 .header-search .btn { padding: .4rem .6rem; box-shadow: none; }
@@ -40,7 +40,7 @@ body { flex-direction: column; min-height: 100vh; }
   .it-header-navbar-wrapper nav .navbar-nav li a.nav-link { padding: 13px 14px; font-size: 1rem; }
 }
 @media (max-width: 991.98px) {
-  .site-logo { width: 44px; height: 44px; }
+  .site-logo { height: 44px; max-width: 140px; }
 }
 
 /* Titoli e schede descrittive */

@@ -18,16 +18,16 @@
     </div>
 
     <header class="it-header-wrapper" id="site-header">
-      <% if Settings.header_owner_name.present? %>
+      <% if header_owner_name.present? %>
         <div class="it-header-slim-wrapper">
           <div class="container">
             <div class="row">
               <div class="col-12">
                 <div class="it-header-slim-wrapper-content">
-                  <% if Settings.header_owner_url.present? %>
-                    <a class="navbar-brand" href="<%= Settings.header_owner_url %>"><%= Settings.header_owner_name %></a>
+                  <% if header_owner_url.present? %>
+                    <a class="navbar-brand" href="<%= header_owner_url %>"><%= header_owner_name %></a>
                   <% else %>
-                    <span class="navbar-brand"><%= Settings.header_owner_name %></span>
+                    <span class="navbar-brand"><%= header_owner_name %></span>
                   <% end %>
                 </div>
               </div>
@@ -44,11 +44,11 @@
                 <div class="it-header-center-content-wrapper">
                   <div class="it-brand-wrapper">
                     <a href="<%= current_context_root_path %>">
-                      <img class="site-logo" src="<%= public_asset('/images/logo.jpg') %>" alt="" width="64" height="64">
+                      <img class="site-logo" src="<%= header_logo_url %>" alt="" height="64">
                       <div class="it-brand-text">
                         <div class="it-brand-title"><%= header_site_name %></div>
-                        <% if Settings.site_tagline.present? %>
-                          <div class="it-brand-tagline d-none d-md-block"><%= Settings.site_tagline %></div>
+                        <% if header_tagline.present? %>
+                          <div class="it-brand-tagline d-none d-md-block"><%= header_tagline %></div>
                         <% end %>
                       </div>
                     </a>
@@ -124,8 +124,8 @@
                 <a href="<%= current_context_root_path %>">
                   <div class="it-brand-text">
                     <div class="it-brand-title"><%= header_site_name %></div>
-                    <% if Settings.header_owner_name.present? %>
-                      <div class="it-brand-tagline"><%= Settings.header_owner_name %></div>
+                    <% if header_owner_name.present? %>
+                      <div class="it-brand-tagline"><%= header_owner_name %></div>
                     <% end %>
                   </div>
                 </a>

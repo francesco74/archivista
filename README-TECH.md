@@ -28,6 +28,7 @@ ricostruito a ogni avvio.
 | `app/models/concerns/search_text.rb` | testo dei record collegati aggiunto all'indice (`search_extra_text`) |
 | `app/controllers/search_controller.rb` | ricerca semplice e avanzata |
 | `config/initializers/start_thinking_sphinx.rb` | indicizzazione e avvio di Manticore all'avvio di Rails |
+| `app/models/site_setting.rb` | logo e testi dell'intestazione scritti da Archimista (sola lettura) |
 | `config/settings.yml` | nome e versione mostrata del sito (`server_app_version`, `server_site_version`: 4.0.0), indirizzi degli oggetti digitali |
 | `config/thinking_sphinx.yml` | porta e tabella dei caratteri (lettere accentate) |
 
@@ -48,11 +49,21 @@ cambiarle si rigenera il lock con la Ruby dell'immagine, come per Archimista.
 | `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USERNAME`, `DB_PASSWORD`, `DB_POOL` | database di Archimista (default `db`, 3306, `archimista`, `root`) |
 | `DIGIT_OBJ_HOST_URL` | indirizzo pubblico da cui si servono gli oggetti digitali, di solito quello di Archimista (es. `https://archimista.example.it`). Vuota = stesso server di ArchiVista, che però non ha i file |
 | `GROUP_IMAGES_HOST_URL` | come sopra, per loghi e immagini del carosello dei gruppi |
-| `HEADER_OWNER_NAME` | ente di appartenenza, nella barra sottile in cima alla pagina e nel piè di pagina (es. il nome della Provincia). Vuota = barra non mostrata |
-| `HEADER_OWNER_URL` | sito dell'ente: il nome nella barra diventa un collegamento |
-| `SITE_TAGLINE` | sottotitolo sotto il nome del sito (es. "Banca dati archivistica"). Vuota = nessun sottotitolo |
+| `HEADER_OWNER_NAME`, `HEADER_OWNER_URL`, `SITE_TAGLINE` | ente di appartenenza (barra sottile in cima e piè di pagina), suo sito, sottotitolo sotto il nome. Valori di riserva: di norma si impostano in Archimista, "Sito pubblico" |
 
 Queste variabili sono lette da `config/settings.yml`.
+
+### Logo e testi dell'intestazione
+
+Si impostano in Archimista (Strumenti, "Sito pubblico", solo superadmin) e Archivista li legge
+dalla tabella `site_settings`. Il logo mostrato è, nell'ordine:
+
+1. nelle pagine di un gruppo, il primo logo del gruppo (Archimista, Gestione gruppi);
+2. il logo di "Sito pubblico", servito da Archimista (`GROUP_IMAGES_HOST_URL`);
+3. `public/images/logo.jpg`.
+
+Se la tabella non esiste ancora (Archimista non aggiornato), Archivista usa il logo predefinito e
+le variabili d'ambiente.
 `ENABLE_ADVANCED_SEARCH` e `ADVANCED_SEARCH_URL` della 3.1.1 non servono più.
 
 ## Ricerca

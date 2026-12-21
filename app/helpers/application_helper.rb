@@ -65,6 +65,38 @@ module ApplicationHelper
     PublicFolderAssets.versioned(path)
   end
 
+  # Impostazioni di "Sito pubblico" (Archimista), lette una volta per pagina
+  def site_setting
+    return @site_setting if defined?(@site_setting)
+    @site_setting = SiteSetting.current
+  end
+
+  # Logo dell'intestazione: quello del gruppo, se si consulta un gruppo che ne ha uno; poi quello
+  # caricato in "Sito pubblico"; altrimenti il logo predefinito (public/images/logo.jpg)
+  def header_logo_url
+    group_logo = @group.logo_images.order(:position).first if @group
+    if group_logo
+      group_logo.asset(:logo)
+    elsif site_setting&.logo.present?
+      site_setting.logo.url(:header)
+    else
+      public_asset('/images/logo.jpg')
+    end
+  end
+
+  # Testi dell'intestazione: da "Sito pubblico" o, se vuoti, dalle variabili d'ambiente
+  def header_owner_name
+    site_setting&.owner_name.presence || Settings.header_owner_name.presence
+  end
+
+  def header_owner_url
+    site_setting&.owner_url.presence || Settings.header_owner_url.presence
+  end
+
+  def header_tagline
+    site_setting&.tagline.presence || Settings.site_tagline.presence
+  end
+
   # Nome mostrato nell'intestazione: quello del gruppo, se si consulta un gruppo
   def header_site_name
     (@group.nil? || @group.site_caption.blank?) ? site_name : @group.site_caption
