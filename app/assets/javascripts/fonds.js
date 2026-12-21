@@ -149,6 +149,24 @@ $(document).ready(function() {
     });
   });
 
+  /* Clic sui nodi dell'albero: jsTree annulla il clic (preventDefault) e
+     pjax dalla 0.5 ignora i clic annullati, quindi le associazioni
+     $(document).pjax('a.load-fond' ...) di master.js non bastano più. */
+  $("#fonds-tree").on("click", "a.load-fond, a.load-units", function(event) {
+    if (event.which > 1) {
+      return;
+    }
+    if (event.metaKey || event.ctrlKey || event.shiftKey) {
+      // anche l'apertura in una nuova scheda è bloccata da jsTree
+      window.open(this.href, '_blank', 'noopener');
+      return;
+    }
+    $.pjax({
+      url: this.href,
+      container: $(this).hasClass('load-units') ? '#units-tree' : '#fonds-wrapper'
+    });
+  });
+
   /* Update tabs links */
   $("#fonds-tree").on("click", ".load-fond", function() {
     href = $(this).attr('href');
@@ -196,8 +214,10 @@ $(document).ready(function() {
 
   /* Remember tree size */
   $("#fonds-tree-wrapper").resizable({
+    // jQuery UI 1.13 cerca le maniglie date come selettore solo tra i figli
+    // diretti; #handle è più in basso, quindi si passa l'elemento
     handles: {
-      'e': "#handle"
+      'e': $("#handle")
     },
     minWidth: 180,
     maxWidth: 760,
