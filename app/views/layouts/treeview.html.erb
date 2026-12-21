@@ -5,17 +5,17 @@
 <%# div id="treeview-content" class="span12" %>
   <%# div id="fonds-tree-wrapper" class="span3" %>
 <div id="treeview-content" class="col-xs-12">
-  <div id="fonds-tree-wrapper" class="col-xs-3">
+  <nav id="fonds-tree-wrapper" class="col-xs-3" aria-label="Albero dei complessi">
 <%# Upgrade 2.0.0 fine %>
     <div id="fonds-tree">
       <%# filled by jsTree %>
     </div>
     <div id="tree-controls">
-      <span title="Ridimensiona" id="handle" class="ui-resizable-handle">|||</span>
-      <span title="Chiudi tutti i rami dell'albero" id="collapse-tree">-</span>
-      <span title="Espandi tutti i rami dell'albero" id="expand-tree">+</span>  
+      <span title="Ridimensiona" id="handle" class="ui-resizable-handle" aria-hidden="true">|||</span>
+      <button type="button" title="Chiudi tutti i rami dell'albero" aria-label="Chiudi tutti i rami dell'albero" id="collapse-tree">-</button>
+      <button type="button" title="Espandi tutti i rami dell'albero" aria-label="Espandi tutti i rami dell'albero" id="expand-tree">+</button>
     </div>
-  </div>
+  </nav>
 
   <div id="main">
     <div id="main-wrapper">

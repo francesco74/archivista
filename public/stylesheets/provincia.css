@@ -1,8 +1,20 @@
+/* Su schermi stretti, o con la pagina ingrandita (zoom 200%), la casella di ricerca va sotto
+   il menu invece di sparire (WCAG 1.4.4 / 1.4.10); la barra non resta fissa per non coprire il contenuto */
 @media (max-width: 800px) {
   #navbar-form-wrapper {
-    display:none;
-    visibility: hidden;
- }
+    clear: both;
+    float: none;
+  }
+  #navbar-form-wrapper .navbar-form {
+    float: none !important;
+    margin: 0 0 8px 0;
+  }
+  .navbar-fixed-top {
+    position: static;
+  }
+  body {
+    padding-top: 0 !important;
+  }
 }
   
   
@@ -109,7 +121,6 @@ a:focus, button:focus, input:focus {
 */
 
 body {
-  line-height: 21px !important;
   font-size: 14px !important;
 }
 
@@ -166,3 +177,50 @@ body {
   position: relative;
 }
 */
+
+/* ACCESSIBILITÀ (WCAG 2.1 AA) */
+
+/* Link "Vai al contenuto": visibile solo quando riceve il focus da tastiera */
+.skip-link.sr-only-focusable:focus {
+  position: fixed !important;
+  top: 4px;
+  left: 4px;
+  z-index: 2000;
+  padding: 8px 12px;
+  background: #fff;
+  border: 2px solid #007acc !important;
+  font-weight: bold;
+}
+
+/* Il contenuto principale riceve il focus dal link "Vai al contenuto" senza bordo */
+#content:focus {
+  outline: none;
+}
+
+/* Interlinea proporzionale al testo: l'utente può ingrandire testo e spaziatura (1.4.4, 1.4.12) */
+body {
+  line-height: 1.5 !important;
+}
+
+/* Pulsanti dell'albero: ora sono <button>, raggiungibili da tastiera */
+#collapse-tree, #expand-tree {
+  border: 0;
+  padding: 0;
+}
+#collapse-tree:focus, #expand-tree:focus, .carousel-pause:focus {
+  outline: 2px solid #007acc !important;
+  outline-offset: 2px !important;
+}
+
+.carousel-pause {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  z-index: 20;
+}
+
+/* Testo segnaposto con contrasto sufficiente (1.4.3) */
+::placeholder {
+  color: #595959;
+  opacity: 1;
+}

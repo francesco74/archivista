@@ -28,7 +28,7 @@ en:
   rows_range: "From 1 to 100"
   tmp_title: "Temporary title for the new units"
   tmp_unit_type: "Type of the new units"
-  start_at: "Starts at&hellip;"
+  start_at: "Starts at…"
   error_no_units_selected: "Please select at least one unit"
   confirm_destroy: "Are you sure to destroy the selected units and all the dependent subunits?"
   number_of_rows: "Number of records should be between 1 and 100"
@@ -199,7 +199,7 @@ it:
         subsubunit: "SSU"
       dialogs:
         add_rows:
-        title: "Aggiungi unit&agrave;"
+        title: "Aggiungi unità"
       events:
         title: "Estremi cronologici"
       columns:
@@ -212,11 +212,11 @@ it:
         save: "Salva"
   reorder_add: "+ aggiungi"
   reorder_remove: "- rimuovi"
-  how_many_rows: "Quante unit&agrave; vuoi creare?"
+  how_many_rows: "Quante unità vuoi creare?"
   rows_range: "Da 1 a 100"
   tmp_title: "Titolo provvisorio delle nuove unità"
   tmp_unit_type: "Tipologia delle nuove unità"
-  start_at: "Inizia da&hellip;"
+  start_at: "Inizia da…"
   error_no_units_selected: "Selezionare almeno una scheda unità"
   confirm_destroy: "Sei sicuro di voler eliminare definitivamente le unità selezionate e tutte le sottounità dipendenti?"
   number_of_rows: "Il numero di record deve essere tra 1 e 100"

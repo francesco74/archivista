@@ -1,7 +1,7 @@
 # Common keys
 
 it:
-  advanced_search: "Ricerca avanzata sulle unit&agrave;"
+  advanced_search: "Ricerca avanzata sulle unità"
                                                             
   show_all: "Vedi tutti"
   updated_at: "Data modifica"
@@ -55,10 +55,10 @@ it:
 # Upgrade 2.0.0 fine
   count:
     creators:
-        one: "&Egrave; stato trovato %{count} soggetto produttore."
+        one: "È stato trovato %{count} soggetto produttore."
         other: "Sono stati trovati %{count} soggetti produttori."
     custodians:
-        one: "&Egrave; stato trovato %{count} soggetto conservatore."
+        one: "È stato trovato %{count} soggetto conservatore."
         other: "Sono stati trovati %{count} soggetti conservatori."
     fonds:
         success:
@@ -89,7 +89,7 @@ it:
         unit:
           not_matching_parent_and_fond: "Il complesso specificato non corrisponde all'unità di livello superiore"
           not_matching_fond_and_root_fond: "Il complesso principale non è compatibile con il complesso di appartenenza"
-          not_allowed_ancestry_depth: "Non &egrave; possibile creare sottounit&agrave; a questo livello"
+          not_allowed_ancestry_depth: "Non è possibile creare sottounità a questo livello"
         fond:
           at_most_one_custodian: "Un complesso può avere un solo soggetto conservatore"
     models:

@@ -437,7 +437,7 @@
   <li class='col-xs-4'>
 <%# Upgrade 2.0.0 fine %>
     <div class='thumbnail'>	
-		<%= link_to image_tag(thumb_digital['src'], :title => thumb_digital['title']), '#', :class => 'thumbnail', :id => 'popup-gallery' %>
+		<%= link_to image_tag(thumb_digital['src'], :title => thumb_digital['title'], :alt => "Apri la galleria (#{items.size} immagini): #{thumb_digital['title']}"), '#', :class => 'thumbnail', :id => 'popup-gallery', :role => 'button' %>
     <p><%= items.size %> immagini</p>
     </div>
   </li>

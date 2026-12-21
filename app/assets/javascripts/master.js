@@ -20,6 +20,21 @@ $(document).ready(function() {
 	$('.carousel').carousel({
 		 interval: 6000
 	});
+
+	// Accessibilità (WCAG 2.2.2): pulsante per fermare lo scorrimento automatico;
+	// il carosello si ferma anche quando il focus della tastiera è al suo interno.
+	$('.carousel').each(function() {
+		var $carousel = $(this);
+		var $button = $carousel.find('.carousel-pause');
+		var paused = false;
+		$button.on('click', function() {
+			paused = !paused;
+			$carousel.carousel(paused ? 'pause' : 'cycle');
+			$button.text(paused ? 'Riprendi' : 'Pausa').attr('aria-pressed', paused ? 'true' : 'false');
+		});
+		$carousel.on('focusin', function() { $carousel.carousel('pause'); });
+		$carousel.on('focusout', function() { if (!paused) { $carousel.carousel('cycle'); } });
+	});
 /* Upgrade 2.2.0 fine */
 
 });

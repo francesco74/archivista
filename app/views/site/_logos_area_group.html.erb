@@ -4,9 +4,9 @@
     <% imgClassName = (index == 0) ? "imgGroupImageLogo imgGroupImageLogoFirst" : "imgGroupImageLogo imgGroupImageLogoOther" %>
 
     <% if !group_image.description.nil? && group_image.description != "" %>
-      <%= link_to image_tag(group_image.asset(:logo), :class => imgClassName), group_image.description, { target: "_blank", title: group_image.description } %>
+      <%= link_to image_tag(group_image.asset(:logo), :class => imgClassName, :alt => "#{group_image.title.presence || 'Logo'} (si apre in una nuova finestra)"), group_image.description, { target: "_blank", rel: "noopener", title: group_image.description } %>
     <% else %>
-      <%= image_tag(group_image.asset(:logo), :class => imgClassName) %>
+      <%= image_tag(group_image.asset(:logo), :class => imgClassName, :alt => group_image.title.to_s) %>
     <% end %>
   <% end %>
 </div>

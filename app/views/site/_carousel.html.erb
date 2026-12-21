@@ -1,5 +1,5 @@
 <%# Upgrade 2.0.0 inizio %>
-<div id="home-carousel" class="carousel slide">
+<div id="home-carousel" class="carousel slide" role="region" aria-roledescription="carosello" aria-label="Immagini in evidenza">
   <% if @carousel_images.count > 1 %>
     <ol class="carousel-indicators">
       <% @carousel_images.each_with_index do |group_image, index| %>
@@ -10,7 +10,7 @@
   <div class="carousel-inner">
     <% @carousel_images.each_with_index do |group_image, index| %>
       <div class="<%= (index == 0 ? 'active item' : 'item') %>" >
-        <img src="<%= group_image.asset(:carousel) %>" alt="" class="imgGroupImageCarousel">
+        <img src="<%= group_image.asset(:carousel) %>" alt="<%= group_image.title %>" class="imgGroupImageCarousel">
         <% if !group_image.description.nil? && group_image.description != "" %>
           <div class="carousel-caption">
             <p><%= group_image.description %> </p>
@@ -20,8 +20,10 @@
     <% end %>
   </div>
   <% if @carousel_images.count > 1 %>
-    <a class="carousel-control left" href="#home-carousel" data-slide="prev">&lsaquo;</a>
-    <a class="carousel-control right" href="#home-carousel" data-slide="next">&rsaquo;</a>
+    <a class="carousel-control left" href="#home-carousel" data-slide="prev" role="button" aria-label="Immagine precedente"><span aria-hidden="true">&lsaquo;</span></a>
+    <a class="carousel-control right" href="#home-carousel" data-slide="next" role="button" aria-label="Immagine successiva"><span aria-hidden="true">&rsaquo;</span></a>
+    <%# WCAG 2.2.2: lo scorrimento automatico deve potersi fermare %>
+    <button type="button" class="carousel-pause btn btn-default btn-xs" aria-pressed="false">Pausa</button>
   <% end %>
 </div>
 <%# Upgrade 2.0.0 fine %>

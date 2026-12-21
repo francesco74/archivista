@@ -1,15 +1,19 @@
 <% title "Ricerca nel sito" %>
 <%# OPTIMIZE: migliorare leggibilità %>
+<h1 class="sr-only">Ricerca nel sito</h1>
 <div class="well">
 <%# Upgrade 2.0.0 inizio %>
   <%#= form_tag search_path, :method => "get", :class => "form-inline", :style => "margin: 0;" do %>
     <%# = text_field_tag :q, params[:q], :class => "span3", :placeholder => "Termini di ricerca" %>
     <%# = text_field_tag :q, params[:q], :class => "col-xs-3", :placeholder => "Termini di ricerca" %>
-  <%= form_tag current_context_search_path, :method => "get", :class => "form-inline", :style => "margin: 0;" do %>
-    <%= text_field_tag :q, params[:q], :class => "span3 form-control", :placeholder => "Termini di ricerca" %>
+  <%= form_tag current_context_search_path, :method => "get", :class => "form-inline", :style => "margin: 0;", :role => "search" do %>
+    <%= label_tag :q, "Termini di ricerca", :class => "sr-only" %>
+    <%= search_field_tag :q, params[:q], :class => "span3 form-control", :placeholder => "Termini di ricerca" %>
 <%# Upgrade 2.0.0 fine %>
-    <%= text_field_tag :start, params[:start], :class => "input-sm form-control", :placeholder => "Anno iniziale" %>
-    <%= text_field_tag :end, params[:end], :class => "input-sm form-control", :placeholder => "Anno finale" %>
+    <%= label_tag :start, "Anno iniziale", :class => "sr-only" %>
+    <%= text_field_tag :start, params[:start], :class => "input-sm form-control", :placeholder => "Anno iniziale", :inputmode => "numeric" %>
+    <%= label_tag :end, "Anno finale", :class => "sr-only" %>
+    <%= text_field_tag :end, params[:end], :class => "input-sm form-control", :placeholder => "Anno finale", :inputmode => "numeric" %>
 
     <div class="checkbox">
       <label class="text-muted">
@@ -68,7 +72,7 @@
           <% if digital_object.present? %>
             <div class="thumb">
               <% digital_object.is_image? %>
-              <%= link_to (image_tag(digital_object.asset(:thumb), :class => 'media-object')), absolute_url %>
+              <%= link_to image_tag(digital_object.asset(:thumb), :class => 'media-object', :alt => "Immagine: #{strip_tags(result.try(:display_name) || result.try(:name) || result.try(:title)).to_s.squish.truncate(120)}"), absolute_url, :tabindex => "-1", :'aria-hidden' => "true" %>
             </div>
           <% end %>
           <div class="label"><%= t(klass) %></div>
@@ -131,7 +135,7 @@
 <% if @other_facets.present? %>
   <div id="other-facets" class="modal hide fade">
     <div class="modal-header">
-      <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+      <button type="button" class="close" data-dismiss="modal" aria-label="Chiudi"><span aria-hidden="true">&times;</span></button>
       <h3>Altri <%= t('fonds').downcase %> </h3>
     </div>
     <div class="modal-body">

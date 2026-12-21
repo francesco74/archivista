@@ -7,6 +7,7 @@
 
 <% total_count = @fond.is_root? ? @fond.active_descendant_units_count : @fond.total_count_published_unit_children2 %>
 <% if total_count > 0 %>
+<p>
   <%= number_with_delimiter(total_count) + " " + t('view_unit').downcase %>
   <%= raw '<span class="muted"></span>' if @fond.is_root? %></p>
 <% end %>

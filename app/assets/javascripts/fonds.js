@@ -234,8 +234,8 @@ $(document).ready(function() {
   });
 
   $('#collapse-tree').click(function() {
-    // Espandi tutti i nodi dell'albero
-    $('#fonds-tree').jstree('open_all');
+    // Chiudi tutti i nodi dell'albero
+    $('#fonds-tree').jstree('close_all');
   });
 
 /* Upgrade 2.0.0 inizio */

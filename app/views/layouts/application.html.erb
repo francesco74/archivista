@@ -42,6 +42,7 @@
 
   </head>
   <body>
+    <a href="#content" class="sr-only sr-only-focusable skip-link">Vai al contenuto</a>
     <div id="header">
       <div class="navbar navbar-fixed-top navbar-default">
         <div class="container" >
@@ -53,10 +54,10 @@
 							<a class="navbar-brand" href="<%= current_context_root_path %>"><%= (@group.nil? || @group.site_caption.blank?) ? site_name : @group.site_caption %></a>
 <%# Upgrade 2.0.0 fine %>
 						</div>
-            <div id="navbar-nav-wrapper">
+            <nav id="navbar-nav-wrapper" aria-label="Menu principale">
               <ul class="nav navbar-nav">
                 <li class="dropdown" id="nav-descriptions">
-                  <a href="#nav-descriptions" class="dropdown-toggle" data-toggle="dropdown">Consulta <b class="caret"></b></a>
+                  <a href="#nav-descriptions" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Consulta <b class="caret" aria-hidden="true"></b></a>
                   <ul class="dropdown-menu">
   <%# Upgrade 2.0.0 inizio %>
   <%# href: inserito il riferimento alla rispettiva funzione %>
@@ -72,12 +73,12 @@
                   </ul>
                 </li>
               </ul>
-            </div>
+            </nav>
             
               <% if !ENV['ENABLE_ADVANCED_SEARCH'].nil? %>
                 <% if !ENV['ADVANCED_SEARCH_URL'].nil? %>
                   <div class="navbar-advanced-search">
-                  <button title="<%= t('advanced_search') %>" id="advancedSearchButton" class="btn btn-default"><i class="glyphicon glyphicon-filter"></i></button>
+                  <button type="button" title="<%= t('advanced_search') %>" aria-label="<%= t('advanced_search') %>" id="advancedSearchButton" class="btn btn-default"><i class="glyphicon glyphicon-filter" aria-hidden="true"></i></button>
                   </div>
                 <% end %>
               <% end %>
@@ -89,27 +90,27 @@
 <%# Upgrade 2.0.0 inizio %>
             <div id="navbar-form-wrapper">
               <%#= form_tag search_path, :method => 'get', :class => "navbar-form form-search pull-right form-inline" do %>
-              <%= form_tag current_context_search_path, :method => 'get', :class => "navbar-form form-search pull-right form-inline" do %>
+              <%= form_tag current_context_search_path, :method => 'get', :class => "navbar-form form-search pull-right form-inline", :role => "search" do %>
   <%# Upgrade 2.0.0 fine %>
                 <div class="input-append">
                  <label for="q"><%= t('simple_search') %></label>
-                  <%= text_field_tag :q, params[:q], :class => "search-query span3 form-control", :placeholder => t('simple_search') %>
-                  <%= button_tag nil, :name => nil, :class => "btn btn-default", :id => 'global-button', :title => t('simple_search') do %>
-                    <i class="glyphicon glyphicon-search"></i>
+                  <%= search_field_tag :q, params[:q], :class => "search-query span3 form-control", :placeholder => t('simple_search') %>
+                  <%= button_tag nil, :name => nil, :class => "btn btn-default", :id => 'global-button', :title => t('simple_search'), :'aria-label' => t('simple_search') do %>
+                    <i class="glyphicon glyphicon-search" aria-hidden="true"></i>
                   <% end %>
                 </div>
               <% end %>
-              <% end %>
             </div>
+            <% end %>
           </div>
         </div>
       </div>
     </div>
 
-    <div id="content" class="<%= container_class %>">
+    <main id="content" class="<%= container_class %>" tabindex="-1">
       <%= content_for?(:content) ? yield(:content) : yield %>
       <%= render "shared/empty_query_warning" %>
-    </div>
+    </main>
 
     <% if !ENV['ENABLE_ADVANCED_SEARCH'].nil? %>
       <% if !ENV['ADVANCED_SEARCH_URL'].nil? %>
@@ -129,7 +130,7 @@
     <% end %>
 <%# Upgrade 2.0.0 fine %>
 
-    <div id="footer">
+    <footer id="footer">
       <div class="<%= container_class %>">
         <div class="pull-left">
 <%# Upgrade 2.0.0 inizio %>
@@ -139,7 +140,7 @@
         </div>
         <div class="text-right"><%= link_to "#{site_name} credits", credits_path %></div>
       </div>
-    </div>
+    </footer>
     <% end %>
   </body>
 </html>
