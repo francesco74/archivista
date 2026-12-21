@@ -7,10 +7,10 @@
 app_edition: "server"   # standalone/server
 #
 server_app_name: "ArchiVista"
-server_app_version: "3.1.1"
+server_app_version: "4.0.0"
 server_site_name: "ArchiVista"
 server_site_short_name: "ArchiVista"
-server_site_version: "3.1.1"
+server_site_version: "4.0.0"
 #
 standalone_app_name: "ArchiVista"
 standalone_app_version: "3.1.0"

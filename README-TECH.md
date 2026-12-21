@@ -28,7 +28,7 @@ ricostruito a ogni avvio.
 | `app/models/concerns/search_text.rb` | testo dei record collegati aggiunto all'indice (`search_extra_text`) |
 | `app/controllers/search_controller.rb` | ricerca semplice e avanzata |
 | `config/initializers/start_thinking_sphinx.rb` | indicizzazione e avvio di Manticore all'avvio di Rails |
-| `config/settings.yml` | nome e versione del sito, indirizzi degli oggetti digitali |
+| `config/settings.yml` | nome e versione mostrata del sito (`server_app_version`, `server_site_version`: 4.0.0), indirizzi degli oggetti digitali |
 | `config/thinking_sphinx.yml` | porta e tabella dei caratteri (lettere accentate) |
 
 ## Costruire l'immagine
