@@ -1,0 +1,117 @@
+# ArchiVista 4.0 – documentazione tecnica
+
+Per chi installa, aggiorna e mantiene ArchiVista. Cos'è e cosa cambia nella 4.0:
+[README.md](README.md). ArchiVista legge il database di Archimista: l'installazione completa (con
+esempio docker compose, MySQL, Kubernetes) è descritta in
+[README-TECH di Archimista](https://github.com/francesco74/archimista/blob/4.0/README-TECH.md);
+qui solo quello che riguarda ArchiVista.
+
+## Componenti
+
+| | 3.1.1 | 4.0 |
+|---|---|---|
+| Sistema dell'immagine | Debian 9 | Debian 13 (`ruby:3.4.13-trixie`) |
+| Ruby / Rails | 2.3 / 4.2.1 | 3.4 / 8.1 |
+| Ricerca | Sphinx 2.2 | Manticore Search 32 (thinking-sphinx 5.6) |
+| Utente nel container | root | `app`, uid/gid 1000 |
+| JavaScript | jQuery 1.12, jQuery UI 1.10, Magnific Popup 0.9 | jQuery 3.7, jQuery UI 1.13, Magnific Popup 1.2 |
+
+ArchiVista non scrive nel database e non ha volumi: l'indice di ricerca sta nel container e viene
+ricostruito a ogni avvio.
+
+### File principali
+
+| Percorso | Contenuto |
+|---|---|
+| `Dockerfile`, `docker/entrypoint.sh`, `docker/database.yml` | immagine (Manticore installato dal repository ufficiale, con versione e chiave verificate) |
+| `app/indices/main_index.rb` | cosa viene indicizzato e regole di visibilità |
+| `app/models/concerns/search_text.rb` | testo dei record collegati aggiunto all'indice (`search_extra_text`) |
+| `app/controllers/search_controller.rb` | ricerca semplice e avanzata |
+| `config/initializers/start_thinking_sphinx.rb` | indicizzazione e avvio di Manticore all'avvio di Rails |
+| `config/settings.yml` | nome e versione del sito, indirizzi degli oggetti digitali |
+| `config/thinking_sphinx.yml` | porta e tabella dei caratteri (lettere accentate) |
+
+## Costruire l'immagine
+
+```bash
+docker build -t <registry>/archivista-plu:4.0.0 .
+```
+
+Gli asset (Sprockets) sono precompilati nella build. Gemme bloccate da `Gemfile.lock`: per
+cambiarle si rigenera il lock con la Ruby dell'immagine, come per Archimista.
+
+## Variabili d'ambiente
+
+| Variabile | Uso |
+|---|---|
+| `SECRET_KEY_BASE` | obbligatoria (ArchiVista non ha login; serve a Rails per i cookie) |
+| `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USERNAME`, `DB_PASSWORD`, `DB_POOL` | database di Archimista (default `db`, 3306, `archimista`, `root`) |
+| `DIGIT_OBJ_HOST_URL` | indirizzo pubblico da cui si servono gli oggetti digitali, di solito quello di Archimista (es. `https://archimista.example.it`). Vuota = stesso server di ArchiVista, che però non ha i file |
+| `GROUP_IMAGES_HOST_URL` | come sopra, per loghi e immagini del carosello dei gruppi |
+
+Le due variabili degli indirizzi sono lette da `config/settings.yml`.
+`ENABLE_ADVANCED_SEARCH` e `ADVANCED_SEARCH_URL` della 3.1.1 non servono più.
+
+## Ricerca
+
+- All'avvio di Rails (`start_thinking_sphinx.rb`) si eseguono `ts:stop` e `ts:rebuild`:
+  configurazione, indicizzazione e avvio di Manticore nel container. Con il database della Rete
+  (circa 54.000 unità e 600 complessi) richiede circa un minuto; nel frattempo la ricerca non
+  risponde.
+- Le modifiche fatte in Archimista entrano nell'indice al **riavvio** di ArchiVista.
+- **Attenzione**: `rails runner` o `rails console` nel container eseguono anch'essi l'avvio di
+  Rails, quindi fermano e ricostruiscono l'indice. Per comandi di controllo usare un task rake.
+- Indicizzati: unità, complessi, soggetti produttori, soggetti conservatori, con campi separati
+  per titolo (`display_name`), descrizione (`content`), segnature (`reference`), altri campi
+  (`notes`) e soggetti (`sc2`), più gli attributi dei complessi di appartenenza per i filtri.
+- **Visibilità**: entrano nell'indice solo i record pubblicati il cui complesso e i cui livelli
+  superiori sono pubblicati e non nel cestino. Le stesse regole valgono per l'accesso diretto
+  alle schede (`ApplicationController#find_public_fond`): altrimenti 404.
+- Parametri della ricerca: `q`, `mode` (`all`, `any`, `phrase`), `field`, `fonds[]` (complessi),
+  `fond_id` (un complesso e i suoi sottolivelli), `advanced=1` (apre il pannello avanzato).
+
+## Oggetti digitali
+
+I file stanno nel volume di Archimista; ArchiVista genera solo gli indirizzi
+(`DIGIT_OBJ_HOST_URL/digital_objects/<token>/<formato>.<estensione>`). Le immagini si aprono in
+una galleria (Magnific Popup), i PDF in un iframe con il file originale. Il visualizzatore IIIF,
+se presente, è configurato in Archimista.
+
+## JavaScript e CSS
+
+- `app/assets/javascripts/application.js`: jQuery 3.7.1 (gemma `jquery-rails`), jQuery UI 1.13.3
+  (solo core, mouse e resizable, dai file del pacchetto npm ufficiale), Bootstrap 3.4.1
+  (`bootstrap-sass`, solo carousel, dropdown, modal, tab, transition), pjax (`pjax_rails` 0.5),
+  jsTree 1.0-rc3, Magnific Popup 1.2.0, jQuery.scrollTo.
+- `vendor/assets/javascripts/jquery.browser-compat.js`: `$.browser`, `.andSelf()`, `.size()` per
+  jsTree 1.0 (non c'è jQuery Migrate).
+- **Albero dei complessi**: jsTree annulla il clic sui nodi e pjax dalla 0.5 ignora i clic annullati;
+  il caricamento della scheda è quindi fatto in `fonds.js` con `$.pjax(...)`.
+- `public/stylesheets/provincia.css` (stile della Rete) è fuori dalla pipeline: il suo indirizzo
+  riceve `?v=<impronta del contenuto>` (`config/initializers/public_folder_assets.rb`), così dopo un
+  aggiornamento i browser non usano la copia vecchia.
+
+## Sicurezza
+
+- Query di ricerca costruite con i parametri ammessi e i caratteri speciali di Manticore protetti.
+- Testi delle schede mostrati senza eseguire HTML o script; la formattazione ammessa resta.
+- Header: `Content-Security-Policy` (niente inclusione in frame di altri siti, niente plugin, form
+  solo verso lo stesso sito), `Referrer-Policy`, `Permissions-Policy`.
+- Container come utente 1000; scrivibili solo `tmp/`, `log/` e i file di Manticore.
+- Ingress: ArchiVista è in sola consultazione, basta un limite basso al corpo delle richieste
+  (in uso: 1 MB).
+
+## Aggiornamento dalla 3.1.1
+
+1. Aggiornare insieme ad Archimista (stesso database; la migrazione la esegue Archimista).
+2. Impostare `SECRET_KEY_BASE`, `DIGIT_OBJ_HOST_URL`, `GROUP_IMAGES_HOST_URL`; togliere
+   `ENABLE_ADVANCED_SEARCH` e `ADVANCED_SEARCH_URL`.
+3. Nessun dato da migrare per la ricerca: l'indice si crea all'avvio.
+4. archivista-ng e archimista-api si possono spegnere.
+
+## Verifiche
+
+Non ci sono test automatici. Dopo una modifica conviene controllare nel browser home, albero dei
+complessi (clic sui nodi, ridimensionamento), elenco e scheda delle unità con galleria, ricerca
+semplice e avanzata, una scheda non pubblicata (deve dare 404) e l'accessibilità con
+[axe-core](https://github.com/dequelabs/axe-core) sulle pagine principali.
