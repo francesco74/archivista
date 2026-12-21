@@ -23,6 +23,42 @@
     </div>
 
     <%= button_tag "Cerca", :name => nil, :id => 'search-button', :class => "btn btn-default", :style => "width: 80px; margin-left: 10px;" %>
+
+    <% if @scope_fond %>
+      <p id="search-scope-fond">
+        <%= hidden_field_tag :fond_id, @scope_fond.id %>
+        Ricerca in: <strong><%= @scope_fond.name %></strong> e nei suoi sottolivelli
+        <%= link_to "(cerca ovunque)", search_path(search_query(:fond_id => nil, :page => nil)) %>
+      </p>
+    <% end %>
+
+    <% advanced = params[:advanced].present? || params[:mode].present? && params[:mode] != "all" || params[:field].present? || Array(params[:fonds]).any? %>
+    <details id="search-advanced"<%= " open" if advanced %>>
+      <summary>Ricerca avanzata</summary>
+      <div class="search-advanced-body">
+        <div class="form-group">
+          <%= label_tag :mode, "Cerca" %>
+          <%= select_tag :mode, options_for_select([["tutte le parole", "all"], ["almeno una parola", "any"], ["la frase esatta", "phrase"]], params[:mode]), :class => "form-control input-sm" %>
+        </div>
+        <div class="form-group">
+          <%= label_tag :field, "nel campo" %>
+          <%= select_tag :field, options_for_select([["tutti i campi", ""], ["titolo / denominazione", "display_name"], ["descrizione / contenuto / storia", "content"], ["segnature e identificativi", "reference"], ["altri campi della scheda", "notes"], ["schede SC2 (grafica e fotografia)", "sc2"]], params[:field]), :class => "form-control input-sm" %>
+        </div>
+        <% if @fond_choices.present? %>
+          <fieldset id="search-fonds">
+            <legend>Solo nei complessi archivistici <small>(nessuna scelta: tutti)</small></legend>
+            <div class="search-fonds-list">
+              <% selected = Array(params[:fonds]).map(&:to_s) %>
+              <% @fond_choices.each do |id, name| %>
+                <div class="checkbox">
+                  <label><%= check_box_tag "fonds[]", id, selected.include?(id.to_s), :id => "fonds_#{id}" %> <%= name %></label>
+                </div>
+              <% end %>
+            </div>
+          </fieldset>
+        <% end %>
+      </div>
+    </details>
   <% end %>
 </div>
 
@@ -89,7 +125,7 @@
               </span>
             </p>
             <p class="path"><%= @paths[result.fond_id] %></p>
-            <p class="snippet"><%= sanitize(result.excerpts.content) %></p>
+            <p class="snippet"><%= search_snippet(result, :content) %></p>
           <% when 'fond' %>
             <p class="title">
 <%# Upgrade 2.0.0 inizio %>
@@ -102,7 +138,7 @@
               <span class="muted"><%= "(#{result.fond_type})" if result.fond_type.present? %></span>
             </p>
             <p class="path"><%= @paths[result.id] if result.is_root? == false %></p>
-            <p class="snippet"><%= sanitize(result.excerpts.description) %></p>
+            <p class="snippet"><%= search_snippet(result, :description) %></p>
           <% when 'creator' %>
             <p class="title">
 <%# Upgrade 2.0.0 inizio %>
@@ -113,7 +149,7 @@
                 (<%= result.preferred_event.try(:full_display_date) || 's.d.' %>)
               </span>
             </p>
-            <p class="snippet"><%= sanitize(result.excerpts.history) %></p>
+            <p class="snippet"><%= search_snippet(result, :history) %></p>
           <% when 'custodian' %>
             <p class="title">
 <%# Upgrade 2.0.0 inizio %>
@@ -121,13 +157,14 @@
 <%# Upgrade 2.0.0 fine %>
               <%= link_to sanitize(result.excerpts.display_name), current_context_object_path(result) %>
             </p>
+            <p class="snippet"><%= search_snippet(result, :history) %></p>
           <% end %>
         </div>
       <% end %>
       <%= bs_paginate @results %>
   </div>
 </div>
-<% else %>
+<% elsif !@no_query %>
   <p class="text-warning">Nessun risultato trovato per i termini di ricerca.</p>
   <p>Prova una ricerca meno specifica.</p>
 <% end %>

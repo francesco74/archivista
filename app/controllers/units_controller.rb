@@ -7,7 +7,7 @@ class UnitsController < ApplicationController
     current_group_identifier_set(params[:group_id])
     @group = SiteController.get_group_from_params(params, :group_id)
 
-    @fond = Fond.accessible_by(current_ability, :read).select("id, name, ancestry").find(params[:fond_id])
+    @fond = find_public_fond(params[:fond_id], "id, name, ancestry, group_id, published, trashed")
     @units = @fond.units.list
     @sequence_numbers = Unit.display_sequence_numbers_of(@fond.root)
 
@@ -24,17 +24,16 @@ class UnitsController < ApplicationController
 
   # OPTIMIZE: forse la route potrebbe essere non nested => units/:id
   def show
-    @unit = Unit.find(params[:id])
-
-    raise ActiveRecord::RecordNotFound if @unit.fond_id.to_i != params[:fond_id].to_i
+    # Prima si caricava l'unità senza controlli: con l'URL diretto si apriva anche
+    # un'unità non pubblicata o di un complesso non pubblicato.
+    @fond = find_public_fond(params[:fond_id], "id, name, ancestry, group_id, published, trashed")
+    @unit = @fond.units.find(params[:id])
 
     if pjax_request?
       render :layout => false
     else
       current_group_identifier_set(params[:group_id])
       @group = SiteController.get_group_from_params(params, :group_id)
-
-      @fond = Fond.accessible_by(current_ability, :read).select("id, name, ancestry").find(params[:fond_id])
 
       @units = @fond.units.list
       @sequence_numbers = Unit.display_sequence_numbers_of(@fond.root)
@@ -46,7 +45,7 @@ class UnitsController < ApplicationController
     current_group_identifier_set(params[:group_id])
     @group = SiteController.get_group_from_params(params, :group_id)
 
-    @fond = Fond.accessible_by(current_ability, :read).select("id, name, ancestry").find(params[:fond_id])
+    @fond = find_public_fond(params[:fond_id], "id, name, ancestry, group_id, published, trashed")
    @units = @fond.units.list
     @sequence_numbers = Unit.display_sequence_numbers_of(@fond.root)
     render :layout => false

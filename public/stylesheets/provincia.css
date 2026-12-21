@@ -229,3 +229,18 @@ body {
 .text-muted {
   color: #595959 !important;
 }
+
+/* Ricerca avanzata */
+#search-advanced { margin-top: 10px; }
+#search-advanced summary { cursor: pointer; font-weight: bold; color: #23527c; }
+#search-advanced .search-advanced-body { margin-top: 8px; }
+#search-advanced .form-group { display: inline-block; margin-right: 15px; vertical-align: top; }
+#search-advanced label { margin-right: 5px; }
+#search-fonds { margin-top: 8px; }
+#search-fonds legend { font-size: 1em; font-weight: bold; border: 0; margin-bottom: 4px; }
+#search-fonds legend small { font-weight: normal; color: #595959; }
+#search-fonds .search-fonds-list { max-height: 14em; overflow-y: auto; background: #fff; border: 1px solid #ccc; padding: 4px 10px; }
+#search-fonds .checkbox { margin: 2px 0; }
+#search-scope-fond { margin: 8px 0 0; }
+.fond-search { margin: 0 0 12px; }
+.fond-search label { margin-right: 6px; }

@@ -1,4 +1,9 @@
 class Fond < ActiveRecord::Base
+  include SearchText
+  search_text_from :abstract, :history, :arrangement_note, :related_materials, :extent, :preservation,
+    :preservation_note, :access_condition, :access_condition_note, :use_condition, :use_condition_note,
+    fond_identifiers: :identifier, fond_names: %i[name note]
+
 
   extend ActsAsSequence
   acts_as_sequence

@@ -20,7 +20,7 @@ class FondsController < ApplicationController
     current_group_identifier_set(params[:group_id])
     @group = SiteController.get_group_from_params(params, :group_id)
 
-    @fond = Fond.accessible_by(current_ability, :read).find(params[:id])
+    @fond = find_public_fond(params[:id])
 # Upgrade 2.0.0 fine
     @units = @fond.units.list
 
@@ -37,7 +37,7 @@ class FondsController < ApplicationController
     current_group_identifier_set(params[:group_id])
     @group = SiteController.get_group_from_params(params, :group_id)
 
-    @fond = Fond.accessible_by(current_ability, :read).find(params[:id])
+    @fond = find_public_fond(params[:id])
 # Upgrade 2.0.0 fine
     @root_fond = @fond.is_root? ? @fond : @fond.root
 

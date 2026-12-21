@@ -5,6 +5,15 @@
   <span>(<%= @fond.preferred_event.try(:full_display_date) || 's.d.' %>)</span>
 </h1>
 
+<% if isSearchAvailable? %>
+  <%= form_tag current_context_search_path, :method => "get", :class => "form-inline fond-search", :role => "search", :'aria-label' => "Ricerca nel complesso" do %>
+    <%= hidden_field_tag :fond_id, @fond.id, :id => "fond_search_fond_id" %>
+    <%= label_tag :fond_search_q, "Cerca in questo complesso" %>
+    <%= search_field_tag :q, nil, :id => "fond_search_q", :class => "form-control input-sm", :placeholder => "Termini di ricerca" %>
+    <%= button_tag "Cerca", :name => nil, :class => "btn btn-default btn-sm" %>
+  <% end %>
+<% end %>
+
 <% total_count = @fond.is_root? ? @fond.active_descendant_units_count : @fond.total_count_published_unit_children2 %>
 <% if total_count > 0 %>
 <p>

@@ -28,6 +28,15 @@ module SearchHelper
     ['page', 'scope', 'root_fond_id']
   end
 
+  # Estratto con i termini evidenziati: dalla descrizione principale o, se lì non ci sono,
+  # dagli altri campi indicizzati (segnature, note, schede SC2...).
+  def search_snippet(result, main_field)
+    main = result.excerpts.public_send(main_field).to_s
+    return sanitize(main) if main.include?("<b>") || !result.respond_to?(:search_extra_text)
+    extra = result.excerpts.search_extra_text.to_s
+    sanitize(extra.include?("<b>") ? extra : main)
+  end
+
   # OPTIMIZE: rendere omogeneo il codice (ora ci sono approcci diversi per casi simili).
   # Vedi OPTIMIZE successivo.
   def filter_by_scope(klass)

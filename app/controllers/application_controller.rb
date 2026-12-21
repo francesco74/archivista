@@ -18,6 +18,19 @@ class ApplicationController < ActionController::Base
 
   protect_from_forgery
 
+  # Complesso visibile al pubblico: pubblicato, non nel cestino e con tutti i complessi
+  # superiori pubblicati e non nel cestino (come nell'albero e nell'indice di ricerca).
+  # Prima bastava che lo fosse il complesso stesso: un sottocomplesso di un complesso
+  # non pubblicato si apriva con l'URL diretto.
+  def find_public_fond(id, columns = nil)
+    scope = Fond.accessible_by(current_ability, :read)
+    scope = scope.select(columns) if columns
+    fond = scope.find(id)
+    hidden = fond.ancestor_ids.any? && Fond.where(:id => fond.ancestor_ids).where("published = 0 OR trashed = 1").exists?
+    raise ActiveRecord::RecordNotFound if hidden
+    fond
+  end
+
 # Upgrade 2.0.0 inizio
 # --------------------------------------
   def current_ability
@@ -62,8 +75,8 @@ class ApplicationController < ActionController::Base
     return prv_is_group_context? ? group_context_path_get + "/" : "/"
   end
 
-  def current_context_search_path
-    return prv_is_group_context? ? group_search_path(current_group_identifier_get) : search_path
+  def current_context_search_path(options = {})
+    return prv_is_group_context? ? group_search_path(current_group_identifier_get, options) : search_path(options)
   end
 
   def current_context_searchunavailable_url

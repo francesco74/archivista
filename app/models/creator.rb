@@ -1,4 +1,8 @@
 class Creator < ActiveRecord::Base
+  include SearchText
+  search_text_from :abstract, :residence,
+    creator_identifiers: :identifier, creator_names: %i[name first_name last_name patronymic nickname note]
+
 
   extend HasArchidate
   has_many_archidates

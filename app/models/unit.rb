@@ -1,4 +1,13 @@
 class Unit < ActiveRecord::Base
+  include SearchText
+  search_text_from :reference_number, :arrangement_note, :related_materials, :physical_description, :preservation,
+    :preservation_note, :restoration, :access_condition, :access_condition_note, :use_condition, :use_condition_note,
+    :extent, :medium, :physical_type, :unit_type, :physical_container_type, :physical_container_title,
+    :physical_container_number,
+    unit_identifiers: :identifier, unit_other_reference_numbers: %i[other_reference_number note],
+    sc2: %i[sgti cmmr lrc lrd mtce sdtt sdts dpgf ort], sc2_textual_elements: :isri, sc2_visual_elements: :stmd,
+    sc2_authors: %i[autn autr auta], sc2_techniques: :mtct, sc2_commissions: :cmmc, sc2_commission_names: :cmmn
+
 
   extend HasArchidate
   has_many_archidates

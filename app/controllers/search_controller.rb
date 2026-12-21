@@ -6,6 +6,7 @@ class SearchController < ApplicationController
   def index
     current_group_identifier_set(params[:group_id])
     if isSearchAvailable?
+      prv_load_fond_choices
       prv_search_execute
     else
       redirect_to current_context_searchunavailable_url
@@ -24,22 +25,63 @@ class SearchController < ApplicationController
   SEARCH_PER_PAGE = 20
   SEARCH_MAX_PAGE = 1000 / SEARCH_PER_PAGE
 
+  # Campi su cui si può limitare la ricerca (nomi dei campi negli indici, vedi main_index.rb)
+  SEARCH_FIELDS = %w[display_name content reference notes sc2].freeze
+  SEARCH_MODES = %w[all any phrase].freeze
+
   # Le query di Sphinx sono pigre: gli errori arrivavano nella vista (errore 500).
   # Una query con sintassi non valida (ad es. una virgoletta non chiusa) viene
   # ripetuta una volta con i caratteri speciali protetti.
   def prv_search_execute
-    @query = params[:q].to_s.downcase
+    @mode = SEARCH_MODES.include?(params[:mode]) ? params[:mode] : "all"
+    @field = SEARCH_FIELDS.include?(params[:field]) ? params[:field] : nil
+    @query = prv_build_query(params[:q].to_s.downcase, @mode)
+    # Senza termini e senza complesso (ad es. "Ricerca avanzata" dal menu) si mostra solo il modulo
+    if params[:q].blank? && prv_selected_fond_ids.empty?
+      @no_query = true
+      current_group_identifier_set(params[:group_id])
+      @group = SiteController.get_group_from_params(params, :group_id)
+      return
+    end
     begin
       prv_search_run
     rescue ThinkingSphinx::SyntaxError, ThinkingSphinx::ParseError
       raise if @query_escaped
       @query_escaped = true
-      @query = ThinkingSphinx::Query.escape(@query)
+      @query = ThinkingSphinx::Query.escape(params[:q].to_s.downcase)
       retry
     end
   rescue ThinkingSphinx::SphinxError => e
     logger.warn "Ricerca non eseguita: #{e.class}: #{e.message}"
     @results = @facets = @other_facets = nil
+  end
+
+  # "all": tutte le parole (sintassi di Manticore ammessa, come prima);
+  # "any": almeno una parola; "phrase": la frase esatta
+  def prv_build_query(text, mode)
+    words = text.split.map { |word| ThinkingSphinx::Query.escape(word) }
+    case mode
+    when "any" then words.join(" | ")
+    when "phrase" then words.empty? ? "" : "\"#{words.join(' ')}\""
+    else text
+    end
+  end
+
+  # Complessi principali visibili, per il filtro "nei complessi"; e il complesso di
+  # "cerca in questo complesso" (anche un sottocomplesso), se visibile.
+  def prv_load_fond_choices
+    @fond_choices = Fond.roots.accessible_by(current_ability, :read).order(:name).pluck(:id, :name)
+    fond_id = Integer(params[:fond_id].to_s, 10) rescue nil
+    @scope_fond = find_public_fond(fond_id, "id, name, ancestry") if fond_id
+  rescue ActiveRecord::RecordNotFound
+    @scope_fond = nil
+  end
+
+  # Complessi scelti: quelli dell'elenco (fonds[]) e "cerca in questo complesso" (fond_id).
+  # Il filtro vale per il complesso e per tutti i suoi sottocomplessi.
+  def prv_selected_fond_ids
+    ids = Array(params[:fonds]) + [@scope_fond&.id]
+    ids.filter_map { |id| Integer(id.to_s, 10) rescue nil }.select(&:positive?).uniq.first(50)
   end
 
   def prv_search_run
@@ -70,7 +112,19 @@ class SearchController < ApplicationController
 
       scopes = [Fond, Unit, Creator, Custodian]
 
-      prv_counts_by_scopes(scopes, with, without)
+      # filtro per complesso: soggetti produttori e conservatori non appartengono a un complesso
+      @selected_fond_ids = prv_selected_fond_ids
+      if @selected_fond_ids.any?
+        with[:fond_ids] = @selected_fond_ids
+        scopes = [Fond, Unit]
+      end
+      # le schede SC2 esistono solo per le unità
+      scopes = [Unit] if @field == "sc2"
+      @search_options = {:with => with, :without => without}
+      @search_options[:conditions] = {@field.to_sym => "(#{@query})"} if @field && @query.present?
+      @search_text = @field && @query.present? ? "" : @query
+
+      prv_counts_by_scopes(scopes)
 
       # Confronto per nome: nessun constantize su testo arbitrario
       scopes.delete_if {|x| x.name != params[:scope].to_s.camelize } if params[:scope].present?
@@ -84,9 +138,7 @@ class SearchController < ApplicationController
       order = params[:sort] == 'weight' ? 'weight() DESC' : 'order_date ASC'
 
       page = params[:page].to_i.clamp(1, SEARCH_MAX_PAGE)
-      @results = ThinkingSphinx.search(@query,
-        :with => with,
-        :without => without,
+      @results = ThinkingSphinx.search(@search_text, @search_options.merge(
         # FIXME: diminuire numero di query
         # :sql => {:include => [:first_digital_object, :preferred_name, :preferred_event]},
         :sql => {:include => :first_digital_object},
@@ -95,6 +147,9 @@ class SearchController < ApplicationController
         :field_weights => {
           :display_name  => 5,
           :content => 3,
+          :reference => 3,
+          :notes => 1,
+          :sc2 => 1,
         },
         :excerpts => {
           :before_match    => '<b>',
@@ -109,13 +164,13 @@ class SearchController < ApplicationController
         # # opzione non piu' esistente ?
         # :sort_mode => :extended,
         :order => order,
-        :classes => scopes)
+        :classes => scopes))
 
       @results.context[:panes] << ThinkingSphinx::Panes::ExcerptsPane
       @results.to_a # esegue subito la query, così gli errori si gestiscono qui
 
       if scopes.include?(Unit)
-        @facets = Unit.facets(@query, :with => with.reject{|k, v| k == :root_fond_id}, :without => without)
+        @facets = Unit.facets(@search_text, @search_options.merge(:with => with.reject{|k, v| k == :root_fond_id}))
         @facets = @facets[:root_fond_id].sort_by{|a| a[1]}.reverse
         if @facets.size > 20
           @other_facets = @facets.slice(20, @facets.size - 1)
@@ -131,10 +186,10 @@ class SearchController < ApplicationController
 # Upgrade 2.0.0 inizio
 # rinominata da counts_by_scopes a prv_counts_by_scopes
 # Upgrade 2.0.0 fine
-  def prv_counts_by_scopes(scopes, with, without)
+  def prv_counts_by_scopes(scopes)
     @counts = ActiveSupport::OrderedHash.new
     scopes.each do |klass|
-      facet = klass.facets(@query, :with => with, :without => without)
+      facet = klass.facets(@search_text, @search_options.dup)
       @counts[klass.name.downcase.pluralize] = Integer(facet[:class][klass.to_s]) rescue 0
     end
   end

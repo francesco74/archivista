@@ -1,4 +1,8 @@
 class Custodian < ActiveRecord::Base
+  include SearchText
+  search_text_from :holdings, :collecting_policies, :accessibility, :services, :administrative_structure, :legal_status,
+    custodian_identifiers: :identifier, custodian_names: %i[name note]
+
 
   # Associations
 
