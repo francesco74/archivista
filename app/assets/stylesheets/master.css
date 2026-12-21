@@ -32,7 +32,7 @@ strong, b {
 }
 #permalink {
   font-size: 11px;
-  color: #999;
+  color: #595959; /* prima #999: contrasto insufficiente (WCAG 1.4.3) */
 }
 /* Upgrade 2.0.0 inizio */	
 #group_footer,
@@ -281,7 +281,7 @@ strong, b {
   float: right;
   margin-left: 10px;
 /* Upgrade 2.0.0 inizio */
-  background-color: #999999;
+  background-color: #595959; /* prima #999999: testo bianco poco leggibile (WCAG 1.4.3) */
 /* Upgrade 2.0.0 fine */
 }
 .ts-result .path {

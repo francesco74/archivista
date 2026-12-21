@@ -224,3 +224,8 @@ body {
   color: #595959;
   opacity: 1;
 }
+
+/* Testo attenuato di Bootstrap (#777) troppo chiaro sullo sfondo grigio dei riquadri (1.4.3) */
+.text-muted {
+  color: #595959 !important;
+}

@@ -18,7 +18,7 @@
 <%# cambiato il riferimento a fond_unit_path(unit.fond_id, unit) con current_context_fond_unit_path(unit.fond_id, unit) %>
 <%# Upgrade 2.0.0 fine %>
             <%#= link_to unit.formatted_title, current_context_fond_unit_path(unit.fond_id, unit), {:class => 'load-unit', 'data-id' => unit.id, 'data-fond-id' => unit.fond_id, :id =>  "unit-#{unit.id}"} %><br />
-            <%= link_to unit.formatted_title, current_context_fond_unit_path(unit.fond_id, unit), {:class => 'load-unit', 'data-id' => unit.id, 'data-fond-id' => unit.fond_id, 'data-group-id' => current_group_identifier_get, :id =>  "unit-#{unit.id}"} %><br />
+            <%= link_to unit.formatted_title.presence || "[senza titolo]", current_context_fond_unit_path(unit.fond_id, unit), {:class => 'load-unit', 'data-id' => unit.id, 'data-fond-id' => unit.fond_id, 'data-group-id' => current_group_identifier_get, :id =>  "unit-#{unit.id}"} %><br />
             (<%= unit.preferred_event.try(:full_display_date) || 's.d.' %>)<br />
             <%= unit.reference_number %>
           </td>
