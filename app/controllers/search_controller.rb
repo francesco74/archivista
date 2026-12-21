@@ -20,7 +20,29 @@ class SearchController < ApplicationController
 
   private
 
+  # Manticore restituisce al massimo max_matches (1000) risultati: 50 pagine da 20
+  SEARCH_PER_PAGE = 20
+  SEARCH_MAX_PAGE = 1000 / SEARCH_PER_PAGE
+
+  # Le query di Sphinx sono pigre: gli errori arrivavano nella vista (errore 500).
+  # Una query con sintassi non valida (ad es. una virgoletta non chiusa) viene
+  # ripetuta una volta con i caratteri speciali protetti.
   def prv_search_execute
+    @query = params[:q].to_s.downcase
+    begin
+      prv_search_run
+    rescue ThinkingSphinx::SyntaxError, ThinkingSphinx::ParseError
+      raise if @query_escaped
+      @query_escaped = true
+      @query = ThinkingSphinx::Query.escape(@query)
+      retry
+    end
+  rescue ThinkingSphinx::SphinxError => e
+    logger.warn "Ricerca non eseguita: #{e.class}: #{e.message}"
+    @results = @facets = @other_facets = nil
+  end
+
+  def prv_search_run
     begin
       starting = Integer(params[:start]) rescue 0
       ending   = Integer(params[:end])   rescue 0
@@ -61,14 +83,15 @@ class SearchController < ApplicationController
       params[:sort] ||= 'weight'
       order = params[:sort] == 'weight' ? 'weight() DESC' : 'order_date ASC'
 
-      @results = ThinkingSphinx.search(params[:q].downcase,
+      page = params[:page].to_i.clamp(1, SEARCH_MAX_PAGE)
+      @results = ThinkingSphinx.search(@query,
         :with => with,
         :without => without,
         # FIXME: diminuire numero di query
         # :sql => {:include => [:first_digital_object, :preferred_name, :preferred_event]},
         :sql => {:include => :first_digital_object},
-        :page => params[:page],
-        :per_page => 20,
+        :page => page,
+        :per_page => SEARCH_PER_PAGE,
         :field_weights => {
           :display_name  => 5,
           :content => 3,
@@ -89,9 +112,10 @@ class SearchController < ApplicationController
         :classes => scopes)
 
       @results.context[:panes] << ThinkingSphinx::Panes::ExcerptsPane
+      @results.to_a # esegue subito la query, così gli errori si gestiscono qui
 
       if scopes.include?(Unit)
-        @facets = Unit.facets(params[:q].downcase, :with => with.reject{|k, v| k == :root_fond_id}, :without => without)
+        @facets = Unit.facets(@query, :with => with.reject{|k, v| k == :root_fond_id}, :without => without)
         @facets = @facets[:root_fond_id].sort_by{|a| a[1]}.reverse
         if @facets.size > 20
           @other_facets = @facets.slice(20, @facets.size - 1)
@@ -102,8 +126,6 @@ class SearchController < ApplicationController
       prv_paths_of(@results)
 
     end
-  rescue Exception => e
-    ThinkingSphinx::SphinxError
   end
 
 # Upgrade 2.0.0 inizio
@@ -112,7 +134,7 @@ class SearchController < ApplicationController
   def prv_counts_by_scopes(scopes, with, without)
     @counts = ActiveSupport::OrderedHash.new
     scopes.each do |klass|
-      facet = klass.facets(params[:q].downcase, :class_facet => true, :with => with, :without => without)
+      facet = klass.facets(@query, :class_facet => true, :with => with, :without => without)
       @counts[klass.name.downcase.pluralize] = Integer(facet[:class][klass.to_s]) rescue 0
     end
   end
