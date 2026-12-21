@@ -1,26 +1,26 @@
-<div style="text-align: justify;">
+<div>
   <div>
-    <h2 style="font-size: 14px; font-weight: normal; border: none; margin-bottom: 0px; margin-top: 0px;">
+    <h2>
 			<% if Settings.app_edition == "standalone" %>
 				Benvenuto in <strong><%= application_name %>&nbsp;<%= application_version %></strong>.
 			<% else %>
 				Benvenuto in <strong><%= application_name %>&nbsp;<%= application_version %></strong>, evoluzione di ArchimistaWeb.
 			<% end %>
     </h2>
-    <p style="font-size: 13px;">
+    <p>
       Applicazione web multipiattaforma gratuita ed open source per la pubblicazione di banche dati archivistiche prodotte con il software Archimista.
       <br />
       <br />
-      Sito ufficiale:&nbsp;<%= link_to("www.archimista.it", "http://www.archimista.it", { target: "_blank" } ) %>
+      Sito ufficiale:&nbsp;<%= link_to("https://bit.ly/archimista", "https://bit.ly/archimista", { target: "_blank" } ) %>
       <br />
-      Contatti:&nbsp;<%= link_to("archimista@polimi.it", "mailto:archimista@polimi.it" ) %>
+      Contatti:&nbsp;<%= link_to("archivi@provincia.lucca.it", "mailto:archivi@provincia.lucca.it" ) %>
       <br />
       Discussioni e contributi: <%= link_to("forum Archimista", "http://www.archiviando.org/forum/viewforum.php?f=64", { target: "_blank" } ) %> in Archiviando di ANAI Lombardia. 
     </p>
   </div>
 
-  <div style="margin-top: 1em;">
-    <h2 style="font-size: 14px; font-weight: normal; border: none; margin-bottom: 0px;">
+  <div>
+    <h2>
 			<%
 				case Settings.app_edition
 					when "standalone"
@@ -31,10 +31,10 @@
 			%>
       <strong><%= prj_caption %></strong>
     </h2>
-    <p style="font-size: 13px;">
+    <p>
       <%= application_name %> nasce da un accordo tra Regione Lombardia e Politecnico di Milano.
       <br />
-      <%= application_name %>&nbsp;<%= application_version %> &egrave; sviluppato da INGLOBA360 s.r.l..
+      <%= application_name %>&nbsp;<%= application_version %> &egrave; sviluppato da INGLOBA360 s.r.l. ed &egrave; modificato da BiblioLucca per le necessit&agrave; della propria rete.
       <br />
       <%= application_name %> &egrave; rilasciato con licenza open source GPL nella prospettiva di incentivarne lo sviluppo e la crescita.
       <br />
@@ -44,19 +44,13 @@
     </p>
   </div>
 
-  <div style="margin-top: 1em;">
-    <h2 style="font-size: 14px; font-weight: normal; border: none; margin-bottom: 0px;">
+  <div>
+    <h2>
       <strong>Modifiche introdotte per BiblioLucca sezione Archivi</strong>
     </h2>
-    <ul style="font-size: 13px;">
+    <ul>
       <li>Backend - Generazione link IIIF per aggancio degli oggetti digitali da parte del server Cantaloupe ed il suo utilizzo in accoppiata con Omeka S</li>
       <li>Frontend - Modalit&agrave; di ricerca avanzata sulle unit&agrave; archivistiche</li>
     </ul>
-  </div>
-
-  <div style="margin-top: 1em;">
-    <h2 style="font-size: 14px; font-weight: normal; border: none; margin-bottom: 0px;">      
-      <a href="/groups" >Fai click qui per vedere gli istituti presenti su Archimista</a>
-    </h2>
   </div>
 </div>

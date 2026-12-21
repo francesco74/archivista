@@ -20,12 +20,9 @@ standalone_site_version: "3.1.0"
 
 # Upgrade 2.0.0 fine
 
-# Enable serving of digital objects from a remote server (i.e. "http://www.example.com").
-# Leave blank if serving from the local server.
-digital_objects_host:
+# Indirizzo da cui si servono oggetti digitali e immagini dei gruppi: sono file di
+# archimista, quindi di solito l'indirizzo pubblico di archimista (es. "https://archimista.example.it").
+# Vuoto = stesso server di archivista. Come nella produzione 3.1.1, dalle variabili d'ambiente.
+digital_objects_host: <%= ENV['DIGIT_OBJ_HOST_URL'] %>
 
-# Upgrade 2.0.0 inizio
-group_images_host:
-# Upgrade 2.0.0 fine
-
-
+group_images_host: <%= ENV['GROUP_IMAGES_HOST_URL'] %>

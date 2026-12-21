@@ -27,7 +27,7 @@ gem 'acts_as_list'
 gem 'ancestry',      '~> 3.2'
 # kt-paperclip: fork mantenuto di paperclip (abbandonato nel 2018), stessa API
 gem 'kt-paperclip',  '~> 7.2'
-gem 'config',        '~> 2.2'
+gem 'config',        '~> 5.5'
 gem 'RedCloth',      '~> 4.3'
 # Thinking Sphinx 5 lavora con Manticore Search (fork mantenuto di Sphinx 2.x)
 gem 'thinking-sphinx', '~> 5.6'

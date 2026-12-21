@@ -3,7 +3,15 @@
   @unit.digital_objects.each do |dob|
 	if dob.published == true
 		object = {}
-		object['src'] = dob.asset(:large)
+		# I PDF non hanno anteprime: si apre il file originale in un iframe
+		# (come nella produzione 3.1.1); le immagini nel formato grande.
+		if dob.is_pdf?
+			object['src'] = dob.asset(:original)
+			object['type'] = 'iframe'
+		else
+			object['src'] = dob.asset(:large)
+			object['type'] = 'image'
+		end
 		title = dob.title.blank? ? "" : dob.title
 		# Magnific Popup inserisce il titolo come HTML: si passa già con l'escape
 		object['title'] = ERB::Util.html_escape(title).to_str
