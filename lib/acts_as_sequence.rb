@@ -25,16 +25,9 @@ module ActsAsSequence
                                     #{table_name}.ancestry,
                                     #{table_name}.position".squish
 
-# Upgrade 2.0.0 inizio 
-=begin
-    scope :order_for_tree, order(order_for_tree_options)
-    scope :select_for_tree, select(select_for_tree_options)
-    scope :active, where(:trashed => false)
-=end
     scope :order_for_tree, -> { order(order_for_tree_options) }
     scope :select_for_tree, -> { select(select_for_tree_options) }
     scope :active, -> { where(:trashed => false) }
-# Upgrade 2.0.0 fine
 
   end
 

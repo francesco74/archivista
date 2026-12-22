@@ -25,28 +25,14 @@ class Unit < ActiveRecord::Base
   has_many :unit_langs
   has_many :unit_damages
   has_many :unit_urls
-# Upgrade 2.0.0 inizio
-#  has_many :unit_editors, :order => :edited_at
   has_many :unit_editors, -> { order(:edited_at) }
-# Upgrade 2.0.0 fine
 
-# Upgrade 2.0.0 inizio
-#  has_many :digital_objects, :as => :attachable, :order => :position
   has_many :digital_objects, -> { order(:position) }, :as => :attachable
-# Upgrade 2.0.0 fine
 
-# Upgrade 2.0.0 inizio
-=begin
-  has_one :first_digital_object,
-    :as => :attachable,
-    :class_name => DigitalObject,
-    :conditions => {:position => 1}
-=end
   has_one :first_digital_object,
     -> { where({:position => 1}) },
     :as => :attachable,
     :class_name => "DigitalObject"
-# Upgrade 2.0.0 fine
 
   has_many :rel_unit_sources
   has_many :sources, :through => :rel_unit_sources
@@ -54,7 +40,6 @@ class Unit < ActiveRecord::Base
   has_many :rel_unit_headings
   has_many :headings, :through => :rel_unit_headings
 
-# Upgrade 2.0.0 inizio
   has_one :sc2
   has_many :sc2_textual_elements
   has_many :sc2_visual_elements
@@ -64,7 +49,6 @@ class Unit < ActiveRecord::Base
   has_many :sc2_commission_names, :through => :sc2_commissions
 	has_many :sc2_techniques
   has_many :sc2_scales
-# Upgrade 2.0.0 fine
 	
   # Virtual attributes
 
@@ -95,10 +79,7 @@ class Unit < ActiveRecord::Base
   end
 
   def has_local_siblings?
-# Upgrade 2.0.0 inizio
-#    siblings.all(:conditions => "fond_id = #{self.fond_id}").count > 1
     siblings.where("fond_id = #{self.fond_id}").count > 1
-# Upgrade 2.0.0 fine
 
   end
 
@@ -124,10 +105,7 @@ class Unit < ActiveRecord::Base
     given_title? ? "[#{title}]" : title
   end
 
-# Upgrade 2.0.0 inizio
-#  scope :list, select("id, fond_id, sequence_number, ancestry_depth, reference_number, title, given_title").includes(:preferred_event)
   scope :list, -> { select("id, fond_id, sequence_number, ancestry_depth, reference_number, title, given_title").includes(:preferred_event) }
-# Upgrade 2.0.0 fine
 
   # Methods related to sequence_number
 
@@ -138,24 +116,14 @@ class Unit < ActiveRecord::Base
   def self.display_sequence_numbers_of(root_fond, index = 0)
     display_sequence_numbers = {}
     if root_fond.has_subunits?
-# Upgrade 2.0.0 inizio
-=begin
-      units = self.all(:select => "id, position, ancestry, ancestry_depth",
-        :conditions => "root_fond_id = #{root_fond.id} AND sequence_number IS NOT NULL",
-        :order => "sequence_number")
-=end
       units = self.select("id, position, ancestry, ancestry_depth").
         where("root_fond_id = #{root_fond.id} AND sequence_number IS NOT NULL").
         order("sequence_number")
-# Upgrade 2.0.0 fine
       units.map do |u|
         value = case u.ancestry_depth
                 when 0
-# Upgrade 2.0.0 inizio
-#                  [index += 1].to_s
                   index += 1
                   index.to_s
-# Upgrade 2.0.0 fine
                 when 1
                   [index, u.position].join(".")
                 when 2
@@ -178,18 +146,12 @@ class Unit < ActiveRecord::Base
   end
 
   def prev_in_sequence
-# Upgrade 2.0.0 inizio
-#    self.class.find(:first, :select => "id", :conditions => "root_fond_id = #{root_fond_id} AND sequence_number = #{sequence_number-1}")
     self.class.select("id").find_by("root_fond_id = #{root_fond_id} AND sequence_number = #{sequence_number-1}")
-# Upgrade 2.0.0 fine
 
   end
 
   def next_in_sequence
-# Upgrade 2.0.0 inizio
-#    self.class.find(:first, :select => "id", :conditions => "root_fond_id = #{root_fond_id} AND sequence_number = #{sequence_number+1}")
     self.class.select("id").find_by("root_fond_id = #{root_fond_id} AND sequence_number = #{sequence_number+1}")
-# Upgrade 2.0.0 fine
   end
 
 end

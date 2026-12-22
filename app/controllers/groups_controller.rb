@@ -1,4 +1,3 @@
-# Upgrade 2.0.0 inizio
 class GroupsController < SiteController
 
   def index
@@ -26,4 +25,3 @@ class GroupsController < SiteController
     return user
   end
 end
-# Upgrade 2.0.0 fine

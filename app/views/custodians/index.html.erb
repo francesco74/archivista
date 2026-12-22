@@ -13,9 +13,7 @@
     <% @custodians.each do |custodian| %>
       <tr class="<%= cycle("odd", "even") %>">
         <td>
-<%# Upgrade 2.0.0 inizio %>
 <%# cambiato il riferimento a custodian con current_context_object_path(custodian) %>
-<%# Upgrade 2.0.0 fine %>
           <%= link_to custodian.name, current_context_object_path(custodian) %><%= ", #{custodian.custodian_headquarter.city}" if custodian.custodian_headquarter.present? %>
         </td>
       </tr>

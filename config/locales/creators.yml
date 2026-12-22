@@ -16,10 +16,7 @@ en:
   other_names: "Other name"
   residence: "Residence"
   abstract: "Abstract"
-# Upgrade 2.0.0 inizio
-#  history: "History"
   creator_history: "History"
-# Upgrade 2.0.0 fine
   creator_legal_status: "Legal status"
   new_legal_status: "New legal status"
   creator_legal_statuses: "Legal statuses"
@@ -75,10 +72,7 @@ it:
   residence: "Sede"
   abstract: "Abstract"
   creator_legal_status: "Condizione"
-# Upgrade 2.0.0 inizio
-#  history: "Profilo storico / Biografia"
   creator_history: "Profilo storico / Biografia"
-# Upgrade 2.0.0 fine
   new_legal_status: "Aggiungi condizione giuridica"
   creator_legal_statuses: "Condizioni giuridiche"
   note: "Annotazioni"

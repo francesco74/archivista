@@ -6,16 +6,6 @@ module HasArchidate
 
     self.archidate_class_name = "#{self.name}Event"
 
-# Upgrade 2.0.0 inizio
-=begin
-    has_many :events,
-      :class_name => archidate_class_name,
-      :order => 'preferred DESC, order_date'
-
-    has_one :preferred_event,
-      :class_name => archidate_class_name,
-      :conditions => {:preferred => true}
-=end
     has_many :events,
       -> { order 'preferred DESC, order_date' },
       :class_name => archidate_class_name
@@ -25,7 +15,6 @@ module HasArchidate
       # filtro (veniva preso un evento qualsiasi); Rails 6.1 rifiuta where(false).
       -> { where(:preferred => true) },
       :class_name => archidate_class_name
-# Upgrade 2.0.0 fine
   end
 
   def archidate_class

@@ -1,12 +1,9 @@
 <title><%= @unit.name %></title>
 
 <h1>
-<%# Upgrade 2.0.0 inizio %>
-  <%#= @unit.formatted_title %>
   <% if @unit.title.present? %>
     <%= @unit.formatted_title %>
   <% end %>
-<%# Upgrade 2.0.0 fine %>
   <span>(<%= @unit.preferred_event.try(:full_display_date) || 's.d.' %>)</span>
 </h1>
 
@@ -24,17 +21,12 @@
   </p>
 <% end %>
 
-<%# Upgrade 2.0.0 inizio %>
   <% if @unit.sc2_tsk.present? %>
     <p>
       <strong><%= t('sc2_tsk') %></strong>:
-<%# Upgrade 2.2.0 inizio %>
-      <%#= t(@unit.sc2_tsk) %>
       <%= t("units_sc2_tsk." + @unit.sc2_tsk) %>
-<%# Upgrade 2.2.0 fine %>
     </p>
   <% end %>
-<%# Upgrade 2.0.0 fine %>
 
 <% if @unit.reference_number.present? %>
   <p>
@@ -50,16 +42,12 @@
   </p>
 <% end %>
 
-<%# Upgrade 2.2.0 inizio %>
 <% if @unit.extent.present? %>
   <p>
     <strong><%= t('unit_extent') %></strong>:
     <%= raw textilize(@unit.extent) %>
   </p>
 <% end %>
-<%# Upgrade 2.2.0 inizio %>
-
-<%# Upgrade 2.0.0 inizio %>
 
 <% if @unit.sc2_textual_elements.present? %>
 	<p>
@@ -164,8 +152,6 @@
 	<% end %>
 <% end %>
 
-<%# Upgrade 2.0.0 fine %>
-
 <% if @unit.arrangement_note.present? %>
   <p>
     <strong><%= t('arrangement_note') %></strong>:
@@ -187,7 +173,6 @@
   </p>
 <% end %>
 
-<%# Upgrade 2.0.0 inizio %>
 <% if @unit.sc2_techniques.present? %>
 	<p>
     <strong><%= t('sc2_techniques') %></strong>:
@@ -251,8 +236,6 @@
 	</p>
 <% end %>
 
-<%# Upgrade 2.0.0 fine %>
-
 <% if @unit.related_materials.present? %>
   <p>
     <strong><%= t('related_materials') %></strong>:
@@ -306,11 +289,9 @@
     <strong><%= t('unit_damages') %></strong>:
     <ul>
       <% @unit.unit_damages.each do |damage| %>
-<%# Upgrade 2.0.0 inizio %>
         <% if damage.code.present? %>
           <li><%= show_item(damage.code) %></li>
         <% end %>
-<%# Upgrade 2.0.0 fine %>
       <% end %>
     </ul>
   </p>
@@ -441,5 +422,4 @@
 
 <%= permalink @unit %>
 
-<%#= render "units/magnific-popup", :object => @unit %>
 <%= render "units/magnific_popup", :object => @unit %>

@@ -15,9 +15,7 @@
       <tr>
         <td>
           <%= creator.residence + ", " if creator.residence.present? %>
-<%# Upgrade 2.0.0 inizio %>
 <%# cambiato il riferimento a creator con current_context_object_path(creator) %>
-<%# Upgrade 2.0.0 fine %>
           <%= link_to creator.name, current_context_object_path(creator) %>
           <%= creator.preferred_event.try(:full_display_date) %>
         </td>

@@ -1,6 +1,5 @@
 class SearchController < ApplicationController
 
-# Upgrade 2.0.0 inizio
 	extend GroupSupport
 	
   def index
@@ -17,7 +16,6 @@ class SearchController < ApplicationController
     current_group_identifier_set(params[:group_id])
     @group = SiteController.get_group_from_params(params, :group_id)
   end
-# Upgrade 2.0.0 fine
 
   private
 
@@ -95,7 +93,6 @@ class SearchController < ApplicationController
       # Solo interi: il valore finisce nella query SphinxQL (prima: iniezione SphinxQL)
       root_fond_id = Integer(params[:root_fond_id].to_s, 10) rescue nil
       with[:root_fond_id] = root_fond_id if root_fond_id && root_fond_id > 0
-# Upgrade 2.0.0 inizio
 # vedi http://stackoverflow.com/questions/6610426/cancan-thinking-sphinx-current-ability-questions
 # negli indici e' stato aggiunto anche group_id in modo da poterlo usare per impostare una condizione di filtro in piu'
 			group_id = SearchController.get_group_id_from_params(params, :group_id)
@@ -105,7 +102,6 @@ class SearchController < ApplicationController
 			end
       current_group_identifier_set(params[:group_id])
       @group = SiteController.get_group_from_params(params, :group_id)
-# Upgrade 2.0.0 fine
 
       without = {}
       without[:digital_object_id ] = 0 if params[:dob].to_i == 1
@@ -183,9 +179,7 @@ class SearchController < ApplicationController
     end
   end
 
-# Upgrade 2.0.0 inizio
 # rinominata da counts_by_scopes a prv_counts_by_scopes
-# Upgrade 2.0.0 fine
   def prv_counts_by_scopes(scopes)
     @counts = ActiveSupport::OrderedHash.new
     scopes.each do |klass|
@@ -194,9 +188,7 @@ class SearchController < ApplicationController
     end
   end
 
-# Upgrade 2.0.0 inizio
 # rinominata da paths_of a prv_paths_of
-# Upgrade 2.0.0 fine
   def prv_paths_of(results)
     @paths = {}
     results.each do |result|

@@ -38,10 +38,7 @@
   <ul>
   <% @project.project_managers.each do |project_manager| %>
     <li>
-<%# Upgrade 2.0.0 inizio %>
-      <%#= project_manager.credit_name %> 
       <%= project_manager.name %> 
-<%# Upgrade 2.0.0 fine %>
       <%= show_item(project_manager.qualifier, ["[", "]"]) %>
     </li>
   <% end %>
@@ -53,10 +50,7 @@
   <ul>
     <% @project.project_stakeholders.each do |project_stakeholder| %>
     <li>
-<%# Upgrade 2.0.0 inizio %>
-      <%#= project_stakeholder.credit_name %> 
       <%= project_stakeholder.name %> 
-<%# Upgrade 2.0.0 fine %>
       <%= show_item(project_stakeholder.qualifier, ["[", "]"]) %>
     </li>
     <% end %>

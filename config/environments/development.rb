@@ -6,10 +6,8 @@ Archiweb::Application.configure do
   # since you don't have to restart the web server when you make code changes.
   config.cache_classes = false
 
-# Upgrade 2.0.0 inizio
   # Do not eager load code on boot.
   config.eager_load = false
-# Upgrade 2.0.0 fine
 
   # Log error messages when you accidentally call methods on nil.
 #  config.whiny_nils = true
@@ -27,15 +25,9 @@ Archiweb::Application.configure do
   config.action_dispatch.best_standards_support = :builtin
 
   # Raise exception on mass assignment protection for Active Record models
-# Upgrade 2.0.0 inizio
-#  config.active_record.mass_assignment_sanitizer = :strict
-# Upgrade 2.0.0 fine
 
   # Log the query plan for queries taking more than this (works
   # with SQLite, MySQL, and PostgreSQL)
-# Upgrade 2.0.0 inizio
-#  config.active_record.auto_explain_threshold_in_seconds = 0.5
-# Upgrade 2.0.0 fine
 
   # Do not compress assets
   config.assets.compress = false

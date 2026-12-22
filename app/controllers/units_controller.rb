@@ -1,7 +1,5 @@
 class UnitsController < ApplicationController
-# Upgrade 2.0.0 inizio
   extend GroupSupport
-# Upgrade 2.0.0 fine
 
   def index
     current_group_identifier_set(params[:group_id])

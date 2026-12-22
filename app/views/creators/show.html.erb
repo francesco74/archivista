@@ -2,11 +2,8 @@
 
 <h1>
   <%= @creator.display_name %>
-<%# Upgrade 2.2.0 inizio %>
   <%= show_item(@creator.preferred_name.note, ["[","]"]) %>
-<%# Upgrade 2.2.0 fine %>
 
-<%# Upgrade 2.2.0 inizio %>
 <%# aggiunte le note alla data %>
   <span>
     (
@@ -15,7 +12,6 @@
       <%= if (d2.nil?) then d1 else d1 + " " + d2 end %>
     )
   </span>
-  <%# Upgrade 2.2.0 fine %>
 </h1>
 
 <p>
@@ -104,10 +100,7 @@
 <% if @creator.history.present? %>
 <p>
   <strong>
-<%# Upgrade 2.0.0 inizio %>
-    <%#= t('history') %>
     <%= t('creator_history') %>
-<%# Upgrade 2.0.0 fine %>
   </strong><br>
   <%= raw textilize(@creator.history) %>
 </p>

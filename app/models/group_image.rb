@@ -1,4 +1,3 @@
-# Upgrade 2.0.0 inizio
 class GroupImage < ActiveRecord::Base
   belongs_to :group, :foreign_key => "related_group_id"
 
@@ -56,4 +55,3 @@ class GroupImage < ActiveRecord::Base
     attachment.instance.access_token
   end
 end
-# Upgrade 2.0.0 fine

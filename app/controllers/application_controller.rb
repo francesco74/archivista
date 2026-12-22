@@ -1,5 +1,4 @@
 class ApplicationController < ActionController::Base
-# Upgrade 2.0.0 inizio
 
   extend GroupSupport
 
@@ -14,7 +13,6 @@ class ApplicationController < ActionController::Base
                 :current_context_projects_path,
                 :current_context_object_path, :current_context_object_url
   helper_method :isSearchAvailable?
-# Upgrade 2.0.0 fine
 
   protect_from_forgery
 
@@ -31,7 +29,6 @@ class ApplicationController < ActionController::Base
     fond
   end
 
-# Upgrade 2.0.0 inizio
 # --------------------------------------
   def current_ability
     current_ability ||= Ability.new(current_user)
@@ -132,6 +129,5 @@ class ApplicationController < ActionController::Base
     return current_group_identifier_get != -1
   end
 
-# Upgrade 2.0.0 fine
 end
 

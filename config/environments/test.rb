@@ -7,10 +7,8 @@ Archiweb::Application.configure do
   # and recreated between test runs. Don't rely on the data there!
   config.cache_classes = true
 
-# Upgrade 2.0.0 inizio
   # Do not eager load code on boot.
   config.eager_load = false
-# Upgrade 2.0.0 fine
 
   # Configure static asset server for tests with Cache-Control for performance
   config.public_file_server.enabled = true
@@ -34,9 +32,6 @@ Archiweb::Application.configure do
   # ActionMailer::Base.deliveries array.
 
   # Raise exception on mass assignment protection for Active Record models
-# Upgrade 2.0.0 inizio
-#  config.active_record.mass_assignment_sanitizer = :strict
-# Upgrade 2.0.0 fine
 
   # Print deprecation notices to the stderr
   config.active_support.deprecation = :stderr

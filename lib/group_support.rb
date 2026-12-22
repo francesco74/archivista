@@ -1,4 +1,3 @@
-# Upgrade 2.0.0 inizio
 module GroupSupport
 
   def get_group_from_params(params, group_parameter)
@@ -45,4 +44,3 @@ module GroupSupport
   end
 
 end
-# Upgrade 2.0.0 fine

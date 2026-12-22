@@ -3,9 +3,7 @@ Archiweb::Application.routes.draw do
   root :to => 'site#index'
   get 'credits', :to => 'site#credits'
   get 'search', :to => 'search#index'
-# Upgrade 2.0.0 inizio
   get 'searchunavailable', :to => 'search#searchunavailable'
-# Upgrade 2.0.0 fine
 
   get 'fonds/:fond_id/units', :to => 'units#index'
 
@@ -25,7 +23,6 @@ Archiweb::Application.routes.draw do
   resources :document_forms, :only => [:index, :show]
   resources :projects, :only => [:index, :show]
 
-# Upgrade 2.0.0 inizio
   resources :groups, :only => [:index, :show] do
     get 'credits', :to => 'groups#credits'
     get 'search', :to => 'search#index'
@@ -47,7 +44,6 @@ Archiweb::Application.routes.draw do
     resources :document_forms, :only => [:index, :show]
     resources :projects, :only => [:index, :show]
   end
-# Upgrade 2.0.0 fine
 
   # The priority is based upon order of creation:
   # first created -> highest priority.

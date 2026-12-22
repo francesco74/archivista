@@ -44,7 +44,6 @@ $(document).ready(function() {
     }
   }
 
-/* Upgrade 2.0.0 inizio */
 /*
   var suffix = (location.pathname.split("/").length > 3) ? 'units' : 'fond',
   initial_node_id = location.pathname.split("/").slice(2, 3).pop(),
@@ -91,7 +90,6 @@ $(document).ready(function() {
   }
 	if (group_id != "") group_context_path = "/groups/" + group_id;
   var tree_width = parseInt(localStorage.getItem('tree_width')) || 280;
-/* Upgrade 2.0.0 fine */
 
   $('#fonds-tree-wrapper').css('width', tree_width);
   reprocessWidths();
@@ -116,19 +114,15 @@ $(document).ready(function() {
     json_data: {
       ajax: {
         dataType: "json",
-/* Upgrade 2.0.0 inizio */
 //        url: "/fonds/" + initial_node_id + "/tree.json"
-/* Upgrade 2.0.0 fine */
         url: group_context_path + "/fonds/" + initial_node_id + "/tree.json"
       }
     }
   }).bind("loaded.jstree", function() {
-/* Upgrade 2.0.0 inizio */
     $(this).jstree('open_all');
 
     var isIE;
     isIE = BrowserDetectIsIE();
-/* Upgrade 2.0.0 fine */
     $(this).find('a.changeable').each(function() {
       $(this).addClass('load-' + suffix);
       if (suffix === 'units') {
@@ -140,14 +134,10 @@ $(document).ready(function() {
         $(this).append(' <em>(' + units_count + ' di primo livello)</em>');
       }
       
-/* Upgrade 2.0.0 inizio */
       if (isIE) $(this).on("click", function() { window.location.href = $(this).attr("href"); return false; } );
-/* Upgrade 2.0.0 fine */
     });
 
-/* Upgrade 2.0.0 inizio */
     var units;
-/* Upgrade 2.0.0 fine */
     units = $("#node-" + initial_node_id).data('units');
     //disable_units_link(units);
   });
@@ -214,17 +204,14 @@ $(document).ready(function() {
   // });
 
   /* Load description of the first unit in the list */
-/* Upgrade 2.0.0 inizio */
 // sembra sia inutile
 /*
   $('#units-tree').on('pjax:end', function() {
     $that = $('#units-tree').find('a.load-unit').first();
     if ($that.length !== 0) {
       $.pjax({
-        // Upgrade 2.0.0 inizio per gestione gruppi 
         // url: '/fonds/' + $that.data('fond-id') + '/units/' + $that.data('id'),
         url: group_context_path + '/fonds/' + $that.data('fond-id') + '/units/' + $that.data('id'),
-        // Upgrade 2.0.0 fine 
         container: '#units-wrapper'
       });
       $("#units-tree-wrapper").scrollTo($("#unit-" + $that.data('id')).parents('tr'), 800, {
@@ -234,7 +221,6 @@ $(document).ready(function() {
       $("#units-wrapper").html('');
     }
   });
-/* Upgrade 2.0.0 fine */
 
   /* Remember tree size */
   if (wideScreen.matches) $("#fonds-tree-wrapper").resizable({
@@ -282,7 +268,6 @@ $(document).ready(function() {
     $('#fonds-tree').jstree('close_all');
   });
 
-/* Upgrade 2.0.0 inizio */
   function BrowserDetectIsIE()
   {
     return (BrowserDetectGetIEVersion() > 0);
@@ -304,6 +289,5 @@ $(document).ready(function() {
     }
     return iev;
   }
-/* Upgrade 2.0.0 fine */
   
 });

@@ -4,26 +4,19 @@ Archiweb::Application.configure do
   # Code is not reloaded between requests
   config.cache_classes = true
 
-# Upgrade 2.0.0 inizio
   # Do not eager load code on boot.
   config.eager_load = false
-# Upgrade 2.0.0 fine
 
   # Full error reports are disabled and caching is turned on
   config.consider_all_requests_local       = false
   config.action_controller.perform_caching = true
 
   # Disable Rails's static asset server (Apache or nginx will already do this)
-# Upgrade 2.0.0 inizio
-#  config.serve_static_assets = false
   config.public_file_server.enabled = true
-# Upgrade 2.0.0 fine
 
   # Compress JavaScripts and CSS
   config.assets.compress = true
-# Upgrade 2.0.0 inizio
   config.assets.js_compressor = :uglifier
-# Upgrade 2.0.0 fine
 
   # Don't fallback to assets pipeline if a precompiled asset is missed
   config.assets.compile = false
@@ -42,10 +35,7 @@ Archiweb::Application.configure do
   # config.force_ssl = true
 
   # See everything in the log (default is :info)
-# Upgrade 2.0.0 inizio
-#  config.log_level = :debug
   config.log_level = :info
-# Upgrade 2.0.0 fine
 
   # Prepend all log lines with the following tags
   # config.log_tags = [ :subdomain, :uuid ]

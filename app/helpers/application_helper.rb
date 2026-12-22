@@ -1,6 +1,5 @@
 module ApplicationHelper
 
-# Upgrade 2.0.0 inizio
 	def application_name
 		case Settings.app_edition
 			when "standalone"
@@ -51,7 +50,6 @@ module ApplicationHelper
     s = (v.blank? ? site_name : site_name + "&nbsp;" + v)
     return s
 	end
-# Upgrade 2.0.0 fine
 
   # Icona di Bootstrap Italia (sprite SVG in public/bootstrap-italia). Decorativa: il testo
   # accessibile va sul link o pulsante che la contiene.
@@ -207,15 +205,9 @@ module ApplicationHelper
   def permalink(object)
     content = case object.class.name
     when 'Unit'
-# Upgrade 2.0.0 inizio
-#      link_to fond_unit_url("#{object.send("fond_id")}", object), fond_unit_url("#{object.send("fond_id")}", object)
       link_to current_context_fond_unit_url("#{object.send("fond_id")}", object), current_context_fond_unit_url("#{object.send("fond_id")}", object)
-# Upgrade 2.0.0 fine
     else
-# Upgrade 2.0.0 inizio
-#      link_to send("#{object.class.name.underscore}_url", object)
       link_to current_context_object_url(object)
-# Upgrade 2.0.0 fine
     end
     content_tag :p, :id => "permalink" do
       "Link risorsa: #{content}".html_safe
