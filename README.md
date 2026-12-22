@@ -33,7 +33,7 @@ Lucca), derivata da ArchiVista 3.1.1 e mantenuta dalla Provincia.
 
 ## Installazione
 
-Serve Docker (o Kubernetes) e il database di Archimista. Istruzioni, configurazione e
+Serve Docker (o Kubernetes) e il database di Archimista, su MySQL 8.4 LTS. Istruzioni, configurazione e
 aggiornamento dalla 3.1.1: **[README-TECH.md](README-TECH.md)**.
 
 ## Crediti

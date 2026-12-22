@@ -24,6 +24,7 @@ ricostruito a ogni avvio.
 | Percorso | Contenuto |
 |---|---|
 | `Dockerfile`, `docker/entrypoint.sh`, `docker/database.yml` | immagine (Manticore installato dal repository ufficiale, con versione e chiave verificate) |
+| `docker/check-db-version.rb` | controllo all'avvio: il database deve essere MySQL 8.4 o successivo, altrimenti il container non parte |
 | `app/indices/main_index.rb` | cosa viene indicizzato e regole di visibilità |
 | `app/models/concerns/search_text.rb` | testo dei record collegati aggiunto all'indice (`search_extra_text`) |
 | `app/controllers/search_controller.rb` | ricerca semplice e avanzata |
@@ -47,6 +48,7 @@ cambiarle si rigenera il lock con la Ruby dell'immagine, come per Archimista.
 |---|---|
 | `SECRET_KEY_BASE` | obbligatoria (ArchiVista non ha login; serve a Rails per i cookie) |
 | `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USERNAME`, `DB_PASSWORD`, `DB_POOL` | database di Archimista (default `db`, 3306, `archimista`, `root`) |
+| `DB_WAIT_SECONDS` | attesa del database per il controllo di versione all'avvio (default 60); scaduta, il container prosegue con un avviso |
 | `DIGIT_OBJ_HOST_URL` | indirizzo pubblico da cui si servono gli oggetti digitali, di solito quello di Archimista (es. `https://archimista.example.it`). Vuota = stesso server di ArchiVista, che però non ha i file |
 | `GROUP_IMAGES_HOST_URL` | come sopra, per loghi e immagini del carosello dei gruppi |
 | `HEADER_OWNER_NAME`, `HEADER_OWNER_URL`, `SITE_TAGLINE` | ente di appartenenza (barra sottile in cima e piè di pagina), suo sito, sottotitolo sotto il nome. Valori di riserva: di norma si impostano in Archimista, "Sito pubblico" |
@@ -133,7 +135,8 @@ se presente, è configurato in Archimista.
 
 ## Aggiornamento dalla 3.1.1
 
-1. Aggiornare insieme ad Archimista (stesso database; la migrazione la esegue Archimista).
+1. Aggiornare insieme ad Archimista (stesso database; la migrazione la esegue Archimista). Il
+   database deve essere già passato a MySQL 8.4 (README-TECH di Archimista, "Database: MySQL 8.4").
 2. Impostare `SECRET_KEY_BASE`, `DIGIT_OBJ_HOST_URL`, `GROUP_IMAGES_HOST_URL`; togliere
    `ENABLE_ADVANCED_SEARCH` e `ADVANCED_SEARCH_URL`.
 3. Nessun dato da migrare per la ricerca: l'indice si crea all'avvio.
