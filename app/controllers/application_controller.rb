@@ -1,4 +1,6 @@
 class ApplicationController < ActionController::Base
+  # sito in sola consultazione (nessuna rotta che modifica dati): protezione CSRF comunque attiva
+  protect_from_forgery with: :exception
 
   extend GroupSupport
 
