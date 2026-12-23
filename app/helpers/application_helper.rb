@@ -146,6 +146,16 @@ module ApplicationHelper
     textilize(escape_once(text)).gsub("&amp;#", "&#")
   end
 
+  # Collegamento a un indirizzo inserito nelle schede (URL di complessi, unità, soggetti, progetti):
+  # solo http/https. Un altro schema (javascript:, data:...), arrivato ad esempio da un import aef,
+  # resta testo. link_to inoltre esegue l'escape delle virgolette nell'attributo href.
+  SAFE_LINK_URL = %r{\Ahttps?://}i
+  def external_link(url, text = url, options = {})
+    url = url.to_s.strip
+    return h(text) unless SAFE_LINK_URL.match?(url)
+    link_to(text, url, { :target => "_blank", :rel => "noopener" }.merge(options))
+  end
+
   def show_item(item, options=['', ''], translate=nil)
     if item.present?
       string = translate.present? ? t(item) : item

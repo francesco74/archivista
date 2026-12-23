@@ -16,8 +16,6 @@ class ApplicationController < ActionController::Base
                 :current_context_object_path, :current_context_object_url
   helper_method :isSearchAvailable?
 
-  protect_from_forgery
-
   # Complesso visibile al pubblico: pubblicato, non nel cestino e con tutti i complessi
   # superiori pubblicati e non nel cestino (come nell'albero e nell'indice di ricerca).
   # Prima bastava che lo fosse il complesso stesso: un sottocomplesso di un complesso

@@ -36,6 +36,14 @@ Archiweb::Application.configure do
 
   # See everything in the log (default is :info)
   config.log_level = :info
+  # Log sullo standard output: li raccolgono Docker e Kubernetes (docker compose logs, kubectl logs),
+  # che li ruotano; nel container non resta un file che cresce senza limiti e si perde al riavvio.
+  # RAILS_LOG_TO_FILE=true: come prima, in log/production.log.
+  unless ENV['RAILS_LOG_TO_FILE'] == 'true'
+    $stdout.sync = true   # senza, nel container le righe restano in un buffer
+    config.logger = ActiveSupport::TaggedLogging.logger($stdout)
+  end
+  config.log_tags = [:request_id]
 
   # Prepend all log lines with the following tags
   # config.log_tags = [ :subdomain, :uuid ]
