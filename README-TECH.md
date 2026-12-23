@@ -46,7 +46,7 @@ cambiarle si rigenera il lock con la Ruby dell'immagine, come per Archimista.
 
 | Variabile | Uso |
 |---|---|
-| `SECRET_KEY_BASE` | obbligatoria (ArchiVista non ha login; serve a Rails per i cookie) |
+| `SECRET_KEY_BASE` | obbligatoria (ArchiVista non ha login; serve a Rails per i cookie). La stessa di Archimista: un valore nuovo, non quello della 3.1.1 |
 | `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USERNAME`, `DB_PASSWORD`, `DB_POOL` | database di Archimista (default `db`, 3306, `archimista`, `root`) |
 | `DB_WAIT_SECONDS` | attesa del database per il controllo di versione all'avvio (default 60); scaduta, il container prosegue con un avviso |
 | `DIGIT_OBJ_HOST_URL` | indirizzo pubblico da cui si servono gli oggetti digitali, di solito quello di Archimista (es. `https://archimista.example.it`). Vuota = stesso server di ArchiVista, che però non ha i file |
