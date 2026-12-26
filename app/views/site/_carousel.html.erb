@@ -1,5 +1,9 @@
-<%# Carosello di Bootstrap Italia: scorre solo con i comandi, nessun avanzamento automatico (WCAG 2.2.2) %>
-<div class="it-carousel-wrapper it-carousel-landscape-abstract splide home-carousel" data-bs-carousel-splide aria-label="Immagini in evidenza">
+<%# Carosello di Bootstrap Italia: scorre solo con i comandi (frecce e pallini), nessun avanzamento
+    automatico (WCAG 2.2.2). Le frecce, spente nella configurazione di Bootstrap Italia, si accendono qui. %>
+<% carousel_options = { :arrows => true, :padding => 0,
+     :breakpoints => { 768 => { :arrows => true, :padding => 0 }, 992 => { :arrows => true, :padding => 0 } } } %>
+<% several = @carousel_images.size > 1 %>
+<div class="it-carousel-wrapper it-carousel-landscape-abstract splide home-carousel" data-bs-carousel-splide aria-label="Immagini in evidenza"<% if several %> data-splide="<%= carousel_options.to_json %>"<% end %>>
   <div class="splide__track">
     <ul class="splide__list">
       <% @carousel_images.each do |group_image| %>
