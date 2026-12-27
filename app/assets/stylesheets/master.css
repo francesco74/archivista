@@ -75,16 +75,23 @@ body { flex-direction: column; min-height: 100vh; }
 /* Carosello con le frecce */
 .home-carousel .splide__slide .figure { width: 100%; text-align: center; }
 .home-carousel .splide__slide .figure-img { width: auto; max-width: 100%; height: 340px; object-fit: contain; }
-.home-carousel .splide__arrow { position: absolute; top: 170px; transform: translateY(-50%); z-index: 2; display: flex; align-items: center; justify-content: center;
+.home-carousel .splide__arrow { position: absolute; top: 194px; transform: translateY(-50%); z-index: 2; display: flex; align-items: center; justify-content: center;
   width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: rgba(23, 50, 77, .75); }
 .home-carousel .splide__arrow:hover, .home-carousel .splide__arrow:focus { background: #17324d; }
 .home-carousel .splide__arrow svg { width: 18px; height: 18px; fill: #fff; }
 .home-carousel .splide__arrow--prev { left: 8px; }
 .home-carousel .splide__arrow--prev svg { transform: scaleX(-1); }
 .home-carousel .splide__arrow--next { right: 8px; }
+/* Pulsante Pausa/Avvia, solo con lo scorrimento automatico: la riga sopra le immagini è alta 52px */
+.home-carousel .carousel-toggle-row { display: flex; justify-content: flex-end; height: 44px; margin-bottom: 8px; }
+.home-carousel .carousel-toggle { min-width: 104px; height: 44px; padding: 0 1rem; border: 1px solid var(--bs-primary); border-radius: 4px; background: #fff; color: var(--bs-primary); font-weight: 600; }
+.home-carousel .carousel-toggle:hover { background: var(--bs-primary); color: #fff; }
+.home-carousel .carousel-toggle svg { width: 14px; height: 14px; margin-right: .4rem; fill: currentColor; vertical-align: -1px; }
+.home-carousel .carousel-toggle-row ~ .splide__arrows .splide__arrow { top: 246px; }
 @media (max-width: 575.98px) {
+  .home-carousel .carousel-toggle-row ~ .splide__arrows .splide__arrow { top: 196px; }
   .home-carousel .splide__slide .figure-img { height: 240px; }
-  .home-carousel .splide__arrow { top: 120px; }
+  .home-carousel .splide__arrow { top: 144px; }
 }
 
 /* Ricerca */

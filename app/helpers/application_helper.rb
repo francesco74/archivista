@@ -69,6 +69,15 @@ module ApplicationHelper
     @site_setting = SiteSetting.current
   end
 
+  # Millisecondi per immagine se in "Sito pubblico" è acceso lo scorrimento automatico, altrimenti
+  # nil (anche con un database in cui Archimista non ha ancora aggiunto le colonne).
+  def carousel_interval_ms
+    return unless site_setting&.has_attribute?(:carousel_autoplay)
+    # se la colonna è stata aggiunta dopo l'avvio di Archivista il valore arriva come 0 o 1
+    return unless ActiveModel::Type::Boolean.new.cast(site_setting[:carousel_autoplay])
+    [site_setting[:carousel_interval].to_i, 5].max * 1000
+  end
+
   # Logo dell'intestazione: quello del gruppo, se si consulta un gruppo che ne ha uno; poi quello
   # caricato in "Sito pubblico"; altrimenti il logo predefinito (public/images/logo.jpg)
   def header_logo_url

@@ -1,9 +1,23 @@
-<%# Carosello di Bootstrap Italia: scorre solo con i comandi (frecce e pallini), nessun avanzamento
-    automatico (WCAG 2.2.2). Le frecce, spente nella configurazione di Bootstrap Italia, si accendono qui. %>
+<%# Carosello di Bootstrap Italia: scorre con i comandi (frecce e pallini). L'avanzamento automatico c'è
+    solo se acceso in "Sito pubblico" di Archimista, con il pulsante Pausa/Avvia (WCAG 2.2.2) prima delle
+    immagini; si sospende con il mouse o la tastiera sul carosello e non parte se il sistema chiede meno
+    animazioni. I nomi del pulsante cominciano con il testo visibile (WCAG 2.5.3). Le frecce, spente nella configurazione di Bootstrap Italia, si accendono qui. %>
 <% carousel_options = { :arrows => true, :padding => 0,
      :breakpoints => { 768 => { :arrows => true, :padding => 0 }, 992 => { :arrows => true, :padding => 0 } } } %>
 <% several = @carousel_images.size > 1 %>
+<% autoplay = several && carousel_interval_ms %>
+<% carousel_options.merge!(:autoplay => true, :interval => autoplay, :pauseOnHover => true, :pauseOnFocus => true,
+     :i18n => { :play => "Avvia lo scorrimento automatico delle immagini",
+                :pause => "Pausa dello scorrimento automatico delle immagini" }) if autoplay %>
 <div class="it-carousel-wrapper it-carousel-landscape-abstract splide home-carousel" data-bs-carousel-splide aria-label="Immagini in evidenza"<% if several %> data-splide="<%= carousel_options.to_json %>"<% end %>>
+  <% if autoplay %>
+    <div class="carousel-toggle-row">
+      <button type="button" class="splide__toggle carousel-toggle">
+        <span class="splide__toggle__play"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 2l10 6-10 6z"/></svg>Avvia</span>
+        <span class="splide__toggle__pause"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 2h4v12H3zM9 2h4v12H9z"/></svg>Pausa</span>
+      </button>
+    </div>
+  <% end %>
   <div class="splide__track">
     <ul class="splide__list">
       <% @carousel_images.each do |group_image| %>

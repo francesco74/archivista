@@ -69,6 +69,14 @@ Se la tabella non esiste ancora (Archimista non aggiornato), Archivista usa il l
 le variabili d'ambiente.
 `ENABLE_ADVANCED_SEARCH` e `ADVANCED_SEARCH_URL` della 3.1.1 non servono più.
 
+### Scorrimento automatico delle immagini in home page
+
+Spento in partenza: le immagini si scorrono con frecce e pallini. Si accende in Archimista ("Sito
+pubblico"), con la durata di ogni immagine (da 5 a 60 secondi), e vale subito, senza riavviare. Quando
+è acceso c'è un pulsante Pausa/Avvia (WCAG 2.2.2); lo scorrimento si sospende con il mouse o la tastiera
+sul carosello e non parte se il sistema dell'utente chiede meno animazioni. Se nel database mancano
+le colonne (migrazione di Archimista 4.1 non eseguita) resta spento.
+
 ## Ricerca
 
 - All'avvio di Rails (`start_thinking_sphinx.rb`) si eseguono `ts:stop` e `ts:rebuild`:
