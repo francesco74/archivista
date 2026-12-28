@@ -1,40 +1,65 @@
 # ArchiVista
 
-ArchiVista è il sito pubblico di consultazione delle descrizioni archivistiche prodotte con
-[Archimista](https://github.com/francesco74/archimista): complessi archivistici con il loro
-albero, unità, soggetti produttori e conservatori, progetti, oggetti digitali (immagini e PDF).
-Mostra solo le schede pubblicate e legge lo stesso database di Archimista.
+ArchiVista è il sito pubblico su cui cittadini e studiosi consultano gli archivi descritti con
+[Archimista](https://github.com/francesco74/archimista): complessi archivistici, unità, soggetti
+produttori e conservatori, progetti, immagini e documenti digitalizzati.
 
 Questo repository contiene la versione in uso nella **Rete Documentaria Lucchese** (Provincia di
 Lucca), derivata da ArchiVista 3.1.1 e mantenuta dalla Provincia.
 
-## Versione 4.0
+## Cosa si può consultare
 
-- **Nuova grafica secondo le linee guida di Designers Italia** (Bootstrap Italia), pensata anche
-  per il telefono: menu che si apre dal pulsante, ricerca in evidenza nella home, albero dei
-  complessi in un pannello richiudibile, filtri della ricerca a scomparsa.
-- **Ricerca su tutti i campi pubblici**, con ricerca avanzata (prima affidata ai progetti separati
-  archivista-ng e archimista-api, che non servono più):
-  - tutte le parole, almeno una, o la frase esatta;
-  - in tutti i campi oppure solo in titolo, descrizione, segnature, altri campi, soggetti (SC2);
-  - limitata a uno o più complessi, compresi i sottolivelli; nella scheda di un complesso la
-    casella "Cerca in questo complesso";
-  - risultati con un estratto del testo trovato, conteggi per tipo di scheda.
-- **Solo schede pubblicate**: un'unità o un complesso non pubblicato, oppure sotto un complesso
-  non pubblicato o nel cestino, non compare nei risultati e non si apre nemmeno con l'indirizzo
-  diretto.
-- **Accessibilità** secondo le WCAG 2.1 livello AA (nessuna violazione rilevata da axe-core sulle
-  pagine principali): navigazione da tastiera, collegamento "Vai al contenuto", pulsante per
-  carosello che scorre solo a comando, testo leggibile con zoom al 200%.
-- **Sicurezza**: corrette vulnerabilità di tipo SQL injection e cross-site scripting; librerie
-  aggiornate (jQuery 3, Bootstrap Italia 2); container senza privilegi di root.
-- **Piattaforma aggiornata**: Ruby 3.4, Rails 8.1, Debian 13; il motore di ricerca Sphinx 2.2,
-  non più mantenuto, è sostituito da Manticore Search, che ne è la continuazione.
+- **I complessi archivistici**, con l'albero dei livelli (fondi, serie, sottoserie...) sempre accanto alla
+  scheda, e le **unità** di ciascun livello.
+- **I soggetti produttori e conservatori**, collegati agli archivi che hanno prodotto o che conservano.
+- **I progetti** di inventariazione e riordino da cui provengono le descrizioni.
+- **Gli oggetti digitali**: le immagini si sfogliano in una galleria, i PDF si leggono nella pagina.
+
+Ogni ente aderente può avere le proprie pagine, con logo, presentazione e immagini, limitate ai suoi
+archivi. Ogni scheda ha un indirizzo stabile, da usare nelle citazioni e nei collegamenti.
+
+## La ricerca
+
+Dalla home page si cerca in tutti i campi pubblici delle schede. Con la ricerca avanzata si può:
+
+- cercare tutte le parole, almeno una, o la frase esatta;
+- limitarsi a titolo, descrizione, segnature, soggetti o altri campi;
+- scegliere uno o più complessi, compresi i loro sottolivelli.
+
+Nella scheda di un complesso la casella "Cerca in questo complesso" limita la ricerca a
+quell'archivio. I risultati mostrano un estratto del testo trovato e quante schede ci sono per ogni tipo.
+
+## Cosa viene pubblicato
+
+Le schede si scrivono e si pubblicano in Archimista: in ArchiVista non si modifica nulla. Una scheda
+compare solo se è pubblicata **e** se lo sono anche il complesso a cui appartiene e tutti i livelli
+superiori. Le schede in lavorazione o nel cestino non si trovano con la ricerca e non si aprono nemmeno
+conoscendone l'indirizzo.
+
+Le modifiche a una scheda già pubblicata si vedono subito; nella ricerca entrano quando l'indice viene
+aggiornato, al riavvio del sito (se ne occupa chi gestisce l'installazione).
+
+## Novità rispetto alla 3.1.1
+
+- **Nuova grafica** secondo le linee guida di Designers Italia per i siti della pubblica amministrazione,
+  adatta anche al telefono.
+- **Ricerca su tutti i campi pubblici**, semplice e avanzata, nello stesso sito.
+- **Accessibilità** secondo le WCAG 2.1, livello AA: uso da tastiera, testi leggibili anche ingranditi,
+  immagini della home page che scorrono solo a comando.
+- **Logo e intestazione** modificabili da Archimista, senza interventi tecnici.
+- **Schede non pubblicate** protette anche dall'accesso diretto.
+- **Sicurezza** rafforzata: chi usa ancora la 3.1.1 dovrebbe aggiornare.
+
+Con la **4.1**, in preparazione:
+
+- **Frecce** per scorrere le immagini della home page.
+- **Scorrimento automatico delle immagini**, se l'ente lo desidera, con un pulsante per metterlo in pausa.
 
 ## Installazione
 
-Serve Docker (o Kubernetes) e il database di Archimista, su MySQL 8.4 LTS. Istruzioni, configurazione e
-aggiornamento dalla 3.1.1: **[README-TECH.md](README-TECH.md)**.
+ArchiVista si installa su un server insieme ad Archimista, di cui usa la banca dati. L'installazione,
+l'aggiornamento dalla 3.1.1 e la configurazione richiedono un tecnico informatico: le istruzioni sono in
+**[README-TECH.md](README-TECH.md)**.
 
 ## Crediti
 
