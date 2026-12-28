@@ -1,6 +1,6 @@
-# ArchiVista 4.0 – documentazione tecnica
+# ArchiVista 4 – documentazione tecnica
 
-Per chi installa, aggiorna e mantiene ArchiVista. Cos'è e cosa cambia nella 4.0:
+Per chi installa, aggiorna e mantiene ArchiVista. Cos'è e cosa permette di consultare:
 [README.md](README.md). ArchiVista legge il database di Archimista: l'installazione completa (con
 esempio docker compose, MySQL, Kubernetes) è descritta in
 [README-TECH di Archimista](https://github.com/francesco74/archimista/blob/4.0/README-TECH.md);
@@ -18,6 +18,14 @@ qui solo quello che riguarda ArchiVista.
 
 ArchiVista non scrive nel database e non ha volumi: l'indice di ricerca sta nel container e viene
 ricostruito a ogni avvio.
+
+### Cosa cambia nella 4.x per chi gestisce il sistema
+
+- Sphinx 2.2, non più mantenuto, è sostituito da Manticore Search, che ne è la continuazione. La ricerca
+  avanzata è integrata: i progetti separati archivista-ng e archimista-api non servono più.
+- **Sicurezza**: corrette vulnerabilità di tipo SQL injection e cross-site scripting, librerie
+  aggiornate, container senza privilegi di root.
+- **Accessibilità**: nessuna violazione WCAG 2.1 AA rilevata da axe-core sulle pagine principali.
 
 ### File principali
 
