@@ -16,7 +16,7 @@ Lucca), derivata da ArchiVista 3.1.1 e mantenuta dalla Provincia.
 - **Gli oggetti digitali**: le immagini si sfogliano in una galleria, i PDF si leggono nella pagina.
 
 Ogni ente aderente può avere le proprie pagine, con logo, presentazione e immagini, limitate ai suoi
-archivi. Ogni scheda ha un indirizzo stabile, da usare nelle citazioni e nei collegamenti.
+archivi. Ogni scheda ha un indirizzo stabile e la citazione archivistica già pronta da copiare.
 
 ## La ricerca
 
@@ -52,6 +52,10 @@ aggiornato, al riavvio del sito (se ne occupa chi gestisce l'installazione).
 
 Con la **4.1**, in preparazione:
 
+- **Come citare**: ogni scheda riporta la citazione completa (istituto, fondo, serie, segnatura, titolo, date e
+  indirizzo), da copiare con un pulsante.
+- **Linea del tempo**: le unità per secolo e per decennio, di tutti gli archivi o di un solo complesso.
+- **Risultati della ricerca in un foglio di calcolo**, fino a 5.000 schede per volta.
 - **Frecce** per scorrere le immagini della home page.
 - **Scorrimento automatico delle immagini**, se l'ente lo desidera, con un pulsante per metterlo in pausa.
 - **Ingrandimento delle immagini** fino al minimo dettaglio, a tutto schermo, per leggere una carta o un
