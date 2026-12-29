@@ -61,6 +61,8 @@ cambiarle si rigenera il lock con la Ruby dell'immagine, come per Archimista.
 | `DIGIT_OBJ_HOST_URL` | indirizzo pubblico da cui si servono gli oggetti digitali, di solito quello di Archimista (es. `https://archimista.example.it`). Vuota = stesso server di ArchiVista, che però non ha i file |
 | `GROUP_IMAGES_HOST_URL` | come sopra, per loghi e immagini del carosello dei gruppi |
 | `HEADER_OWNER_NAME`, `HEADER_OWNER_URL`, `SITE_TAGLINE` | ente di appartenenza (barra sottile in cima e piè di pagina), suo sito, sottotitolo sotto il nome. Valori di riserva: di norma si impostano in Archimista, "Sito pubblico" |
+| `SITE_URL` | indirizzo pubblico del sito, compreso l'eventuale percorso (es. `https://example.it/archivista`), usato nella sitemap e negli indirizzi canonici. Vuota = ricavato dalla richiesta |
+| `IIIF_SERVER_URL` | base IIIF di Cantaloupe con la barra finale, la stessa di Archimista: attiva l'ingrandimento delle immagini delle unità. Vuota = solo la galleria |
 
 Queste variabili sono lette da `config/settings.yml`.
 
@@ -107,8 +109,23 @@ le colonne (migrazione di Archimista 4.1 non eseguita) resta spento.
 
 I file stanno nel volume di Archimista; ArchiVista genera solo gli indirizzi
 (`DIGIT_OBJ_HOST_URL/digital_objects/<token>/<formato>.<estensione>`). Le immagini si aprono in
-una galleria (Magnific Popup), i PDF in un iframe con il file originale. Il visualizzatore IIIF,
-se presente, è configurato in Archimista.
+una galleria (Magnific Popup), i PDF in un iframe con il file originale.
+
+Con `IIIF_SERVER_URL` le immagini delle unità si aprono anche in [OpenSeadragon](https://openseadragon.github.io/)
+6.1.1 (`public/openseadragon/`, licenza BSD-3, integrità sha512 verificata), caricato solo quando serve:
+`app/assets/javascripts/zoom-viewer.js`. Il server IIIF deve essere raggiungibile dal browser e consentire richieste
+da altri siti (CORS); se non risponde si vede la copia ridotta.
+
+## Motori di ricerca
+
+`/sitemap.xml` elenca le schede pubblicate, divise in file; `/robots.txt` è generato e la indica. Ogni pagina ha titolo,
+descrizione e indirizzo canonico (`app/helpers/seo_helper.rb`). Un `robots.txt` vale solo nella radice del dominio: se
+il sito sta in un percorso (`/archivista`), va indicata la sitemap in quello del dominio o nella Search Console.
+
+## Controlli di salute
+
+`/up` (l'applicazione risponde) e `/up/ready` (risponde anche il database, altrimenti 503). L'avvio può durare alcuni
+minuti, perché si ricostruisce l'indice di ricerca: la sonda di *startup* deve tenerne conto.
 
 ## JavaScript e CSS
 
@@ -161,7 +178,14 @@ se presente, è configurato in Archimista.
 
 ## Verifiche
 
-Non ci sono test automatici. Dopo una modifica conviene controllare nel browser home, albero dei
-complessi (clic sui nodi, ridimensionamento), elenco e scheda delle unità con galleria, ricerca
-semplice e avanzata, una scheda non pubblicata (deve dare 404) e l'accessibilità con
-[axe-core](https://github.com/dequelabs/axe-core) sulle pagine principali.
+```bash
+docker/run-tests.sh                                       # tutti
+docker/run-tests.sh test/integration/search_test.rb       # un file
+```
+
+I test usano un MySQL temporaneo e un indice di ricerca proprio. `test/schema.rb` è una copia di `db/schema.rb` di
+Archimista, che gestisce il database: va aggiornata quando quello cambia. Su GitHub girano a ogni push, insieme alla
+ricerca di librerie con vulnerabilità note (`.github/workflows/controlli.yml`).
+
+Dopo una modifica alla grafica conviene controllare nel browser anche albero dei complessi (clic sui nodi,
+ridimensionamento), galleria e l'accessibilità con [axe-core](https://github.com/dequelabs/axe-core).

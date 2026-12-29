@@ -54,6 +54,9 @@ Con la **4.1**, in preparazione:
 
 - **Frecce** per scorrere le immagini della home page.
 - **Scorrimento automatico delle immagini**, se l'ente lo desidera, con un pulsante per metterlo in pausa.
+- **Ingrandimento delle immagini** fino al minimo dettaglio, a tutto schermo, per leggere una carta o un
+  documento, se è disponibile un server di immagini IIIF.
+- **Schede più facili da trovare con i motori di ricerca**, che ricevono l'elenco aggiornato di quelle pubblicate.
 
 ## Installazione
 
