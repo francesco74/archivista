@@ -1,0 +1,48 @@
+<% title @period ? "Linea del tempo, #{period_label(@period)}" : "Linea del tempo" %>
+<h1 class="page-title">Linea del tempo</h1>
+<p>Le unità archivistiche in ordine di tempo. Un'unità che copre più periodi è contata in ciascuno.</p>
+
+<%= form_tag current_context_timeline_path, :method => "get", :class => "timeline-filter" do %>
+  <%= hidden_field_tag :period, @period.join("-"), :id => nil if @period %>
+  <%= label_tag :fond_id, "Complesso archivistico", :class => "form-label" %>
+  <div class="timeline-filter-row">
+    <%= select_tag :fond_id, options_for_select(@fond_choices.to_a.map { |id, name| [name, id] }, @fond&.id), :include_blank => "tutti", :class => "form-select" %>
+    <button type="submit" class="btn btn-outline-primary btn-sm">Mostra</button>
+  </div>
+<% end %>
+
+<% if @period %>
+  <% century = [@period.first / 100 * 100, @period.first / 100 * 100 + 99] %>
+  <nav class="timeline-path" aria-label="Periodo scelto">
+    <ol>
+      <li><%= link_to "Tutti i periodi", timeline_period_path(nil) %></li>
+      <% if century != @period %><li><%= link_to period_label(century), timeline_period_path(century) %></li><% end %>
+      <li aria-current="page"><%= period_label(@period) %></li>
+    </ol>
+  </nav>
+<% end %>
+
+<% if @rows.nil? %>
+  <div class="alert alert-info" role="status">La linea del tempo non è disponibile in questo momento.</div>
+<% elsif @rows.empty? %>
+  <div class="alert alert-info" role="status">Nessuna unità con una data<%= @period ? " in questo periodo" : "" %>.</div>
+<% else %>
+  <% max = @rows.map(&:last).max %>
+  <table class="timeline">
+    <caption class="visually-hidden">Unità archivistiche per periodo<%= ": #{@fond.name}" if @fond %></caption>
+    <thead class="visually-hidden"><tr><th scope="col">Periodo</th><th scope="col">Unità</th></tr></thead>
+    <tbody>
+      <% @rows.each do |period, count| %>
+        <% open = period.first != 1 && period.first != period.last %>
+        <tr>
+          <th scope="row"><%= open ? link_to(period_label(period), timeline_period_path(period), :title => "Apri il periodo #{period_label(period)}") : period_label(period) %></th>
+          <td>
+            <svg class="timeline-bar" width="100%" height="20" aria-hidden="true" focusable="false"><rect width="<%= [(count * 100.0 / max).round(2), 0.5].max %>%" height="20"></rect></svg>
+            <%= link_to period_search_path(period) do %><%= number_with_delimiter(count) %> unità<span class="visually-hidden"> del periodo <%= period_label(period) %></span><% end %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+  <% if @undated.to_i.positive? %><p class="text-muted"><%= number_with_delimiter(@undated) %> unità non hanno una data e non compaiono qui.</p><% end %>
+<% end %>

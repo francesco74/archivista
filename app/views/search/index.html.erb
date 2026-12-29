@@ -34,6 +34,14 @@
       </p>
     <% end %>
 
+    <% if @period %>
+      <p id="search-period">
+        <%= hidden_field_tag :period, @period.join("-"), :id => nil %>
+        Periodo: <strong><%= period_label(@period) %></strong>, anche solo in parte
+        <%= link_to "(togli il periodo)", search_path(search_query(:period => nil, :page => nil)) %>
+      </p>
+    <% end %>
+
     <% advanced = params[:advanced].present? || params[:mode].present? && params[:mode] != "all" || params[:field].present? || Array(params[:fonds]).any? %>
     <details id="search-advanced"<%= " open" if advanced %>>
       <summary><%= t('advanced_search') %></summary>
@@ -101,6 +109,10 @@
       <div><%= page_entries_info @results %></div>
       <div>Ordina per: <%= switch_order(params[:sort]) %></div>
     </div>
+    <p id="search-export">
+      <%= link_to current_context_search_export_path(search_query(:page => nil, :advanced => nil).except(:group_id)), :rel => "nofollow", :download => true do %><%= it_icon('download', 'icon-sm icon-primary me-1') %>Scarica i risultati (foglio di calcolo CSV)<% end %>
+      <% if @results.total_entries > SearchController::EXPORT_LIMIT %><small>i primi <%= number_with_delimiter(SearchController::EXPORT_LIMIT) %></small><% end %>
+    </p>
 
     <% @results.each do |result| %>
       <% klass = result.class.name.downcase %>

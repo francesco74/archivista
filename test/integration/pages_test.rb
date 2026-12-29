@@ -130,4 +130,41 @@ class PagesTest < ActionDispatch::IntegrationTest
     assert_select '#site-header', text: /Ente di prova/
     assert_select '#site-header .it-brand-tagline', text: 'Sottotitolo'
   end
+
+  test "come citare: dal generale al particolare, solo ciò che è pubblico" do
+    serie  = create_fond('Serie notarile', parent: @fond)
+    RelCustodianFond.create!(fond_id: @fond.id, custodian_id: @custodian.id)
+    RelCustodianFond.create!(fond_id: @fond.id, custodian_id: create_custodian('Ente segreto', published: false).id)
+    parent = create_unit(serie, 'Filza')
+    unit   = create_unit(serie, 'Lettera <b>', reference_number: 'b. 12', ancestry: parent.id.to_s, ancestry_depth: 1)
+    given  = create_unit(serie, 'Attribuito', given_title: true)
+    cited  = ->(path) { get(path); assert_response(:success, path); css_select('#citation-text').text }
+
+    text = cited.("/groups/#{@group.id}/fonds/#{serie.id}/units/#{unit.id}")
+    assert text.start_with?('Archivio di prova, Fondo A, Serie notarile, b. 12, «Filza», «Lettera <b>», s.d., in ArchiVista'), text
+    assert_includes text, "http://www.example.com/fonds/#{serie.id}/units/#{unit.id} (consultato il "
+    assert_includes cited.("/fonds/#{serie.id}/units/#{given.id}"), 'Serie notarile, [Attribuito], s.d.'
+    assert cited.("/fonds/#{serie.id}").start_with?('Archivio di prova, Fondo A, Serie notarile, s.d., in')
+    records.except('fonds').each { |section, (record, name)| assert cited.("/#{section}/#{record.id}").start_with?("#{name}, scheda di "), section }
+    assert_select '#citation-copy'
+  end
+
+  test "citazione e link alla risorsa usano l'indirizzo pubblico, non quello da cui si guarda la pagina" do
+    unit = create_unit(@fond, '"Titolo tra virgolette"')
+    original = Settings.site_url
+    Settings.site_url = 'https://archivio.example.it/'
+    host! '10.0.0.4:3000'
+    [["/fonds/#{@fond.id}/units/#{unit.id}"] * 2, ["/fonds/#{@fond.id}"] * 2,
+     ["/groups/#{@group.id}/fonds/#{@fond.id}/units/#{unit.id}", "/fonds/#{@fond.id}/units/#{unit.id}"]].each do |path, cited|
+      get path
+      assert_response :success, path
+      assert_includes css_select('#citation-text').text, "https://archivio.example.it#{cited} (consultato il "
+      assert_select "#permalink a[href='https://archivio.example.it#{path}']", 1, path
+      assert_no_match '10.0.0.4', css_select('#citation-text, #permalink').to_s
+    end
+    get "/fonds/#{@fond.id}/units/#{unit.id}"
+    assert_no_match '«', css_select('#citation-text').text
+  ensure
+    Settings.site_url = original
+  end
 end

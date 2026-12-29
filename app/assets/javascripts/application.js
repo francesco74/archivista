@@ -21,4 +21,5 @@
 //= require master
 //= require fonds
 //= require zoom-viewer
+//= require citation
 

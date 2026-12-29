@@ -117,8 +117,9 @@ module ApplicationHelper
       ['custodians', current_context_custodians_path],
       ['institutions', current_context_institutions_path],
       ['document_forms', current_context_document_forms_path],
-      ['projects', current_context_projects_path]
-    ]
+      ['projects', current_context_projects_path],
+      (['timeline', current_context_timeline_path] if isSearchAvailable?)
+    ].compact
   end
 
   def fluid_layout?
@@ -240,13 +241,10 @@ module ApplicationHelper
   end
 
   def permalink(object)
-    content = case object.class.name
-    when 'Unit'
-      link_to current_context_fond_unit_url("#{object.send("fond_id")}", object), current_context_fond_unit_url("#{object.send("fond_id")}", object)
-    else
-      link_to current_context_object_url(object)
-    end
-    content_tag :p, :id => "permalink" do
+    # l'indirizzo pubblico (SITE_URL), non quello da cui si sta guardando la pagina
+    path = object.is_a?(Unit) ? current_context_fond_unit_path(object.fond_id, object) : current_context_object_path(object)
+    content = link_to(public_site_url + path, public_site_url + path)
+    citation_box(object) + content_tag(:p, :id => "permalink") do
       "Link risorsa: #{content}".html_safe
     end
   end

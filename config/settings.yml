@@ -29,8 +29,9 @@ header_owner_name: <%= ENV['HEADER_OWNER_NAME'] %>
 header_owner_url: <%= ENV['HEADER_OWNER_URL'] %>
 site_tagline: <%= ENV['SITE_TAGLINE'] %>
 
-# Indirizzo pubblico del sito (es. "https://archivista.example.it"), usato nella mappa del sito e
-# nell'indirizzo principale delle pagine. Vuoto = quello con cui si apre la pagina.
+# Indirizzo pubblico del sito (es. "https://archivista.example.it"), usato nella mappa del sito,
+# nell'indirizzo principale delle pagine, in "Come citare" e "Link risorsa" e nel foglio di calcolo
+# della ricerca. Vuoto = quello con cui si apre la pagina.
 site_url: <%= ENV['SITE_URL'] %>
 
 # Server IIIF degli oggetti digitali (es. "https://iiif.example.it/iiif/2/"), lo stesso di

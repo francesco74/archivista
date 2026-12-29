@@ -6,6 +6,7 @@ class ApplicationController < ActionController::Base
 
   helper_method :current_group_identifier_get, :group_context_path_get,
                 :current_context_root_path, :current_context_search_path, :current_context_searchunavailable_url,
+                :current_context_search_export_path, :current_context_timeline_path,
                 :current_context_fonds_path,
                 :current_context_fond_units_path, :current_context_fond_unit_path, :current_context_fond_unit_url,
                 :current_context_creators_path,
@@ -80,6 +81,14 @@ class ApplicationController < ActionController::Base
 
   def current_context_search_path(options = {})
     return prv_is_group_context? ? group_search_path(current_group_identifier_get, options) : search_path(options)
+  end
+
+  def current_context_search_export_path(options = {})
+    return prv_is_group_context? ? group_search_export_path(current_group_identifier_get, options) : search_export_path(options)
+  end
+
+  def current_context_timeline_path(options = {})
+    return prv_is_group_context? ? group_timeline_path(current_group_identifier_get, options) : timeline_path(options)
   end
 
   def current_context_searchunavailable_url

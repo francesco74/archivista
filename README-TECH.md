@@ -61,7 +61,7 @@ cambiarle si rigenera il lock con la Ruby dell'immagine, come per Archimista.
 | `DIGIT_OBJ_HOST_URL` | indirizzo pubblico da cui si servono gli oggetti digitali, di solito quello di Archimista (es. `https://archimista.example.it`). Vuota = stesso server di ArchiVista, che però non ha i file |
 | `GROUP_IMAGES_HOST_URL` | come sopra, per loghi e immagini del carosello dei gruppi |
 | `HEADER_OWNER_NAME`, `HEADER_OWNER_URL`, `SITE_TAGLINE` | ente di appartenenza (barra sottile in cima e piè di pagina), suo sito, sottotitolo sotto il nome. Valori di riserva: di norma si impostano in Archimista, "Sito pubblico" |
-| `SITE_URL` | indirizzo pubblico del sito, compreso l'eventuale percorso (es. `https://example.it/archivista`), usato nella sitemap e negli indirizzi canonici. Vuota = ricavato dalla richiesta |
+| `SITE_URL` | indirizzo pubblico del sito, compreso l'eventuale percorso (es. `https://example.it/archivista`), usato nella sitemap, negli indirizzi canonici, nella citazione ("Come citare"), in "Link risorsa" e nell'esportazione della ricerca. In produzione va impostata: vuota = l'indirizzo con cui si apre la pagina, che può essere interno |
 | `IIIF_SERVER_URL` | base IIIF di Cantaloupe con la barra finale, la stessa di Archimista: attiva l'ingrandimento delle immagini delle unità. Vuota = solo la galleria |
 
 Queste variabili sono lette da `config/settings.yml`.

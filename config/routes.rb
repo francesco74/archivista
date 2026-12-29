@@ -13,6 +13,8 @@ Archiweb::Application.routes.draw do
   root :to => 'site#index'
   get 'credits', :to => 'site#credits'
   get 'search', :to => 'search#index'
+  get 'search/export', :to => 'search#export'
+  get 'timeline', :to => 'timeline#index'
   get 'searchunavailable', :to => 'search#searchunavailable'
 
   get 'fonds/:fond_id/units', :to => 'units#index'
@@ -36,6 +38,8 @@ Archiweb::Application.routes.draw do
   resources :groups, :only => [:index, :show] do
     get 'credits', :to => 'groups#credits'
     get 'search', :to => 'search#index'
+    get 'search/export', :to => 'search#export'
+    get 'timeline', :to => 'timeline#index'
     get 'searchunavailable', :to => 'search#searchunavailable'
 
     resources :fonds, :only => [:index, :show] do
