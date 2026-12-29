@@ -99,6 +99,28 @@ class SearchTest < ActionDispatch::IntegrationTest
     end
   end
 
+  test "le modifiche entrano nella ricerca senza riavviare, solo quando ce ne sono" do
+    refresher = SearchIndexRefresher.new
+    refute refresher.refresh_if_needed, 'nessuna modifica'
+
+    @unit.events.first.update_columns(start_date_from: '1901-01-01', start_date_to: '1901-12-31', end_date_from: '1901-01-01', end_date_to: '1901-12-31')
+    ActiveRecord::Base.connection.execute("INSERT INTO record_changes (item_type, item_id, event, created_at) VALUES ('Unit', #{@unit.id}, 'update', NOW())")
+    assert refresher.refresh_if_needed
+    found = 50.times.any? do
+      sleep 0.1
+      get '/timeline'
+      css_select('main').text.include?('1900–1999')
+    end
+    assert found, "la data corretta è nella linea del tempo"
+    refute refresher.refresh_if_needed
+
+    refresher.define_singleton_method(:rebuild) { raise Riddle::CommandFailedError, 'prova' }
+    ActiveRecord::Base.connection.execute("INSERT INTO record_changes (item_type, item_id, event, created_at) VALUES ('Unit', #{@unit.id}, 'update', NOW())")
+    refute refresher.refresh_if_needed, 'un errore non ferma il controllo'
+  ensure
+    ActiveRecord::Base.connection.execute('DELETE FROM record_changes')
+  end
+
   test "linea del tempo: periodi, conteggi uguali alla ricerca, filtri" do
     get '/timeline'
     assert_response :success

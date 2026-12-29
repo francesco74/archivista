@@ -36,8 +36,8 @@ compare solo se è pubblicata **e** se lo sono anche il complesso a cui appartie
 superiori. Le schede in lavorazione o nel cestino non si trovano con la ricerca e non si aprono nemmeno
 conoscendone l'indirizzo.
 
-Le modifiche a una scheda già pubblicata si vedono subito; nella ricerca entrano quando l'indice viene
-aggiornato, al riavvio del sito (se ne occupa chi gestisce l'installazione).
+Le modifiche a una scheda già pubblicata si vedono subito nella scheda e, dopo un paio di minuti, anche nella
+ricerca e nella linea del tempo.
 
 ## Novità rispetto alla 3.1.1
 

@@ -6,7 +6,9 @@ unless Rails.rake? || Rails.env.test?
   Rails.application.config.after_initialize do
     ActiveRecord::Base
     Archiweb::Application.load_tasks
+    refresher = SearchIndexRefresher.new
     Rake::Task['ts:stop'].invoke
     Rake::Task['ts:rebuild'].invoke
+    refresher.start
   end
 end

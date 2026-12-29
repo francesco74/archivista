@@ -62,6 +62,7 @@ cambiarle si rigenera il lock con la Ruby dell'immagine, come per Archimista.
 | `GROUP_IMAGES_HOST_URL` | come sopra, per loghi e immagini del carosello dei gruppi |
 | `HEADER_OWNER_NAME`, `HEADER_OWNER_URL`, `SITE_TAGLINE` | ente di appartenenza (barra sottile in cima e piè di pagina), suo sito, sottotitolo sotto il nome. Valori di riserva: di norma si impostano in Archimista, "Sito pubblico" |
 | `SITE_URL` | indirizzo pubblico del sito, compreso l'eventuale percorso (es. `https://example.it/archivista`), usato nella sitemap, negli indirizzi canonici, nella citazione ("Come citare"), in "Link risorsa" e nell'esportazione della ricerca. In produzione va impostata: vuota = l'indirizzo con cui si apre la pagina, che può essere interno |
+| `SEARCH_REFRESH_SECONDS` | ogni quanti secondi cercare modifiche da portare nella ricerca e nella linea del tempo (default 120, minimo 30; 0 = solo al riavvio) |
 | `IIIF_SERVER_URL` | base IIIF di Cantaloupe con la barra finale, la stessa di Archimista: attiva l'ingrandimento delle immagini delle unità. Vuota = solo la galleria |
 
 Queste variabili sono lette da `config/settings.yml`.
@@ -93,7 +94,9 @@ le colonne (migrazione di Archimista 4.1 non eseguita) resta spento.
   configurazione, indicizzazione e avvio di Manticore nel container. Con il database della Rete
   (circa 54.000 unità e 600 complessi) richiede circa un minuto; nel frattempo la ricerca non
   risponde.
-- Le modifiche fatte in Archimista entrano nell'indice al **riavvio** di ArchiVista.
+- Le modifiche fatte in Archimista entrano nell'indice **da sole, entro un paio di minuti** (`SearchIndexRefresher`):
+  ogni `SEARCH_REFRESH_SECONDS` si guarda se la cronologia (`record_changes`) ha voci nuove e, solo in quel caso, si
+  ricostruisce l'indice (circa 6 secondi) senza fermare la ricerca. Una volta all'ora si ricostruisce comunque.
 - **Attenzione**: `rails runner` o `rails console` nel container eseguono anch'essi l'avvio di
   Rails, quindi fermano e ricostruiscono l'indice. Per comandi di controllo usare un task rake.
 - Indicizzati: unità, complessi, soggetti produttori, soggetti conservatori, con campi separati
