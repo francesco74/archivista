@@ -38,13 +38,13 @@ ricostruito a ogni avvio.
 | `app/controllers/search_controller.rb` | ricerca semplice e avanzata |
 | `config/initializers/start_thinking_sphinx.rb` | indicizzazione e avvio di Manticore all'avvio di Rails |
 | `app/models/site_setting.rb` | logo e testi dell'intestazione scritti da Archimista (sola lettura) |
-| `config/settings.yml` | nome e versione mostrata del sito (`server_app_version`, `server_site_version`: 4.1.0-rc1), indirizzi degli oggetti digitali |
+| `config/settings.yml` | nome e versione mostrata del sito (`server_app_version`, `server_site_version`: 4.1.0-rc2), indirizzi degli oggetti digitali |
 | `config/thinking_sphinx.yml` | porta e tabella dei caratteri (lettere accentate) |
 
 ## Costruire l'immagine
 
 ```bash
-docker build -t <registry>/archivista-plu:4.1.0-rc1 .
+docker build -t <registry>/archivista-plu:4.1.0-rc2 .
 ```
 
 Gli asset (Sprockets) sono precompilati nella build. Gemme bloccate da `Gemfile.lock`: per
