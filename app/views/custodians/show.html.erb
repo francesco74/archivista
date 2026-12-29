@@ -138,12 +138,11 @@
 </p>
 <% end %>
 
-<h2 class="section"><%= t('buildings') %></h2>
-
 <% if @custodian.custodian_buildings.present? %>
+  <h2 class="section"><%= t('buildings') %></h2>
   <% @custodian.custodian_buildings.each do |custodian_building| %>
   <p>
-  <%= raw show_item(custodian_building.custodian_building_type.capitalize, ["<strong>", "</strong> <br>"]) %>
+  <%= raw show_item(custodian_building.custodian_building_type.to_s.capitalize, ["<strong>", "</strong> <br>"]) %>
 
   <% if custodian_building.description.present? %>
     <%= raw textilize(custodian_building.description) %>
@@ -157,10 +156,11 @@
 </p>
 <% end %>
 
+<% end %>
+
 <%= render 'shared/rel_fonds', :collection => @custodian.fonds %>
 <%= render "shared/sources", :collection => @custodian.sources %>
 <%= render 'shared/editors', :collection => @custodian.custodian_editors %>
-<% end %>
 
 <%= permalink @custodian %>
 

@@ -1,3 +1,4 @@
+<% collection = Fond.publicly_visible(collection) %>
 <% if collection.present? %>
   <h2><%= t('fonds') %></h2>
   <ul>
@@ -6,7 +7,7 @@
     <li><%= link_to "#{fond.name}", current_context_object_path(fond) %>
      <%= "(" + fond.preferred_event.full_display_date + ")" if fond.preferred_event %>
      <% if fond.ancestry_depth + 1 != 1 %>
-      <br /><span><%= fond.fond_type.capitalize + ", " + t('level').downcase + " " + (fond.ancestry_depth + 1).to_s %></span>
+      <br /><span><%= [fond.fond_type.presence&.capitalize, "#{t('level').downcase} #{fond.ancestry_depth + 1}"].compact.join(", ") %></span>
      <% end %>
     </li>
   <% end %>

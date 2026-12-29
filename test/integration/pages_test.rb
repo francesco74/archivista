@@ -1,0 +1,91 @@
+require 'test_helper'
+
+# Le pagine pubbliche si aprono, con e senza gruppo, e mostrano i dati delle schede.
+class PagesTest < ActionDispatch::IntegrationTest
+  setup do
+    @group = create_group('Gruppo A', credits: 'Crediti del gruppo')
+    @fond  = create_fond('Fondo A', description: 'Carte del *notaio*', fond_type: 'fondo')
+    @unit  = create_unit(@fond, 'Registro A', content: 'Atti del 1850', reference_number: 'Busta 1')
+    @creator = create_creator('Comune di prova', history: 'Storia del comune')
+    @custodian = create_custodian('Archivio di prova')
+    @project = create_project('Progetto A')
+    @institution = Institution.create!(name: 'Istituzione A', group_id: @group.id)
+    @form = DocumentForm.create!(name: 'Profilo A', group_id: @group.id)
+  end
+
+  def records
+    { 'creators' => [@creator, 'Comune di prova'], 'custodians' => [@custodian, 'Archivio di prova'],
+      'projects' => [@project, 'Progetto A'], 'institutions' => [@institution, 'Istituzione A'],
+      'document_forms' => [@form, 'Profilo A'], 'fonds' => [@fond, 'Fondo A'] }
+  end
+
+  test "home e crediti, con e senza gruppo" do
+    ['/', '/credits', '/groups', "/groups/#{@group.id}", '/groups/gruppo-a', "/groups/#{@group.id}/credits"].each do |path|
+      get path
+      assert_response :success, path
+      assert_select 'header#site-header'
+      assert_select 'main#content'
+    end
+    assert_select 'main', text: /Crediti del gruppo/
+  end
+
+  test "elenchi e schede di ogni sezione, con e senza gruppo" do
+    ['', "/groups/#{@group.id}"].each do |prefix|
+      records.each do |section, (record, name)|
+        get "#{prefix}/#{section}"
+        assert_response :success, "#{prefix}/#{section}"
+        assert_select 'main a[href=?]', "#{prefix}/#{section}/#{record.id}", text: name
+        get "#{prefix}/#{section}/#{record.id}"
+        assert_response :success, "#{prefix}/#{section}/#{record.id}"
+        assert_select 'main h1', text: /#{name}/
+        assert_select 'title', text: /#{name}/
+      end
+    end
+  end
+
+  test "scheda dell'unità, elenco delle unità e versioni caricate dall'albero (pjax)" do
+    path = "/fonds/#{@fond.id}/units/#{@unit.id}"
+    get path
+    assert_response :success
+    assert_select 'h1', text: /Registro A/
+    assert_select '#units-wrapper', text: /Atti del 1850/
+    assert_select '#units-list a.load-unit[href=?]', path
+
+    get "/fonds/#{@fond.id}/units"
+    assert_redirected_to path
+
+    [path, "/fonds/#{@fond.id}/units", "/fonds/#{@fond.id}"].each do |url|
+      get url, headers: { 'X-PJAX' => 'true' }
+      assert_response :success, url
+      assert_select 'header#site-header', 0
+    end
+  end
+
+  test "complesso senza unità" do
+    empty = create_fond('Fondo vuoto')
+    get "/fonds/#{empty.id}/units"
+    assert_response :success
+    assert_select 'main', text: /Non sono presenti unità/
+  end
+
+  test "la formattazione Textile diventa HTML, gli script no" do
+    @fond.update!(description: 'Carte del *notaio* <script>alert(1)</script>')
+    get "/fonds/#{@fond.id}"
+    assert_select '#fonds-wrapper strong', text: 'notaio'
+    assert_select '#fonds-wrapper script', 0
+  end
+
+  test "indirizzi inesistenti" do
+    ["/fonds/999999", "/creators/999999", "/groups/999999", "/fonds/#{@fond.id}/units/999999"].each do |path|
+      get path
+      assert_response :not_found, path
+    end
+  end
+
+  test "l'intestazione usa i dati scritti da Archimista in Sito pubblico" do
+    SiteSetting.insert_all([{ owner_name: 'Ente di prova', tagline: 'Sottotitolo', created_at: Time.now, updated_at: Time.now }])
+    get '/'
+    assert_select '#site-header', text: /Ente di prova/
+    assert_select '#site-header .it-brand-tagline', text: 'Sottotitolo'
+  end
+end
