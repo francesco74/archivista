@@ -84,6 +84,15 @@ def active_descendant_units_count
   has_many :rel_fond_headings
   has_many :headings, :through => :rel_fond_headings
 
+  # Tra i complessi dati, quelli visibili al pubblico: pubblicati, non nel cestino e con tutti i
+  # superiori pubblicati (come ApplicationController#find_public_fond). Per gli elenchi di
+  # complessi collegati a un'altra scheda.
+  def self.publicly_visible(fonds)
+    fonds = fonds.to_a.select { |fond| fond.published && !fond.trashed }
+    hidden = where(:id => fonds.flat_map(&:ancestor_ids).uniq).where("published = 0 OR trashed = 1").pluck(:id)
+    fonds.reject { |fond| (fond.ancestor_ids & hidden).any? }
+  end
+
   # Virtual attributes
 
   def active?

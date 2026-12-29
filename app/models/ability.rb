@@ -9,7 +9,8 @@ class Ability
     else
       can :read, Fond, :trashed => false, :group_id => current_user.group_id, :published => true
       can :read, [Project, DigitalObject, Creator, Custodian], :group_id => current_user.group_id,  :published => true
-      can :read, [Source, Institution, DocumentForm, Project, Editor], :group_id => current_user.group_id
+      # Project non va ripetuto qui: senza "published" si aprivano anche i progetti non pubblicati
+      can :read, [Source, Institution, DocumentForm, Editor], :group_id => current_user.group_id
     end
   end
 end
