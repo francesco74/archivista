@@ -175,6 +175,24 @@ module ApplicationHelper
     end
   end
 
+  # Indirizzo dell'originale sul server IIIF (Cantaloupe), come "Copia link IIIF" di Archimista:
+  # IIIF_SERVER_URL seguito dal percorso del file con le "/" codificate. nil se non configurato.
+  def iiif_image_url(digital_object)
+    base = Settings.iiif_server_url.to_s.strip
+    return if base.empty?
+    path = digital_object.asset.url(:original, :timestamp => false).delete_prefix(Settings.digital_objects_host.to_s)
+    "#{base.chomp('/')}/#{path.delete_prefix('/').gsub('/', '%2f')}"
+  end
+
+  # Immagini pubblicate della scheda per il visualizzatore con zoom; la copia ridotta serve se
+  # il server IIIF non risponde
+  def zoomable_images(record)
+    record.digital_objects.select { |object| object.published && object.is_image? }.filter_map do |object|
+      url = iiif_image_url(object)
+      { :iiif => "#{url}/info.json", :large => object.asset.url(:large), :title => object.title.to_s } if url
+    end
+  end
+
   # ShowEditor
   def show_editor(object)
     string = ""

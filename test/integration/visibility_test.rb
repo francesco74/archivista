@@ -132,5 +132,15 @@ class VisibilityTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_match(/token0/, response.body)
     assert_no_match(/token1|Immagine segreta/, response.body)
+    assert_select '#zoom-viewer', 0 # server IIIF non configurato
+
+    original = Settings.iiif_server_url
+    Settings.iiif_server_url = 'https://iiif.example.it/iiif/2/'
+    get "/fonds/#{@public.id}/units/#{unit.id}"
+    images = JSON.parse(css_select('#zoom-viewer').first['data-images'])
+    assert_equal ['https://iiif.example.it/iiif/2/digital_objects%2ftoken0%2foriginal.jpg/info.json'], images.map { |i| i['iiif'] }
+    assert_select '#zoom-viewer button[data-zoom-action=next]', 0
+  ensure
+    Settings.iiif_server_url = original
   end
 end

@@ -20,4 +20,5 @@
 //= require jquery.scrollTo.min
 //= require master
 //= require fonds
+//= require zoom-viewer
 

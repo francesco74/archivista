@@ -1,0 +1,31 @@
+<%# Visualizzatore con zoom profondo: scarica dal server IIIF (Cantaloupe) solo le parti che servono
+    dell'immagine originale. Vedi zoom-viewer.js. Compare solo se IIIF_SERVER_URL è impostata. %>
+<% images = zoomable_images(@unit) %>
+<% if images.any? %>
+  <p>
+    <button type="button" class="btn btn-outline-primary btn-sm" id="open-zoom-viewer" aria-haspopup="dialog">
+      <%= it_icon('zoom-in', 'icon-sm icon-primary me-1') %>Ingrandisci i dettagli (<%= images.size %> <%= images.size == 1 ? "immagine" : "immagini" %>)
+    </button>
+  </p>
+
+  <dialog id="zoom-viewer" class="zoom-viewer" aria-labelledby="zoom-viewer-title"
+          data-script="<%= public_asset('/openseadragon/openseadragon.min.js') %>" data-images="<%= images.to_json %>">
+    <div class="zoom-viewer-bar">
+      <h2 id="zoom-viewer-title">Immagini di <%= @unit.formatted_title.presence || "questa unità" %></h2>
+      <button type="button" class="btn btn-light" data-zoom-action="close"><%= it_icon('close', 'icon-sm') %> Chiudi</button>
+    </div>
+    <div class="zoom-viewer-image" id="zoom-viewer-image"></div>
+    <div class="zoom-viewer-bar">
+      <p class="zoom-viewer-status" role="status"></p>
+      <div class="zoom-viewer-buttons" role="group" aria-label="Comandi dell'immagine">
+        <% if images.size > 1 %>
+          <button type="button" class="btn btn-light" data-zoom-action="previous"><%= it_icon('chevron-left', 'icon-sm') %><span class="visually-hidden">Immagine precedente</span></button>
+          <button type="button" class="btn btn-light" data-zoom-action="next"><%= it_icon('chevron-right', 'icon-sm') %><span class="visually-hidden">Immagine successiva</span></button>
+        <% end %>
+        <button type="button" class="btn btn-light" data-zoom-action="in"><%= it_icon('zoom-in', 'icon-sm') %><span class="visually-hidden">Ingrandisci</span></button>
+        <button type="button" class="btn btn-light" data-zoom-action="out"><%= it_icon('zoom-out', 'icon-sm') %><span class="visually-hidden">Riduci</span></button>
+        <button type="button" class="btn btn-light" data-zoom-action="home">Immagine intera</button>
+      </div>
+    </div>
+  </dialog>
+<% end %>
