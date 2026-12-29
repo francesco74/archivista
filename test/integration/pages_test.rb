@@ -29,6 +29,45 @@ class PagesTest < ActionDispatch::IntegrationTest
     assert_select 'main', text: /Crediti del gruppo/
   end
 
+  test "crediti del software e dell'archivio: nomi distinti e gruppo conservato" do
+    @group.update!(site_caption: 'Archivio del gruppo')
+    footer = '.it-footer-small-prints a[href=?]'
+
+    get "/groups/#{@group.id}"
+    assert_select footer, "/credits?group_id=#{@group.id}", text: 'Crediti del software'
+    assert_select footer, "/groups/#{@group.id}/credits", text: "Crediti dell'archivio"
+
+    # anche con il nome breve al posto del numero
+    [@group.id, @group.short_name].each do |id|
+      get "/credits?group_id=#{id}"
+      assert_response :success
+      assert_select 'main h1', text: 'Crediti del software'
+      assert_select '.it-header-center-wrapper .it-brand-title', text: 'Archivio del gruppo'
+      assert_select '#main-menu a[href=?]', "/groups/#{id}/fonds"
+      assert_select 'link[rel=canonical][href$=?]', '/credits'
+    end
+
+    get "/groups/#{@group.id}/credits"
+    assert_select 'main h1', text: "Crediti dell'archivio"
+  end
+
+  test "crediti: etichetta scelta dal gruppo, gruppo senza crediti, pagina generale" do
+    @group.update!(credits_link_caption: 'Chi ha curato gli inventari')
+    get "/groups/#{@group.id}"
+    assert_select '.it-footer-small-prints a', text: 'Chi ha curato gli inventari'
+
+    @group.update!(credits: '')
+    get "/groups/#{@group.id}"
+    assert_select '.it-footer-small-prints a', count: 1, text: 'Crediti del software'
+
+    ['/credits', '/credits?group_id=inesistente'].each do |path|
+      get path
+      assert_response :success, path
+      assert_select '#main-menu a[href=?]', '/fonds'
+      assert_select '.it-footer-small-prints a[href=?]', '/credits'
+    end
+  end
+
   test "elenchi e schede di ogni sezione, con e senza gruppo" do
     ['', "/groups/#{@group.id}"].each do |prefix|
       records.each do |section, (record, name)|

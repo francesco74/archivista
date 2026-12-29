@@ -6,6 +6,12 @@ class SiteController < ApplicationController
     index_action
   end
 
+  # aperta da un gruppo (?group_id=...), la pagina ne conserva nome, logo, menu e crediti
+  def credits
+    @group = SiteController.get_group_from_params(params, :group_id)
+    current_group_identifier_set(params[:group_id]) if @group
+  end
+
   def index_action
     @fonds_count = Fond.roots.accessible_by(current_ability, :read).count
     @creators_count = Creator.accessible_by(current_ability, :read).count

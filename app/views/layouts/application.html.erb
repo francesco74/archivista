@@ -161,9 +161,9 @@
         <div class="container">
           <ul class="it-footer-small-prints-list list-inline mb-0 d-flex flex-column flex-md-row">
             <li class="list-inline-item"><%= raw(site_name_and_version) %></li>
-            <li class="list-inline-item"><%= link_to "Credits", credits_path %></li>
+            <li class="list-inline-item"><%= link_to "Crediti del software", credits_path(current_group_identifier_get == -1 ? {} : { :group_id => current_group_identifier_get }) %></li>
             <% if !@group.nil? && !@group.credits.blank? %>
-              <li class="list-inline-item"><%= link_to(@group.credits_link_caption.presence || "Credits di \"#{@group.site_caption}\"", group_credits_path(current_group_identifier_get)) %></li>
+              <li class="list-inline-item"><%= link_to(@group.credits_link_caption.presence || "Crediti dell'archivio", group_credits_path(current_group_identifier_get)) %></li>
             <% end %>
           </ul>
         </div>
