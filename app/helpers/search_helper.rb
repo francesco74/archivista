@@ -30,12 +30,15 @@ module SearchHelper
 
   # Estratto con i termini evidenziati: dalla descrizione principale o, se lì non ci sono,
   # dagli altri campi indicizzati (segnature, note, schede SC2...).
+  # Con il nome del campo: il testo può contenere una data diversa da quella accanto al titolo.
   def search_snippet(result, main_field)
     main = result.excerpts.public_send(main_field).to_s
-    return sanitize(main) if main.include?("<b>") || !result.respond_to?(:search_extra_text)
-    extra = result.excerpts.search_extra_text.to_s
-    sanitize(extra.include?("<b>") ? extra : main)
+    extra = main.include?("<b>") || !result.respond_to?(:search_extra_text) ? "" : result.excerpts.search_extra_text.to_s
+    label, text = extra.include?("<b>") ? ["Altri campi", extra] : [SNIPPET_LABELS.fetch(main_field), main]
+    return if text.blank?
+    content_tag(:span, "#{label}: ", :class => "snippet-field") + sanitize(text)
   end
+  SNIPPET_LABELS = { :content => "Contenuto", :description => "Descrizione", :history => "Storia" }.freeze
 
   # OPTIMIZE: rendere omogeneo il codice (ora ci sono approcci diversi per casi simili).
   # Vedi OPTIMIZE successivo.

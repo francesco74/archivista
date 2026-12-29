@@ -24,6 +24,14 @@ body { line-height: 1.6; }
 /* Albero dei complessi: righe più alte, più facili da colpire */
 .jstree a { height: auto !important; line-height: 1.6 !important; white-space: normal; }
 .jstree-no-dots { background: transparent !important; }
+#content #fonds-tree li > a { max-width: calc(100% - 24px); vertical-align: top; white-space: normal; overflow-wrap: anywhere; }
+#content #fonds-tree li > a > ins { display: none; }
+#content #fonds-tree { padding-right: .75rem; }
+/* il complesso in cui ci si trova e i livelli che lo contengono */
+#content #fonds-tree li.tree-path > a { font-weight: 600; }
+#content #fonds-tree a[aria-current] { margin-left: -10px; padding: 0 .5rem 0 6px; border-left: 4px solid #0066cc; background: #d6e6f7; color: #00376e; font-weight: 700; }
+#content #fonds-tree a[aria-current] em { color: #3d5166; }
+.ts-result .snippet-field { color: #5c6f82; }
 
 /* Come citare */
 .citation { margin: 2rem 0 1rem; padding: 1rem 1.25rem; border: 1px solid #d9dadb; border-radius: 4px; background: #f5f6f7; }

@@ -9,8 +9,36 @@ $(document).ready(function() {
 
   // La larghezza dell'albero la decide il CSS (flex); jQuery UI resizable imposta anche
   // l'altezza, che va tolta
+  // L'altezza è quella visibile: in cima alla pagina l'albero comincia sotto la testata e, alto
+  // quanto la finestra, avrebbe gli ultimi rami fuori dallo schermo.
   function reprocessWidths() {
-    $('#fonds-tree-wrapper').css('height', '');
+    var wrapper = document.getElementById('fonds-tree-wrapper');
+    if (!wrapper) {
+      return;
+    }
+    wrapper.style.height = '';
+    if (wideScreen.matches) {
+      wrapper.style.height = Math.max(240, window.innerHeight - Math.max(0, wrapper.getBoundingClientRect().top)) + 'px';
+    }
+  }
+  $(window).on('scroll resize', reprocessWidths);
+
+  // "Dove sono": il ramo scelto e i livelli che lo contengono sono evidenziati (provincia.css);
+  // center: porta il ramo in vista dentro l'albero, senza muovere la pagina
+  function markCurrentNode(center) {
+    var $tree = $('#fonds-tree');
+    var $link = $tree.find('a.jstree-clicked').first();
+    $tree.find('a[aria-current]').removeAttr('aria-current');
+    $tree.find('li.tree-path').removeClass('tree-path');
+    if (!$link.length) {
+      return;
+    }
+    $link.attr('aria-current', 'true').parent('li').parentsUntil('#fonds-tree', 'li').addClass('tree-path');
+    if (center) {
+      var box = $tree[0].getBoundingClientRect();
+      var row = $link[0].getBoundingClientRect();
+      $tree[0].scrollTop += row.top - box.top - (box.height - row.height) / 2;
+    }
   }
 
   // Su schermi stretti, dopo la scelta di un nodo o di un'unità: si chiude il pannello
@@ -118,6 +146,8 @@ $(document).ready(function() {
         url: group_context_path + "/fonds/" + initial_node_id + "/tree.json"
       }
     }
+  }).bind("select_node.jstree", function() {
+    markCurrentNode(false);
   }).bind("loaded.jstree", function() {
     $(this).jstree('open_all');
 
@@ -131,7 +161,8 @@ $(document).ready(function() {
 
       var units_count = $(this).parent("li").data('units');
       if (units_count !== 0) {
-        $(this).append(' <em>(' + units_count + ' di primo livello)</em>');
+        // il numero di unità; la spiegazione è nel suggerimento e per i lettori di schermo
+        $(this).append(' <em title="Unità di primo livello">(' + units_count + '<span class="visually-hidden"> unità di primo livello</span>)</em>');
       }
       
       if (isIE) $(this).on("click", function() { window.location.href = $(this).attr("href"); return false; } );
@@ -140,7 +171,17 @@ $(document).ready(function() {
     var units;
     units = $("#node-" + initial_node_id).data('units');
     //disable_units_link(units);
+
+    // il ramo iniziale è selezionato subito dopo il caricamento
+    setTimeout(function() { reprocessWidths(); markCurrentNode(true); }, 0);
   });
+
+  // Sul telefono l'albero è chiuso: il ramo si porta in vista quando si apre
+  // (evento di Bootstrap: con jQuery il punto nel nome indicherebbe un'altra cosa)
+  var treePanel = document.getElementById('fonds-tree-wrapper');
+  if (treePanel) {
+    treePanel.addEventListener('shown.bs.collapse', function() { markCurrentNode(true); });
+  }
 
   /* Scroll to selected unit on page load */
   if (suffix === 'units' && initial_unit_id) {
@@ -244,9 +285,11 @@ $(document).ready(function() {
   $(window).on('pjax:popstate', function(event) {
     // Debug
     // console.log(event.state);
-    fond = location.pathname.split("/").slice(2, 3).pop();
+    // anche con il gruppo nell'indirizzo: /groups/GG/fonds/NN
+    fond = (location.pathname.match(/\/fonds\/(\d+)/) || [])[1];
     $("#fonds-tree").jstree("deselect_all");
     $("#fonds-tree").jstree("select_node", "#node-" + fond);
+    markCurrentNode(true);
 
     if (location.pathname.split("/").length > 4) {
       unit = location.pathname.split("/").slice(4, 5).pop();

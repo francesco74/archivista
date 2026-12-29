@@ -41,6 +41,10 @@ class SearchTest < ActionDispatch::IntegrationTest
     ['Archivio', 'Testamenti', 'Collegio', 'Conservatoria'].each { |word| assert_match(/#{word}/, body) }
     assert_no_match(/nascosto|segret/, body)
 
+    # accanto al titolo c'è la data dell'unità, sotto il testo con il nome del suo campo
+    assert_select '.ts-result .snippet .snippet-field', text: 'Contenuto:'
+    assert_select '.ts-result .snippet .snippet-field', text: 'Descrizione:'
+
     # accenti, un solo campo, gruppo, complesso
     get '/search', params: { q: 'citta' }
     assert_match(/Testamenti/, css_select('main').to_s)

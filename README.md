@@ -54,6 +54,7 @@ Con la **4.1**, in preparazione:
 
 - **Come citare**: ogni scheda riporta la citazione completa (istituto, fondo, serie, segnatura, titolo, date e
   indirizzo), da copiare con un pulsante.
+- **Posizione sempre visibile nell'albero**: il complesso in cui ci si trova è evidenziato e portato in vista.
 - **Linea del tempo**: le unità per secolo e per decennio, di tutti gli archivi o di un solo complesso.
 - **Risultati della ricerca in un foglio di calcolo**, fino a 5.000 schede per volta.
 - **Frecce** per scorrere le immagini della home page.
