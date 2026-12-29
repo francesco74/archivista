@@ -14,7 +14,13 @@ class ApplicationController < ActionController::Base
                 :current_context_document_forms_path,
                 :current_context_projects_path,
                 :current_context_object_path, :current_context_object_url
-  helper_method :isSearchAvailable?
+  helper_method :isSearchAvailable?, :public_site_url
+
+  # Indirizzo pubblico del sito, senza "/" finale: SITE_URL se impostata, altrimenti quello della
+  # richiesta. Serve se il sito risponde a più nomi: i motori di ricerca ne devono vedere uno.
+  def public_site_url
+    Settings.site_url.to_s.strip.chomp("/").presence || request.base_url
+  end
 
   # Complesso visibile al pubblico: pubblicato, non nel cestino e con tutti i complessi
   # superiori pubblicati e non nel cestino (come nell'albero e nell'indice di ricerca).

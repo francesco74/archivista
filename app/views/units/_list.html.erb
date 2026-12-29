@@ -1,4 +1,5 @@
-<title><%= @fond.name %></title>
+<%# il titolo serve solo a pjax, che lo toglie; nella pagina intera è già nell'intestazione %>
+<% if pjax_request? %><title><%= @fond.name %></title><% end %>
 
 <% if @units.size > 0 %>
   <table id="units-list" class="table table-sm">

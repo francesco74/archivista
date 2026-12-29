@@ -1,4 +1,5 @@
-<title><%= @unit.name %></title>
+<%# il titolo serve solo a pjax, che lo toglie; nella pagina intera è già nell'intestazione %>
+<% if pjax_request? %><title><%= @unit.name %></title><% end %>
 
 <h1>
   <% if @unit.title.present? %>

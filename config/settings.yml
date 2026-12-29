@@ -28,3 +28,7 @@ group_images_host: <%= ENV['GROUP_IMAGES_HOST_URL'] %>
 header_owner_name: <%= ENV['HEADER_OWNER_NAME'] %>
 header_owner_url: <%= ENV['HEADER_OWNER_URL'] %>
 site_tagline: <%= ENV['SITE_TAGLINE'] %>
+
+# Indirizzo pubblico del sito (es. "https://archivista.example.it"), usato nella mappa del sito e
+# nell'indirizzo principale delle pagine. Vuoto = quello con cui si apre la pagina.
+site_url: <%= ENV['SITE_URL'] %>

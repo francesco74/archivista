@@ -4,6 +4,21 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><%= content_for?(:title) ? yield(:title) + " |" : "" %> <%= site_short_name %></title>
+    <% if noindex? %>
+      <meta name="robots" content="noindex, follow">
+    <% else %>
+      <link rel="canonical" href="<%= canonical_url %>">
+      <% if (description = meta_description) %>
+        <meta name="description" content="<%= description %>">
+        <meta property="og:description" content="<%= description %>">
+      <% end %>
+      <meta property="og:site_name" content="<%= header_site_name %>">
+      <meta property="og:title" content="<%= content_for?(:title) ? strip_tags(content_for(:title)) : header_site_name %>">
+      <meta property="og:type" content="website">
+      <meta property="og:url" content="<%= canonical_url %>">
+      <% if (image = share_image_url) %><meta property="og:image" content="<%= image %>"><% end %>
+      <%= structured_data_tag %>
+    <% end %>
     <%# Bootstrap Italia (linee guida Designers Italia): file in public/bootstrap-italia %>
     <%= stylesheet_link_tag public_asset("/bootstrap-italia/css/bootstrap-italia.min.css"), :media => "all" %>
     <%= stylesheet_link_tag "application", :media => "all" %>

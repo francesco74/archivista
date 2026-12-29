@@ -5,6 +5,11 @@ Archiweb::Application.routes.draw do
   get 'up/ready', :to => 'health#ready'
 
 
+  # Motori di ricerca
+  get 'robots.txt',  :to => 'sitemaps#robots', :format => false
+  get 'sitemap.xml', :to => 'sitemaps#index', :format => false
+  get 'sitemaps/:section-:page.xml', :to => 'sitemaps#show', :format => false, :constraints => { :section => /[a-z_]+/, :page => /[1-9]\d{0,5}/ }
+
   root :to => 'site#index'
   get 'credits', :to => 'site#credits'
   get 'search', :to => 'search#index'
