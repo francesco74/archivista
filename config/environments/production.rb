@@ -45,6 +45,9 @@ Archiweb::Application.configure do
   end
   config.log_tags = [:request_id]
 
+  # le richieste di controllo arrivano ogni pochi secondi: non si scrivono nel log
+  config.silence_healthcheck_path = %r{\A/up(/ready)?\z}
+
   # Prepend all log lines with the following tags
   # config.log_tags = [ :subdomain, :uuid ]
 

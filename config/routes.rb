@@ -1,5 +1,10 @@
 Archiweb::Application.routes.draw do
 
+  # Controlli di salute (Kubernetes, Docker)
+  get 'up',       :to => 'health#show'
+  get 'up/ready', :to => 'health#ready'
+
+
   root :to => 'site#index'
   get 'credits', :to => 'site#credits'
   get 'search', :to => 'search#index'
