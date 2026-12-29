@@ -47,6 +47,9 @@ class PagesTest < ActionDispatch::IntegrationTest
       assert_select 'link[rel=canonical][href$=?]', '/credits'
     end
 
+    assert_select 'main', text: /Versione 4: Rete Documentaria Lucchese/
+    assert_select 'main li', text: /Bernardino Pasinelli/
+
     get "/groups/#{@group.id}/credits"
     assert_select 'main h1', text: "Crediti dell'archivio"
   end

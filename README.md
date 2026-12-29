@@ -77,6 +77,12 @@ ArchiVista 3 è sviluppato da INGLOBA360 s.r.l., ed è un'evoluzione di Archimis
   ([sito](http://bibliolucca.it/SebinaOpacLUA/article/rete-archivistica-lucchese-sezione-archivi/archivi)):
   modifiche per la Rete e versione 4.0
 
+## Contributi
+
+Hanno contribuito alla revisione della versione 4 con segnalazioni e proposte:
+
+* Bernardino Pasinelli, [ASiM – Archivi e Sistemi Multimediali](https://www.archivista.eu)
+
 ## Licenza
 
 ArchiVista è rilasciato sotto licenza GNU General Public License v2.0 o successive.
